@@ -23,7 +23,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 - **Status:** pågår (Claude Code-økt på Macen, 5. desember 2026)
 - **Avhenger av:** R-1
 - **Berører:** `docs/rehabilitering/`, `docs/PRODUKTSPESIFIKASJON.md`
-- **I dag:** grensesnittet oppleves som et KPI-dashbord, men ingenting er vurdert skjerm for skjerm.
+- **I dag:** alle flatene er vurdert ([R-2-grensesnittet.md](rehabilitering/R-2-grensesnittet.md)). Del 1 er besvart 6. desember. Del 2 har fem spørsmål som venter på brukeren.
 - **Ferdig når:** hver skjerm og flyt er vurdert mot prinsippene, med «bevar», «juster» eller «erstatt» og en begrunnelse, og brukeren har godkjent vurderingen.
 
 ### R-3 Dokumentene: ett sted for hver ting

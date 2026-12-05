@@ -1,6 +1,6 @@
 # R-2 Vurdering av grensesnittet
 
-**Del 1: kjerneflyten.** Første gjennomgang, 6. desember 2026. Den er gjort av en agent og er et forslag. Brukeren avgjør.
+**Del 1: kjerneflyten** (besvart 6. desember). **Del 2: resten av appen** (venter på brukeren). Første gjennomgang, 6. desember 2026. Den er gjort av en agent og er et forslag. Brukeren avgjør.
 
 **Slik er det gjort:** appen kjørte med eksempeldata i en midlertidig mappe, uten AI-nøkkel. Flyten ble prøvd på stor skjerm (1366 × 900) og i iPad-størrelse (1180 × 820), med mus. Den er ikke prøvd med berøring på en ekte iPad eller med dine data.
 
@@ -62,16 +62,62 @@ Ingenting erstattes før du har avgjort det.
 4. **Notater ved malepulten.** Skal «avvik» ved malepulten bli et notat om hva du gjorde annerledes, til senere læring? Eller skal det bort fra malepulten?
 5. **Tellere og statusmerker.** Skal de bort fra forsiden og galleriet, eller bare tones ned?
 
-## Del 2 (neste gjennomgang)
+---
 
-Disse flatene er ikke vurdert ennå:
+# Del 2: resten av appen
 
-- Spill og illustrasjon
-- Fordel bilder
-- Palett-fanen
-- Malingssamlingen, importen og handlelisten
-- Biblioteket: teknikker, oppskrifter, verkstedguiden og research
-- Innstillingene
-- Agentens egne flyter: bildejakt, kartlegging og maleplan med AI
+Gjennomgått 6. desember 2026, på samme måte som del 1 (eksempeldata, ingen AI-nøkkel, stor skjerm). Agentflytene kunne ikke kjøres uten nøkkel. De er vurdert ut fra det som vises i appen og i koden.
 
-Bibliotek og agent er utenfor kjernen nå, så del 2 kan være kortere for dem.
+## Det viktigste først
+
+1. **Bildene du har valgt, er ikke det største på skjermen.**
+   - I verkstedet, på Bilder-fanen, ligger referansene du har valgt, som små miniatyrbilder i venstre kolonne. Den store flaten er satt av til kandidater og søk.
+   - Prinsipp 2 sier at bildene er målet planen sikter mot. Da bør de du har valgt, være det du ser mest av: en tavle, slik Pinterest er.
+2. **Bilder kommer bare inn én vei: én figur om gangen.**
+   - «Fordel bilder» tar bare imot det agenten finner. Uten AI er siden tom og sier «Her havner bildene agenten finner».
+   - Har du funnet ti gode bilder fra et spill, må du åpne hver figur og lime dem inn der. En felles innboks for bilder du har funnet selv, ville passe prinsipp 2 og 9.
+3. **Malingene er praktiske og nesten ferdige.**
+   - Samlingen, importen og handlelisten virker uten AI.
+   - Det som må endres, følger av beslutningen 6. desember: handlelisten og paletten bygger på «godkjente» planer og må bygge på «maleklar».
+4. **Biblioteket er godt tenkt, men ligger utenfor kjernen nå.**
+   - Teknikkartikkelen skiller allerede mellom kilder, uavklart, prøvd og erfaringer (prinsipp 8). Verkstedguiden er en ren side for malepulten (prinsipp 5).
+   - Det er tomt i eksempeldataene, og mye av det er bygget for at agenten skal fylle det. Det kan stå som det er til kjernen virker.
+5. **AI-knapper står overalt, også når det ikke finnes noen nøkkel.**
+   - Eksempler: «✦ Finn bilde og fakta med AI», «✦ Kartlegg spillet med AI», «Let etter bilder med AI», «Research ny oppskrift».
+   - Uten nøkkel fører de til en melding om å legge inn nøkkelen. Det er det samme mønsteret som agentkolonnen, og samme svar kan gjelde: skjul det bak innstillingen.
+
+## Flate for flate
+
+| Flate | Forslag | Hvorfor |
+|---|---|---|
+| **Spill og illustrasjon** | Bevar, juster | Stor illustrasjon, enkel redigering av tittel, år og utgiver, og BoardGameGeek er valgfritt («Prosjektet kan brukes med en gang»). Passer prinsipp 4 og 10. Juster: «✦ Finn bilde og fakta med AI» skjules sammen med agenten. Utvidelsene er nyttige, men kan ligge lenger ned eller foldes inn |
+| **Fordel bilder** | Erstatt eller ta bort | Finnes bare for agentens funn. Se spørsmål 1 |
+| **Bilder-fanen i verkstedet** | Juster | Lim inn og last opp virker, og godtar både bilde og lenke. Juster: de valgte bildene blir det store, og søk og AI flyttes til en knapp. Se spørsmål 2 |
+| **Palett-fanen** | Juster | Viser malingene i planen, og du kan legge til fra samlingen. Teksten «Maleplanen fyller paletten når den godkjennes» endres til maleklar. Tom-tilstanden foreslår AI, men bør foreslå samlingen |
+| **Malingssamlingen** | Bevar | Gruppert etter produsent, filtrene Har, Har ikke og Ukjent, og skjemaet husker produsenten til neste maling. Det er lite administrasjon for det den gir (prinsipp 3 og 10) |
+| **Import av malinger** | Bevar | «Les uten AI» gjør at importen virker for hånd (prinsipp 9). Med AI leses lista i biter, og utkastet lagres mens du jobber |
+| **Handlelisten** | Bevar, juster | Bygger på planene, og det du mangler, kommer fra «Finn fram malingene». Juster: «godkjente maleplaner» blir «maleklare» |
+| **Teknikker i biblioteket** | Bevar | Statusmerkene (utkast, ikke prøvd, kilder uavklart) og boksen «Uavklart» er prinsipp 8 i praksis. Merkene her er ikke dashbord: de sier hva kunnskapen bygger på |
+| **Verkstedguiden** | Bevar | Det du trenger til venstre, nummererte steg, og to knapper nederst: «Må justeres» og «Dette fungerte». Den ser ut som malepulten bør se ut, og kan være mønsteret for Painting Mode |
+| **Oppskrifter** | Vent | Tom i eksempeldataene, så den er ikke prøvd. Oppskrifter er sentrale for prinsipp 7 («den samme oppskriften gir det samme resultatet»). Vurderes når kjernen virker |
+| **Research** | Vent | Krever AI. Skjemaet skiller teknikk, oppskrift og «fra bilde», og sier tydelig at ingenting lagres før du godkjenner (prinsipp 9). Hører til agentlaget |
+| **Innstillingene** | Juster | AI-delen er lang og teknisk (adresse, modeller, to søketjenester). Data-delen er god: hvor alt ligger, sikkerhetskopier og gjenoppretting. Juster: legg bryteren for agenten (fra beslutningen 6. desember) øverst, og fold AI-detaljene inn |
+| **Lagringsstatus i toppen** | Juster | Viser hele stien til datamappen hele tiden («Lagret i /…/data · 00:35»). Det hører hjemme i innstillingene. I toppen holder «Lagret» eller en feilmelding |
+| **Agentflytene** (bildejakt, kartlegging, maleplan med AI) | Vent | Utenfor kjernen nå. Koden bevares og skjules bak innstillingen. De vurderes igjen når agentstøtten legges til, mot prinsipp 9 og D10 og D11 |
+
+## Det du må avgjøre (del 2)
+
+1. **En felles bildeinnboks.** Skal «Fordel bilder» bli et sted der du kan lime inn eller dra inn mange bilder på en gang, og så fordele dem på figurene? Agentens funn kan havne samme sted senere.
+   - *Forslag:* ja, men etter kjernen (R-7). Til da skjules «Fordel bilder» sammen med agenten.
+2. **De valgte bildene som tavle.** Skal Bilder-fanen vise bildene du har valgt, stort, og flytte søk til en knapp?
+   - *Forslag:* ja, i R-7. Det er en liten endring som gjør prinsipp 2 synlig.
+3. **AI-knappene.** Skal alle AI-knapper skjules sammen med agentkolonnen når agenten er slått av?
+   - *Forslag:* ja. Én bryter for hele agentlaget.
+4. **Biblioteket.** Skal biblioteket stå som det er mens kjernen gjøres ferdig, og bare få de lenkene kjernen trenger (teknikk og oppskrift fra et steg)?
+   - *Forslag:* ja. Verkstedguiden kan være forbildet for hvordan malepulten ser ut.
+5. **Lagringsstatus.** Skal toppen bare si «Lagret», og stien flyttes til innstillingene?
+   - *Forslag:* ja. Dette er et lite valg, men det endrer det du ser hele tiden.
+
+## Når R-2 er godkjent
+
+Det du bestemmer i del 1 og del 2, skrives inn i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md) som «bestemt». Det som gjelder kjernen, blir innholdet i R-7. Resten står som forslag til den tid det tas opp igjen.
