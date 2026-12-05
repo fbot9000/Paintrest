@@ -13,6 +13,7 @@ import { Badge, Button, ErrorNote, ImagePicker } from '../../ui/components';
 import { startImageHunt, tagPage } from './agentRuns';
 import { addPasted, removePasted, usePasted } from './pasted';
 import { dataUrlToBlob, parsePasted } from './pasteLinks';
+import { hostOf } from '../../../shared/url.ts';
 
 interface Candidate extends ReferenceImage {
   proposal_id: Id | null;
@@ -398,10 +399,6 @@ export function ImagesTab({ subject: s, game, run, browseUrl, setBrowseUrl, refe
       )}
     </div>
   );
-}
-
-function hostOf(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 }
 
 function dedupeGuides(list: GuideRef[]): GuideRef[] {

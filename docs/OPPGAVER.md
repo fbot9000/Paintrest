@@ -44,10 +44,10 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-5 Kodegrensene
 
-- **Status:** pågår, steg 1 (Claude Code-økt på Macen, 6. desember 2026)
+- **Status:** ledig. Steg 1 er ferdig (6. desember 2026), og steg 2 er neste
 - **Avhenger av:** R-1. Steg 1 (felles typer for klienten og serveren, og døde rester) kan starte straks
 - **Berører:** `server/`, `src/`
-- **I dag:** agenten er spredt over mange filer, typene er kopiert mellom klienten og serveren, og noen ting kan opprettes flere steder (revisjonen 2.7).
+- **I dag:** agenten er spredt over mange filer, og noen ting kan opprettes flere steder (revisjonen 2.7). Etter steg 1 står meldingene mellom klienten og serveren for agenten og malingsimporten i `shared/`, og `hostOf`, `record` og `must` finnes ett sted. Typene for innstillingene (AI-nøkkelen og søket) er ikke flyttet ennå, fordi serveren lagrer en annen form enn den sender.
 - **Ferdig når:** kriteriene for koden i planen er oppfylt, uten endring i hva brukeren ser.
 
 ### R-6 Datamodellen

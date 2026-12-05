@@ -12,6 +12,8 @@ import type { Store } from './store';
 import { revertPatches } from './store';
 import { addSourceLayers, attachImages, attachImagesTo, downloadImages, setCover, sourceBelongsTo, sourceFor } from './images-tx';
 import type { Downloaded } from './images-tx';
+import { must, recordBy } from './tx-helpers';
+import type { Who } from './tx-helpers';
 
 /** Result types implemented in this version. See docs/AVVIK.md. */
 /**
@@ -43,23 +45,6 @@ export function duplicateMiniature(t: Tables, task_id: Id, c: CatalogSubjectPayl
     && (same((x.payload as CatalogSubjectPayload).name) || same((x.payload as CatalogSubjectPayload).identity?.official_name)));
   if (pending) return `«${c.name}» venter allerede som forslag (${pending.ref})`;
   return null;
-}
-
-type Who = { initiated_by: 'user' | 'agent'; task_id?: Id | null; proposal_id?: Id | null };
-
-function record(t: Tables, ws: Id, target_type: string, target_id: Id, action: ChangeAction, who: Who, from?: Id | null, to?: Id | null) {
-  const id = newId();
-  t.change_record[id] = {
-    id, workspace_id: ws, target_type, target_id,
-    from_version_id: from ?? null, to_version_id: to ?? null, action,
-    initiated_by: who.initiated_by, task_id: who.task_id ?? null, proposal_id: who.proposal_id ?? null,
-    created_at: now(),
-  };
-}
-
-function must<T>(v: T | undefined, what: string): T {
-  if (!v) throw new CommandError(`${what} finnes ikke`);
-  return v;
 }
 
 // ---------- Omfangssjekk (skjema §7) ----------
@@ -215,7 +200,7 @@ export function createAgentCommands(store: Store): AgentCommands {
             analysis_state: 'stored', retention: 'draft', created_by_task_id: task_id, created_at: now(), deleted_at: null,
             ...(pg.language ? { language: pg.language } : {}),
           };
-          record(t, ws, 'source', id, 'create', { initiated_by: 'agent', task_id });
+          recordBy(t, ws, 'source', id, 'create', { initiated_by: 'agent', task_id });
           created.push(pg.title);
         }
         const scope = t.task_scope[task_id];
@@ -237,7 +222,7 @@ export function createAgentCommands(store: Store): AgentCommands {
           || identity.images.some((i) => r.image_urls.includes(i.image_url)));
         if (wrong) return null;
         s.identity = { ...structuredClone(identity), status: 'proposed', found_by_task_id: task_id, updated_at: now() };
-        record(t, ws, 'miniature_subject', subject_id, 'update', { initiated_by: 'agent', task_id });
+        recordBy(t, ws, 'miniature_subject', subject_id, 'update', { initiated_by: 'agent', task_id });
         return name;
       });
     },
@@ -259,7 +244,7 @@ export function createAgentCommands(store: Store): AgentCommands {
             src = { id, workspace_id: ws, kind: g.role === 'guide' ? 'guide' : 'article', title: g.title, creator: null, url: g.url, locator: null,
               analysis_state: 'stored', retention: 'draft', created_by_task_id: task_id, created_at: now(), deleted_at: null };
             t.source[id] = src;
-            record(t, ws, 'source', id, 'create', who);
+            recordBy(t, ws, 'source', id, 'create', who);
             saved++;
           }
           // A page shared with another game may get a link, but its content is left alone (AVVIK regel 1).
@@ -276,7 +261,7 @@ export function createAgentCommands(store: Store): AgentCommands {
             if (before.length) continue;
             const id = newId();
             t.source_link[id] = { id, source_id: src.id, target_type: 'subject', target_id: s.id, use: 'evidence', layer_id: null, deleted_at: null, suggested_by_task_id: task_id };
-            record(t, ws, 'source_link', id, 'attach', who);
+            recordBy(t, ws, 'source_link', id, 'attach', who);
             links++;
           }
         }
@@ -322,7 +307,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         pl.dismissed = [...before];
         if (!aside && p.closed_by === 'images') { p.decision = 'pending'; p.closed_by = null; }
         p.updated_at = now();
-        record(t, ws, 'research_proposal', p.id, 'update', { ...who, task_id: p.task_id, proposal_id: p.id });
+        recordBy(t, ws, 'research_proposal', p.id, 'update', { ...who, task_id: p.task_id, proposal_id: p.id });
       }
       settleImageProposals(t, ws, project_id);
     });
@@ -342,7 +327,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
           ...(game ? { game_focus: true } : focus ? { subject_focus: { ...focus } } : {}) };
         // The game survey proposes pictures and missing miniatures; it never changes existing ones or the plans.
         for (const result_type of game ? GAME_TYPES : IMPLEMENTED_TYPES) t.task_result_type.push({ task_id: id, result_type });
-        record(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
+        recordBy(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
         return id;
       });
     },
@@ -370,7 +355,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         for (const result_type of target === 'image' ? ['recipe', 'technique'] as const : [target]) {
           t.task_result_type.push({ task_id: id, result_type });
         }
-        record(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
+        recordBy(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
         return id;
       });
     },
@@ -381,7 +366,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         const scope = must(t.task_scope[task_id], 'Oppgaven');
         if (scope.area_kind !== 'new_knowledge') throw new CommandError('Malingsvalget gjelder research til biblioteket');
         scope.paint_choice = choice;
-        record(t, ws, 'task_scope', task_id, 'update', { initiated_by: 'user', task_id });
+        recordBy(t, ws, 'task_scope', task_id, 'update', { initiated_by: 'user', task_id });
       });
     },
 
@@ -395,7 +380,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         t.task_result_type.push({ task_id: id, result_type: 'technique' });
         const rid = newId();
         t.task_revision_target[rid] = { id: rid, task_id: id, target_type: 'technique', target_id: technique_id, base_version_id: tech.updated_at, opened_at: now() };
-        record(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
+        recordBy(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
         return id;
       });
     },
@@ -410,7 +395,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         t.task_result_type.push({ task_id: id, result_type: 'recipe' });
         const rid = newId();
         t.task_revision_target[rid] = { id: rid, task_id: id, target_type: 'recipe', target_id: recipe_id, base_version_id: recipe.updated_at, opened_at: now() };
-        record(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
+        recordBy(t, ws, 'research_task', id, 'create', { initiated_by: 'user', task_id: id });
         return id;
       });
     },
@@ -418,7 +403,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
     async closeTask(task_id) {
       tx((t, ws) => {
         must(t.research_task[task_id], 'Oppgaven').status = 'closed';
-        record(t, ws, 'research_task', task_id, 'update', { initiated_by: 'user', task_id });
+        recordBy(t, ws, 'research_task', task_id, 'update', { initiated_by: 'user', task_id });
       });
     },
 
@@ -442,7 +427,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         const task = must(t.research_task[task_id], 'Oppgaven');
         if (task.status !== 'open' || t.task_scope[task_id]?.area_kind !== 'new_project') return;
         for (const result_type of missing) t.task_result_type.push({ task_id, result_type });
-        record(t, ws, 'task_result_type', task_id, 'update', { initiated_by: 'user', task_id });
+        recordBy(t, ws, 'task_result_type', task_id, 'update', { initiated_by: 'user', task_id });
       });
     },
 
@@ -468,7 +453,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         if (!t.task_result_type.some((r) => r.task_id === task_id && r.result_type === 'plan_revision')) {
           t.task_result_type.push({ task_id, result_type: 'plan_revision' });
         }
-        record(t, ws, 'task_revision_target', subject_id, 'create', { initiated_by: 'user', task_id });
+        recordBy(t, ws, 'task_revision_target', subject_id, 'create', { initiated_by: 'user', task_id });
       });
     },
 
@@ -563,7 +548,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
           const p = t.research_proposal[id];
           if (p) { p.decision = 'rejected'; p.last_error = 'Angret'; p.updated_at = now(); }
         }
-        record(t, ws, 'agent_change_set', change_set_id, 'undo', { initiated_by: 'user', task_id: cs.task_id });
+        recordBy(t, ws, 'agent_change_set', change_set_id, 'undo', { initiated_by: 'user', task_id: cs.task_id });
       });
     },
 
@@ -574,7 +559,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         const s = must(t.miniature_subject[subject_id], 'Miniatyren');
         if (s.deleted_at) throw new CommandError('Miniatyren er slettet');
         const who: Who = { initiated_by: 'user', task_id: null };
-        const log = (tt: string, id: Id, a: ChangeAction) => record(t, ws, tt, id, a, who);
+        const log = (tt: string, id: Id, a: ChangeAction) => recordBy(t, ws, tt, id, a, who);
         const assets = attachImages(t, ws, subject_id, images, files, null, log);
         // The agent's summaries of the pages the pictures came from go with them.
         const pages = new Set(images.map((i) => i.page_url));
@@ -601,7 +586,7 @@ export function createResearchCommands(store: Store, deps: ResearchDeps = {}): R
         if (p.decision !== 'pending') throw new CommandError('Forslaget er allerede behandlet');
         p.decision = 'rejected';
         p.updated_at = now();
-        record(t, ws, 'research_proposal', proposal_id, 'update', { initiated_by: 'user', task_id: p.task_id, proposal_id });
+        recordBy(t, ws, 'research_proposal', proposal_id, 'update', { initiated_by: 'user', task_id: p.task_id, proposal_id });
       });
     },
   };
@@ -641,7 +626,7 @@ function settleImageProposals(t: Tables, ws: Id, project_id: Id) {
     p.decision = pl.images.some((i) => saved.has(i.image_url)) ? 'approved' : 'rejected';
     p.closed_by = 'images';
     p.updated_at = now();
-    record(t, ws, 'research_proposal', p.id, 'update', { initiated_by: 'user', task_id: p.task_id, proposal_id: p.id });
+    recordBy(t, ws, 'research_proposal', p.id, 'update', { initiated_by: 'user', task_id: p.task_id, proposal_id: p.id });
   }
 }
 
@@ -663,10 +648,10 @@ async function downloadSelected(store: Store, deps: ResearchDeps, proposal_id: I
 
 function linkEvidence(t: Tables, ws: Id, sources: SourceRef[], subject_id: Id, who: Who) {
   for (const s of sources) {
-    const source_id = sourceFor(t, ws, { url: s.url, title: s.title, creator: s.author, kind: 'article' }, who.task_id ?? null, (tt, id, a) => record(t, ws, tt, id, a, who));
+    const source_id = sourceFor(t, ws, { url: s.url, title: s.title, creator: s.author, kind: 'article' }, who.task_id ?? null, (tt, id, a) => recordBy(t, ws, tt, id, a, who));
     const id = newId();
     t.source_link[id] = { id, source_id, target_type: 'subject', target_id: subject_id, use: 'evidence', layer_id: null, deleted_at: null };
-    record(t, ws, 'source_link', id, 'attach', who);
+    recordBy(t, ws, 'source_link', id, 'attach', who);
   }
 }
 
@@ -694,12 +679,12 @@ function approve(t: Tables, ws: Id, proposal_id: Id, opts: ApproveOptions, files
     if (images.length) {
       attachImagesTo(t, ws, { type: kind, id: p.applied_target_id }, images.map((i) => ({
         image_url: i.image_url, page_url: i.page_url, page_title: i.page_title, site: i.site, creator: null, caption: i.caption, kind: null,
-      })), files, p.task_id, (tt, id, a) => record(t, ws, tt, id, a, userWho));
+      })), files, p.task_id, (tt, id, a) => recordBy(t, ws, tt, id, a, userWho));
     }
     p.decision = 'approved';
     p.updated_at = now();
     p.last_error = null;
-    record(t, ws, 'research_proposal', proposal_id, 'update', userWho);
+    recordBy(t, ws, 'research_proposal', proposal_id, 'update', userWho);
     return;
   }
   const project_id = t.task_scope[p.task_id]!.work_project_id!;
@@ -723,7 +708,7 @@ function approve(t: Tables, ws: Id, proposal_id: Id, opts: ApproveOptions, files
       ],
       current_plan_version_id: null, deleted_at: null,
     };
-    record(t, ws, 'miniature_subject', id, 'create', who);
+    recordBy(t, ws, 'miniature_subject', id, 'create', who);
     linkEvidence(t, ws, c.sources ?? [], id, who);
     // From a game survey: who the figure is (still to be confirmed), and the pages that probably show it.
     if (c.identity) t.miniature_subject[id]!.identity = { ...structuredClone(c.identity), status: 'proposed', found_by_task_id: p.task_id, updated_at: now() };
@@ -732,19 +717,19 @@ function approve(t: Tables, ws: Id, proposal_id: Id, opts: ApproveOptions, files
       if (!src || Object.values(t.source_link).some((l) => l.source_id === src.id && l.target_type === 'subject' && l.target_id === id && l.use === 'evidence')) continue;
       const lid = newId();
       t.source_link[lid] = { id: lid, source_id: src.id, target_type: 'subject', target_id: id, use: 'evidence', layer_id: null, deleted_at: null, suggested_by_task_id: p.task_id };
-      record(t, ws, 'source_link', lid, 'attach', who);
+      recordBy(t, ws, 'source_link', lid, 'attach', who);
     }
   } else if (kind === 'reference_selection') {
     const r = p.payload as ReferenceSelectionPayload;
     const s = t.miniature_subject[r.subject_id]!;
     const chosen = r.images.filter((i) => !opts.image_urls || opts.image_urls.includes(i.image_url));
-    const assets = attachImages(t, ws, s.id, chosen, files, p.task_id, (tt, id, a) => record(t, ws, tt, id, a, who));
+    const assets = attachImages(t, ws, s.id, chosen, files, p.task_id, (tt, id, a) => recordBy(t, ws, tt, id, a, who));
     const keptPages = new Set(chosen.map((i) => i.page_url));
     addSourceLayers(t, (r.sources_read ?? []).filter((x) => keptPages.has(x.url)), project_id);
     const firstAsset = chosen[0] ? assets[chosen[0].image_url] : undefined;
     if (opts.cover_image_url && assets[opts.cover_image_url]) {
-      setCover(t, s.id, assets[opts.cover_image_url]!, (tt, id, a) => record(t, ws, tt, id, a, who));
-      record(t, ws, 'miniature_subject', s.id, 'update', { ...who, initiated_by: 'user' });
+      setCover(t, s.id, assets[opts.cover_image_url]!, (tt, id, a) => recordBy(t, ws, tt, id, a, who));
+      recordBy(t, ws, 'miniature_subject', s.id, 'update', { ...who, initiated_by: 'user' });
     } else if (opts.set_cover && firstAsset && !s.official_asset_id) {
       s.official_asset_id = firstAsset;
     }
@@ -759,15 +744,15 @@ function approve(t: Tables, ws: Id, proposal_id: Id, opts: ApproveOptions, files
     // Ticks, group counts and the deviations the user did not bake in follow (beslutning 24.11.2026).
     writePlanVersion(t, {
       subject: s, payload: plan, products, origin: 'proposal', baked: opts.baked_deviation_ids ?? [],
-      record: (tt, id, a, from, to) => record(t, ws, tt, id, a, tt === 'local_deviation' ? { ...who, initiated_by: 'user' } : who, from, to),
+      record: (tt, id, a, from, to) => recordBy(t, ws, tt, id, a, tt === 'local_deviation' ? { ...who, initiated_by: 'user' } : who, from, to),
     });
     addPalette(t, ws, project_id, s.id, plan.palette ?? [], products, who);
     for (const src of plan.sources ?? []) {
-      const source_id = sourceFor(t, ws, { url: src.url, title: src.title, creator: src.author, kind: 'article' }, p.task_id, (tt, id, a) => record(t, ws, tt, id, a, who));
+      const source_id = sourceFor(t, ws, { url: src.url, title: src.title, creator: src.author, kind: 'article' }, p.task_id, (tt, id, a) => recordBy(t, ws, tt, id, a, who));
       if (!Object.values(t.source_link).some((l) => !l.deleted_at && l.source_id === source_id && l.target_type === 'subject' && l.target_id === s.id && l.use === 'method')) {
         const id = newId();
         t.source_link[id] = { id, source_id, target_type: 'subject', target_id: s.id, use: 'method', layer_id: null, deleted_at: null };
-        record(t, ws, 'source_link', id, 'attach', who);
+        recordBy(t, ws, 'source_link', id, 'attach', who);
       }
     }
     addSourceLayers(t, plan.sources_read ?? [], project_id);
@@ -810,12 +795,12 @@ function applyCatalogChange(t: Tables, ws: Id, project_id: Id, payload: CatalogC
     };
     apply(s, f);
     t.miniature_subject[id] = s;
-    record(t, ws, 'miniature_subject', id, 'create', who);
+    recordBy(t, ws, 'miniature_subject', id, 'create', who);
     return id;
   };
   const remove = (s: MiniatureSubject) => {
     s.deleted_at = now();
-    record(t, ws, 'miniature_subject', s.id, 'delete', who);
+    recordBy(t, ws, 'miniature_subject', s.id, 'delete', who);
   };
   for (const o of payload.operations) {
     if (o.op === 'create') { create(o.fields); continue; }
@@ -827,7 +812,7 @@ function applyCatalogChange(t: Tables, ws: Id, project_id: Id, payload: CatalogC
     }
     const s = t.miniature_subject[o.subject_id];
     if (!s || s.deleted_at) throw new CommandError('En miniatyr i endringen er allerede slettet');
-    if (o.op === 'update') { apply(s, o.set); record(t, ws, 'miniature_subject', s.id, 'update', who); }
+    if (o.op === 'update') { apply(s, o.set); recordBy(t, ws, 'miniature_subject', s.id, 'update', who); }
     else if (o.op === 'delete') remove(s);
     else if (o.op === 'split') { o.into.forEach((f) => create(f, s)); remove(s); }
   }
@@ -852,7 +837,7 @@ function addPalette(t: Tables, ws: Id, project_id: Id, subject_id: Id, items: Pa
       expansion_id: null, category_label: null, deleted_at: null,
     };
     t.palette_entry_subject.push({ palette_entry_id: id, subject_id });
-    record(t, ws, 'palette_entry', id, 'create', who);
+    recordBy(t, ws, 'palette_entry', id, 'create', who);
     added++;
   }
   if (added && t.project[project_id]) t.project[project_id]!.content_revision++;
@@ -880,10 +865,10 @@ function linkMethodSources(t: Tables, ws: Id, target_type: 'technique' | 'recipe
   for (const s of sources) {
     if (linked.has(s.url)) continue;
     linked.add(s.url);
-    const source_id = sourceFor(t, ws, { url: s.url, title: s.title, creator: s.author, kind: 'article' }, who.task_id ?? null, (tt, id, a) => record(t, ws, tt, id, a, who));
+    const source_id = sourceFor(t, ws, { url: s.url, title: s.title, creator: s.author, kind: 'article' }, who.task_id ?? null, (tt, id, a) => recordBy(t, ws, tt, id, a, who));
     const id = newId();
     t.source_link[id] = { id, source_id, target_type, target_id, use: 'method', layer_id: null, deleted_at: null };
-    record(t, ws, 'source_link', id, 'attach', who);
+    recordBy(t, ws, 'source_link', id, 'attach', who);
   }
   // Summaries only for the pages that are now linked to the library.
   addSourceLayers(t, (read ?? []).filter((r) => linked.has(r.url) && writable.has(r.url)));
@@ -920,7 +905,7 @@ function reviseTechnique(t: Tables, ws: Id, p: ResearchProposal, technique_id: I
     const sid = newId();
     t.technique_step[sid] = { id: sid, technique_id, position, title: st.title, instruction: st.instruction, basis: st.basis };
   });
-  record(t, ws, 'technique', technique_id, 'update', who);
+  recordBy(t, ws, 'technique', technique_id, 'update', who);
   // Only sources not already linked to the technique.
   const linked = new Set(Object.values(t.source_link)
     .filter((l) => !l.deleted_at && l.target_type === 'technique' && l.target_id === technique_id)
@@ -945,7 +930,7 @@ function approveTechnique(t: Tables, ws: Id, p: ResearchProposal, primary: numbe
     const sid = newId();
     t.technique_step[sid] = { id: sid, technique_id: id, position, title: st.title, instruction: st.instruction, basis: st.basis };
   });
-  record(t, ws, 'technique', id, 'create', who);
+  recordBy(t, ws, 'technique', id, 'create', who);
   linkMethodSources(t, ws, 'technique', id, x.sources, x.sources_read, who);
   return id;
 }
@@ -969,7 +954,7 @@ function reviseRecipe(t: Tables, ws: Id, p: ResearchProposal, recipe_id: Id, cho
   for (const r of Object.values(t.recipe_paint)) if (r.recipe_id === recipe_id) delete t.recipe_paint[r.id];
   for (const s of Object.values(t.recipe_step)) if (s.recipe_id === recipe_id) delete t.recipe_step[s.id];
   writeRecipeRows(t, recipe_id, x, products);
-  record(t, ws, 'recipe', recipe_id, 'update', who);
+  recordBy(t, ws, 'recipe', recipe_id, 'update', who);
   const linked = new Set(Object.values(t.source_link)
     .filter((l) => !l.deleted_at && l.target_type === 'recipe' && l.target_id === recipe_id)
     .map((l) => t.source[l.source_id]?.url));
@@ -1009,7 +994,7 @@ function approveRecipe(t: Tables, ws: Id, p: ResearchProposal, choices: Record<s
     effect: x.effect, note, evidence: p.evidence, uncertainty: p.uncertainty, created_at: ts, updated_at: ts, deleted_at: null,
   };
   writeRecipeRows(t, id, x, products);
-  record(t, ws, 'recipe', id, 'create', who);
+  recordBy(t, ws, 'recipe', id, 'create', who);
   linkMethodSources(t, ws, 'recipe', id, x.sources, x.sources_read, who);
   return id;
 }
@@ -1028,7 +1013,7 @@ function resolveProducts(t: Tables, ws: Id, refs: ProductRef[], choices: Record<
         product_kind: 'other', coverage: null, finish: null, identity_status: 'unconfirmed', swatch_hex: ref.hex ?? null,
         created_at: now(), deleted_at: null,
       };
-      record(t, ws, 'paint_product', id, 'create', { ...who, initiated_by: 'user' });
+      recordBy(t, ws, 'paint_product', id, 'create', { ...who, initiated_by: 'user' });
       out[key] = id;
     } else if (choice) {
       if (!t.paint_product[choice] || t.paint_product[choice]!.deleted_at) throw new CommandError(`Valgt produkt for «${ref.name}» finnes ikke`);

@@ -8,8 +8,9 @@ import type { PaintChangeWire, PaintQuestionWire, PaintReadResult, PaintDiscussR
 import type { ImportPaintInput } from './commands';
 import type { Id, MaterialRole, Ownership, PaintProduct, ProductKind, Recipe, Tables } from './types';
 import { ownershipOf } from './views';
+import { PAINT_KINDS } from '../../shared/paints.ts';
 
-export const PRODUCT_KINDS: ProductKind[] = ['primer', 'base', 'layer', 'shade', 'contrast', 'technical', 'metallic', 'ink', 'dry', 'air', 'medium', 'other'];
+export const PRODUCT_KINDS: readonly ProductKind[] = PAINT_KINDS;
 
 export const KIND_LABEL: Record<ProductKind, string> = {
   primer: 'Grunning', base: 'Base', layer: 'Layer', shade: 'Shade / wash', contrast: 'Contrast / speedpaint',

@@ -160,10 +160,6 @@ export class Store {
   }
 }
 
-export function isCurrentSchema(s: DbState | undefined): s is DbState {
-  return !!s && s.schema_version === SCHEMA_VERSION;
-}
-
 /** Tables whose changes are undoable content. Logs and research records are kept as history. */
 const UNTRACKED = new Set<keyof Tables>(['change_record', 'research_task', 'task_scope', 'task_result_type', 'task_revision_target',
   'research_message', 'research_proposal', 'context_ref', 'agent_change_set']);

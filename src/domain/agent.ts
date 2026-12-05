@@ -8,6 +8,7 @@ import type {
 } from './types';
 import { attachedExpansions, liveSubjects, ownershipOf } from './views';
 import { describeDeviation, deviationPlace, openDeviations } from './plan-versions';
+import { hostOf } from '../../shared/url.ts';
 
 // ---------- Payloads ----------
 
@@ -962,9 +963,6 @@ function sourceRefs(v: unknown): SourceRef[] {
     if (!/^https?:\/\//.test(url)) return [];
     return [{ url, title: str(o.title).trim() || url, author: str(o.author).trim() || null, opened: o.opened === true, ...(o.via === 'uib' ? { via: 'uib' as const } : {}) }];
   });
-}
-function hostOf(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 }
 function basis(v: unknown): 'documented' | 'inferred' | null {
   return v === 'documented' || v === 'inferred' ? v : null;

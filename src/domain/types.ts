@@ -7,6 +7,9 @@
  * deviates from the schema, it is marked with `PROTOTYPE:` and listed in docs/AVVIK.md.
  */
 
+import type { SubjectIdentity, TraceStep } from '../../shared/agent.ts';
+import type { PaintKind } from '../../shared/paints.ts';
+
 export type Id = string;
 /** ISO-8601 string; maps to `timestamptz`. */
 export type Timestamp = string;
@@ -35,9 +38,8 @@ export interface StoredFile {
 
 // ---------- Maling og inventar ----------
 
-export type ProductKind =
-  | 'primer' | 'base' | 'layer' | 'shade' | 'contrast'
-  | 'technical' | 'metallic' | 'ink' | 'dry' | 'air' | 'medium' | 'other';
+/** The paint types (shared/paints.ts). */
+export type ProductKind = PaintKind;
 
 export type IdentityStatus = 'unconfirmed' | 'confirmed';
 
@@ -198,32 +200,8 @@ export interface MiniatureSubject {
   identity_rejected?: { official_name: string | null; image_urls: string[] }[];
 }
 
-/** An official picture of the figure (concept art, the publisher's photo, or a render). */
-export interface IdentityImage {
-  image_url: string;
-  page_url: string;
-  page_title: string | null;
-  site: string | null;
-  kind: 'concept_art' | 'official' | 'render';
-  thumbnail_url: string | null;
-}
-
-/** Who the figure is, as the image hunt found it (server/research-agent.ts SubjectIdentity). */
-export interface SubjectIdentity {
-  official_name: string | null;
-  /** Other names: card name, Kickstarter name, sculpt name, translations. */
-  aliases: string[];
-  /** Base game, expansion, Kickstarter add-on or promo. */
-  edition: string | null;
-  faction: string | null;
-  /** What the figure looks like. */
-  description: string | null;
-  images: IdentityImage[];
-  painter: string | null;
-  confidence: 'high' | 'medium' | 'low' | null;
-  why: string | null;
-  sources: { url: string; title: string }[];
-}
+/** An official picture of the figure, and who the figure is, as the image hunt found it (shared/agent.ts). */
+export type { IdentityImage, SubjectIdentity } from '../../shared/agent.ts';
 
 export interface SubjectIdentityRecord extends SubjectIdentity {
   status: 'proposed' | 'confirmed';
@@ -699,7 +677,7 @@ export interface ResearchMessage {
   /** PROTOTYPE: which model answered (skjema stores provider/model on proposals only). */
   model_id?: string | null;
   /** PROTOTYPE: the searches and pages behind an answer, shown as «Slik fant agenten dette». */
-  trace?: { action: 'search' | 'open' | 'look' | 'anchor' | 'identify' | 'image_search' | 'hint'; target: string; result: string }[];
+  trace?: TraceStep[];
 }
 
 export type Evidence = 'documented' | 'synthesized' | 'unresolved';

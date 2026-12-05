@@ -13,6 +13,7 @@ import { EvidenceBadge } from './parts';
 import { AiStatusNote, PaintChoicePicker, useAiStatus } from './ResearchPage';
 import { runs, useRuns } from '../../app/runs';
 import { startRun } from './research-runs';
+import { hostOf } from '../../../shared/url.ts';
 
 /**
  * Skisse 03 «Kildearbeid og syntese», simplified: the conversation with the
@@ -413,10 +414,6 @@ function TechniqueChanges({ x, cur, primary, comparison }:
         )}
     </>
   );
-}
-
-function hostOf(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 }
 
 /** Links in the user's own messages, so a link the agent could not read is still shown. */

@@ -11,11 +11,15 @@
  */
 import { UserError } from './credential-store.ts';
 import type { ResponsesMessage, ResponsesProvider } from './provider.ts';
+import { PAINT_KINDS } from '../shared/paints.ts';
+import type { PaintKind as Kind } from '../shared/paints.ts';
+import { PAINT_GUESS_FIELDS as GUESS_FIELDS } from '../shared/paint-import.ts';
+import type {
+  ImportLine as Line, PaintChangeWire as ChangeWire, PaintGuessField as GuessField, PaintInterpretRequest as InterpretRequest,
+  PaintInterpretResult as InterpretResult, PaintQuestionWire as QuestionWire, PaintWire,
+} from '../shared/paint-import.ts';
 
-export const PAINT_KINDS = ['primer', 'base', 'layer', 'shade', 'contrast', 'technical', 'metallic', 'ink', 'dry', 'air', 'medium', 'other'] as const;
-type Kind = typeof PAINT_KINDS[number];
-const GUESS_FIELDS = ['maker', 'range', 'name', 'code', 'kind', 'finish', 'hex'] as const;
-type GuessField = typeof GUESS_FIELDS[number];
+export type { InterpretRequest, InterpretResult };
 
 export const MAX_READ_LINES = 120;
 /** The browser breaks lines at 1500 characters; this only stops abuse. */
@@ -24,39 +28,6 @@ const MAX_PAINTS = 400;
 const MAX_QUESTIONS = 8;
 const TIMEOUT_MS = 180_000;
 export const UNREADABLE = 'Svaret fra AI-en kunne ikke leses';
-
-export interface Line { n: number; text: string }
-
-export interface PaintWire {
-  id: string | null;
-  lines: number[];
-  maker: string | null;
-  range: string | null;
-  name: string;
-  code: string | null;
-  kind: Kind;
-  finish: string | null;
-  hex: string | null;
-  own: 'owns' | 'not_owned';
-  guessed: GuessField[];
-  unsure: string | null;
-}
-
-export interface QuestionWire { text: string; refs: string[]; options: string[] }
-
-export type ChangeWire =
-  | { op: 'update'; ref: string; set: Partial<Record<GuessField | 'own', string | null>>; guessed: GuessField[]; unsure?: string | null; include?: boolean }
-  | { op: 'add'; paint: PaintWire }
-  | { op: 'remove'; ref: string; reason: string | null };
-
-export type InterpretRequest =
-  | { mode: 'read'; lines: Line[]; context: Line[]; note: string }
-  | { mode: 'discuss'; table: string; unused_lines: Line[]; questions: { id: string; text: string }[];
-      history: { role: 'user' | 'assistant'; text: string }[]; message: string; note: string };
-
-export type InterpretResult =
-  | { mode: 'read'; message: string; paints: PaintWire[]; skipped: { line: number; reason: string }[]; questions: QuestionWire[]; model: string }
-  | { mode: 'discuss'; message: string; changes: ChangeWire[]; answered: string[]; questions: QuestionWire[]; model: string };
 
 // ---------- Instrukser ----------
 

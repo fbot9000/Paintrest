@@ -19,6 +19,7 @@ import { Badge, Button, Dialog, ErrorNote, Field, OwnershipFlag, ProductName, Se
 import './agent.css';
 import { WaitingForYou, WorkingNow } from './AgentWork';
 import { projectWaiting, waitingCount } from '../../domain/waiting';
+import { hostOf } from '../../../shared/url.ts';
 
 // ---------- Panel control shared with the project pages ----------
 
@@ -610,7 +611,7 @@ export function LiveSteps({ events, onStop }: { events: ResearchEvent[]; onStop:
       case 'status': return phased ? [] : [{ key: 's' + e.text, text: e.text, state: 'ok' }];
       case 'search': return [{ key: 'q' + e.query, text: <>Søker: <em>«{e.query}»</em></>, state: 'run' }];
       case 'search_done': return [{ key: 'qd' + e.query, text: <>{e.hits.length} treff for «{e.query}»</>, state: 'ok' }];
-      case 'open': return [{ key: 'o' + e.url, text: <span title={e.url}>Leser {hostOnly(e.url)}</span>, state: 'run' }];
+      case 'open': return [{ key: 'o' + e.url, text: <span title={e.url}>Leser {hostOf(e.url)}</span>, state: 'run' }];
       case 'open_done': return [{ key: 'od' + e.url, text: <span title={e.url}>{e.title}</span>, state: 'ok' }];
       case 'image_search': return [{ key: 'is' + e.query, text: <>Bildesøk: <em>«{e.query}»</em></>, state: 'run' }];
       case 'image_search_done': return [{ key: 'isd' + e.query, text: <>{e.images.length} bilder</>, state: 'ok' }];
@@ -692,10 +693,6 @@ function SourceList({ sources, compact }: { sources: SourceRef[]; compact?: bool
       {compact && sources.length > 2 && <li className="small">+{sources.length - 2} kilder</li>}
     </ul>
   );
-}
-
-function hostOnly(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 }
 
 function shortUrl(u: string): string {

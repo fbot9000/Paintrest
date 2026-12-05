@@ -7,6 +7,7 @@
 import { useSyncExternalStore } from 'react';
 import type { ResearchEvent } from '../domain/ai';
 import type { Id } from '../domain/types';
+import { hostOf } from '../../shared/url.ts';
 
 /**
  * 'images' and 'plan' run for a miniature (id = subject id);
@@ -147,10 +148,6 @@ class RunRegistry {
 
 function keyOf(id: Id, kind: RunKind): string {
   return `${id}:${kind}`;
-}
-
-function hostOf(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 }
 
 export const runs = new RunRegistry();

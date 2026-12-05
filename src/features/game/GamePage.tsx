@@ -15,6 +15,7 @@ import { LiveSteps } from '../agent/AgentPanel';
 import { applyGameInfo, defaultChoice, differs, lookupResult, startGameLookup } from './gameLookup';
 import type { GameInfoChoice } from './gameLookup';
 import './game.css';
+import { hostOf } from '../../../shared/url.ts';
 
 export function GamePage() {
   const { projectId = '' } = useParams();
@@ -197,10 +198,6 @@ function aiTitle(status: AiStatus): string {
   if (status === 'no-key') return 'Legg inn AI-nøkkelen under AI og nettsøk først.';
   if (status === 'no-server') return 'Krever Paintrest-serveren (npm run dev).';
   return 'Agenten søker opp utgivelsesår, utgiver og offisiell nettside, og foreslår bilder av esken eller hovedillustrasjonen. Hver opplysning vises med kilden. Du velger selv hva som tas i bruk.';
-}
-
-function hostOf(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
 }
 
 const KIND_LABEL: Record<GameInfoImage['kind'], string> = { box: 'Eske', cover_art: 'Illustrasjon', other: 'Annet bilde' };

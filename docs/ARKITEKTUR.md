@@ -20,13 +20,19 @@ src/app/runs.ts          agentkjøringene, som fortsetter når du bytter fane el
 src/features/*           skjermene
 src/ui/*                 komponenter og stil
 server/                  Paintrest-serveren: datamappen, nøklene, modellkall, nettsøk, sidehenting og agenten
+shared/agent.ts          meldingene mellom nettleseren og serveren for agenten (ResearchInput, ResearchEvent og fokusene)
+shared/paint-import.ts   meldingene for malingsimporten
+shared/paints.ts         malingstypene (PAINT_KINDS)
+shared/url.ts            små hjelpere for adresser (hostOf)
 ```
+
+`shared/` brukes av både nettleseren og serveren. Typene for det som sendes mellom dem, står bare der, så de to sidene ikke kan skille lag. Filene i `shared/` importerer ikke noe utenfor `shared/`, og de skal virke både i Vite og når Node kjører serveren direkte. Derfor har importene `.ts` på slutten. `src/domain/ai.ts` og `src/domain/types.ts` sender typene videre, så skjermene importerer dem som før.
 
 De fleste sidene lastes først når de åpnes (`route.lazy` i `src/app/App.tsx`, O-10). Prosjektsiden og oppsettet lastes med appen. Hovedfila er da omtrent 410 kB i stedet for 790 kB.
 
 Skjermene skriver aldri rett til data. De kaller `Commands`. Senere erstattes `createLocalCommands` med en klient mot applikasjonslaget og PostgreSQL. Typer, kommandogrensesnitt, lesefunksjoner og skjermer kan stå som de er.
 
-Hver kommando kjører som én transaksjon og skriver `change_record` med `initiated_by = user`. Hvis kommandoen feiler, endres ingenting.
+Hver kommando kjører som én transaksjon og skriver `change_record` med `initiated_by = user`. Hvis kommandoen feiler, endres ingenting. `record` og `must` i `src/data/tx-helpers.ts` brukes av alle kommandoene, også agentens (`recordBy` med `initiated_by = agent`).
 
 Avvik fra dokumentene og antakelser står i [AVVIK.md](AVVIK.md).
 

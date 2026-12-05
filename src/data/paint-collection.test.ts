@@ -245,7 +245,7 @@ describe('importutkast', () => {
       paints: [
         wire({ id: 'p1', lines: [2], maker: 'Citadel', range: 'Base', name: 'Caliban Green', kind: 'base', hex: '#1F4A32', guessed: ['range', 'kind', 'hex', 'name'] }),
         wire({ id: 'p2', lines: [3, 99], maker: 'Citadel', name: 'Nuln Oil', kind: 'shade', guessed: ['name'] }),
-        wire({ id: 'p3', lines: [6], maker: 'Vallejo', range: 'Model Color', name: 'Black', code: '70.950', kind: 'nonsense' }),
+        wire({ id: 'p3', lines: [6], maker: 'Vallejo', range: 'Model Color', name: 'Black', code: '70.950', kind: 'nonsense' as PaintWire['kind'] }),
         wire({ id: 'p4', lines: [7], name: 'Black', unsure: 'Ukjent produsent' }),
         wire({ id: 'p5', lines: [1], name: '' }),
       ],

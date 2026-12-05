@@ -73,7 +73,7 @@ Revisjonen, del 4.3–4.5. Ingen steg endrer det brukeren ser. Der testene mangl
 
 | Steg | Innhold |
 |---|---|
-| 1 | Felles typer for klienten og serveren, felles små hjelpere. Døde rester fjernes, med D12 for det som er data |
+| 1 | Felles typer for klienten og serveren, felles små hjelpere. Døde rester fjernes, med D12 for det som er data. **Ferdig 6. desember:** `shared/` finnes, og `images.css`, `isCurrentSchema` og `IMAGE_KIND_LABEL` er fjernet. Plassholderrutene venter på D7 |
 | 2 | Én skrivevei per ting, og én regel for å kjenne igjen en maling |
 | 3 | Agenten som én modul, med ett oppdrag per fil |
 | 4 | Lagdelingen, en test som sjekker importene, og felles komponenter og CSS |

@@ -11,8 +11,13 @@ export type Rec = {
   to_version_id?: Id | null;
 };
 
-/** Writes one change_record with initiated_by = user. */
-export function record(t: Tables, ws: Id, r: Rec): void {
+/** Who made a change: the user, or the agent in a task (and which proposal, if any). */
+export type Who = { initiated_by: 'user' | 'agent'; task_id?: Id | null; proposal_id?: Id | null };
+
+const USER: Who = { initiated_by: 'user' };
+
+/** Writes one change_record, by the user unless `who` says otherwise. */
+export function record(t: Tables, ws: Id, r: Rec, who: Who = USER): void {
   const id = newId();
   t.change_record[id] = {
     id,
@@ -22,11 +27,16 @@ export function record(t: Tables, ws: Id, r: Rec): void {
     from_version_id: r.from_version_id ?? null,
     to_version_id: r.to_version_id ?? null,
     action: r.action,
-    initiated_by: 'user',
-    task_id: null,
-    proposal_id: null,
+    initiated_by: who.initiated_by,
+    task_id: who.task_id ?? null,
+    proposal_id: who.proposal_id ?? null,
     created_at: now(),
   };
+}
+
+/** The same as `record`, with the arguments in a row (used by the agent's commands). */
+export function recordBy(t: Tables, ws: Id, target_type: string, target_id: Id, action: ChangeAction, who: Who, from?: Id | null, to?: Id | null): void {
+  record(t, ws, { target_type, target_id, action, from_version_id: from, to_version_id: to }, who);
 }
 
 export function must<T>(row: T | undefined, what: string): T {

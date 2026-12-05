@@ -15,6 +15,10 @@
 import type { CredentialStore } from './credential-store.ts';
 import { UserError } from './credential-store.ts';
 import { scrub } from './provider.ts';
+import { hostOf } from '../shared/url.ts';
+import type { ImageHit } from '../shared/agent.ts';
+
+export type { ImageHit } from '../shared/agent.ts';
 
 export type SearchProviderId = 'tavily' | 'brave';
 
@@ -29,15 +33,6 @@ export interface SearchHit {
   snippet: string;
 }
 
-/** One picture from an image search, with the page it was found on. */
-export interface ImageHit {
-  image_url: string;
-  /** Small copy that loads even when the original site blocks other servers (Brave's proxy). */
-  thumbnail_url: string | null;
-  page_url: string;
-  title: string;
-  site: string;
-}
 
 export class WebSearch {
   private store: CredentialStore;
@@ -112,7 +107,6 @@ export class WebSearch {
   }
 }
 
-const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const isHttp = (u: unknown): u is string => typeof u === 'string' && /^https?:\/\//.test(u);
 
 export function parseBraveImages(body: Record<string, unknown>): ImageHit[] {
@@ -123,7 +117,7 @@ export function parseBraveImages(body: Record<string, unknown>): ImageHit[] {
     const image = isHttp(props.url) ? props.url : isHttp(thumb.src) ? thumb.src : null;
     if (!image || !isHttp(r.url)) return [];
     return [{ image_url: image, thumbnail_url: isHttp(thumb.src) ? thumb.src : null, page_url: r.url,
-      title: stripTags(String(r.title ?? '')).slice(0, 200), site: typeof r.source === 'string' ? r.source : hostOf(r.url) }];
+      title: stripTags(String(r.title ?? '')).slice(0, 200), site: typeof r.source === 'string' ? r.source : hostOf(r.url, '') }];
   });
 }
 
@@ -137,7 +131,7 @@ export function parseTavilyImages(body: Record<string, unknown>): ImageHit[] {
       const desc = typeof i === 'object' && i ? (i as Record<string, unknown>).description : null;
       if (!isHttp(url)) return [];
       return [{ image_url: url, thumbnail_url: null, page_url: r.url as string,
-        title: (typeof desc === 'string' && desc ? desc : String(r.title ?? '')).slice(0, 200), site: hostOf(r.url as string) }];
+        title: (typeof desc === 'string' && desc ? desc : String(r.title ?? '')).slice(0, 200), site: hostOf(r.url as string, '') }];
     });
   });
 }

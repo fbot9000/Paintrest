@@ -7,8 +7,9 @@
  */
 import type { NormalisedProposal } from './agent';
 import type { CatalogSubjectPayload, PaintPlanPayload, ReferenceImage, SourceRead } from './agent';
+import type { GameSource, TraceStep } from '../../shared/agent.ts';
 import type { PageSeen } from './ai';
-import type { Id, PaintChoice, SourceRole, SubjectFocus, SubjectIdentity } from './types';
+import type { Id, PaintChoice, SubjectFocus, SubjectIdentity } from './types';
 
 export interface ApproveOptions {
   /** productKey → existing product id, or 'create' to create an unconfirmed product. */
@@ -90,7 +91,7 @@ export interface ResearchCommands {
 export type ProposalWrite = { ok: true; id: Id; ref: string; updated: boolean } | { ok: false; reason: string };
 
 export interface AgentCommands {
-  addAssistantMessage(task_id: Id, body: string, model_id: string | null, trace?: { action: 'search' | 'open' | 'look' | 'anchor' | 'identify' | 'image_search' | 'hint'; target: string; result: string }[]): Id;
+  addAssistantMessage(task_id: Id, body: string, model_id: string | null, trace?: TraceStep[]): Id;
   addSystemMessage(task_id: Id, body: string): Id;
   /** Creates a draft, or updates the agent's own pending draft when `update_of` names one. */
   writeProposal(task_id: Id, p: NormalisedProposal, provider: string, model_id: string): ProposalWrite;
@@ -114,12 +115,5 @@ export interface AgentCommands {
   recordGameSources(task_id: Id, sources: GameSourceIn[], subjectRefs: Record<string, Id>): { sources: number; links: number };
 }
 
-/** A source for the whole game from a survey (server/research-agent.ts GameSource). */
-export interface GameSourceIn {
-  url: string;
-  title: string;
-  role: SourceRole;
-  shows: string[];
-  summary: string | null;
-  read: boolean;
-}
+/** A source for the whole game from a survey (shared/agent.ts GameSource). */
+export type GameSourceIn = GameSource;

@@ -8,7 +8,7 @@
  */
 import { CommandError } from '../domain/commands';
 import { newId, now } from '../domain/ids';
-import type { ImageKind, ReferenceImage, SourceRead } from '../domain/agent';
+import type { ReferenceImage, SourceRead } from '../domain/agent';
 import type { Id, Tables } from '../domain/types';
 import type { Store } from './store';
 
@@ -124,13 +124,6 @@ export function attachImagesTo(t: Tables, ws: Id, target: { type: 'subject' | 't
   }
   return assetByUrl;
 }
-
-export const IMAGE_KIND_LABEL: Record<ImageKind, string> = {
-  concept_art: 'Konseptillustrasjon',
-  official: 'Offisielt bilde',
-  painted: 'Malt eksempel',
-  other: 'Annet',
-};
 
 /**
  * Makes an image the miniature's illustration. The previous illustration stays

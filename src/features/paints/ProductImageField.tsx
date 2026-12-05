@@ -10,13 +10,10 @@ import { Badge, Button, ErrorNote, FileImage, ImagePicker } from '../../ui/compo
 import { LiveSteps } from '../agent/AgentPanel';
 import { applyProductImage, productImageResult, startProductImageSearch } from './productImage';
 import '../game/game.css';
+import { hostOf } from '../../../shared/url.ts';
 
 const SOURCE_LABEL: Record<PaintImage['source_kind'], string> = { maker: 'Produsenten', shop: 'Butikk', other: 'Annen side' };
 const SURE: Record<'high' | 'medium' | 'low', string> = { high: 'Sikker', medium: 'Trolig', low: 'Usikker' };
-
-function hostOf(u: string): string {
-  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
-}
 
 /**
  * The product picture of one paint (O-15): the one you have, with its source, and «Finn med AI»,
