@@ -20,7 +20,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-2 Vurder grensesnittet: hva er verdt å bevare
 
-- **Status:** ledig
+- **Status:** pågår (Claude Code-økt på Macen, 5. desember 2026)
 - **Avhenger av:** R-1
 - **Berører:** `docs/rehabilitering/`, `docs/PRODUKTSPESIFIKASJON.md`
 - **I dag:** grensesnittet oppleves som et KPI-dashbord, men ingenting er vurdert skjerm for skjerm.
