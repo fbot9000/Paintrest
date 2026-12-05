@@ -1,6 +1,6 @@
 # R-2 Vurdering av grensesnittet
 
-**Del 1: kjerneflyten** (besvart 6. desember). **Del 2: resten av appen** (venter på brukeren). Første gjennomgang, 6. desember 2026. Den er gjort av en agent og er et forslag. Brukeren avgjør.
+**Del 1: kjerneflyten** (besvart 6. desember). **Del 2: resten av appen** (besvart 6. desember). Vurderingen er godkjent. Første gjennomgang, 6. desember 2026. Den er gjort av en agent og er et forslag. Brukeren avgjør.
 
 **Slik er det gjort:** appen kjørte med eksempeldata i en midlertidig mappe, uten AI-nøkkel. Flyten ble prøvd på stor skjerm (1366 × 900) og i iPad-størrelse (1180 × 820), med mus. Den er ikke prøvd med berøring på en ekte iPad eller med dine data.
 
@@ -107,6 +107,8 @@ Gjennomgått 6. desember 2026, på samme måte som del 1 (eksempeldata, ingen AI
 
 ## Det du må avgjøre (del 2)
 
+**Besvart 6. desember 2026:** brukeren valgte forslaget på alle fem punktene ([beslutningen](../beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)).
+
 1. **En felles bildeinnboks.** Skal «Fordel bilder» bli et sted der du kan lime inn eller dra inn mange bilder på en gang, og så fordele dem på figurene? Agentens funn kan havne samme sted senere.
    - *Forslag:* ja, men etter kjernen (R-7). Til da skjules «Fordel bilder» sammen med agenten.
 2. **De valgte bildene som tavle.** Skal Bilder-fanen vise bildene du har valgt, stort, og flytte søk til en knapp?
@@ -120,4 +122,4 @@ Gjennomgått 6. desember 2026, på samme måte som del 1 (eksempeldata, ingen AI
 
 ## Når R-2 er godkjent
 
-Det du bestemmer i del 1 og del 2, skrives inn i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md) som «bestemt». Det som gjelder kjernen, blir innholdet i R-7. Resten står som forslag til den tid det tas opp igjen.
+Godkjent 6. desember 2026. Det du bestemte i del 1 og del 2, er skrevet inn i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md) som «bestemt». Det som gjelder kjernen, er innholdet i R-7. Resten står som retning til det tas opp igjen.

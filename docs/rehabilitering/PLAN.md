@@ -24,9 +24,9 @@ Alt dette bestemte brukeren 5. desember 2026:
 ## Rekkefølge
 
 ```
-R-1  Prinsippene og planen i repoet                      ferdig når denne planen er pushet
+R-1  Prinsippene og planen i repoet                      ferdig 5. des
  │
- ├── R-2  Vurder grensesnittet: hva er verdt å bevare    sammen med brukeren
+ ├── R-2  Vurder grensesnittet: hva er verdt å bevare    ferdig 6. des
  │     │
  │     └── R-7  Kjernen virker helt: plan → maleklar → malepulten på iPad
  │            │
@@ -47,7 +47,7 @@ Hver skjerm og hver flyt vurderes mot prinsippene og lakmustesten. Hver av dem f
 - **Agenten gjør:** en første gjennomgang i appen, med eksempeldata.
 - **Brukeren gjør:** avgjør.
 
-Resultatet går inn i produktspesifikasjonen som «bestemt», og bestemmer innholdet i R-7. Arbeidsdokument: [R-2-grensesnittet.md](R-2-grensesnittet.md). Del 1 (kjerneflyten) er besvart. Del 2 (resten av appen) venter på brukeren.
+Resultatet går inn i produktspesifikasjonen som «bestemt», og bestemmer innholdet i R-7. Arbeidsdokument: [R-2-grensesnittet.md](R-2-grensesnittet.md). Begge delene er besvart, og vurderingen er godkjent 6. desember.
 
 ### R-3 Dokumentene
 
@@ -80,7 +80,7 @@ Revisjonen, del 4.3–4.5. Ingen steg endrer det brukeren ser. Der testene mangl
 
 ## Avklaringer
 
-D1–D14 står i revisjonen, del 7. Status 5. desember:
+D1–D14 står i revisjonen, del 7. Status 6. desember:
 
 | | Spørsmål | Status |
 |---|---|---|
@@ -94,7 +94,7 @@ D1–D14 står i revisjonen, del 7. Status 5. desember:
 | D8 | Agentresultater som forsvinner ved ny innlasting | Åpen |
 | D9 | Ordene | Delvis: «malepulten» og «maleklar» er tatt i bruk, og «notat» erstatter «avvik» ved malepulten. Resten er åpent |
 | D10 | Testversjon 1: de 15 agentvalgene | Åpen |
-| D11 | Bildejakten | Åpen. Prinsipp 2 gir retningen |
+| D11 | Bildejakten | Delvis: en felles bildeinnboks kommer etter R-7, og agentens funn kan havne der ([6. des](../beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)). Resten er åpent |
 | D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |
 | D13 | Forsøkene i datamodellen (`PROTOTYPE`) | Åpen |
 | D14 | Hvor verifiseringen skjer | Delvis: R-7 prøves på Macen med ekte data |

@@ -29,7 +29,8 @@ Beslutningene i [beslutninger/](beslutninger/) gjelder fortsatt. Hvordan de pass
 |---|---|---|
 | Bestemt | Navnet er bevisst Paint + Pinterest | 5. des |
 | Bestemt | Gode bilder du kan bruke, er det viktigste. Hvor de kommer fra, er ikke det viktige | 5. des |
-| Forslag | En tavle per figur, der bildene samles, som på Pinterest | – |
+| Bestemt | Bildene du har valgt, er det største på Bilder-fanen, som en tavle. Søk ligger bak en knapp | 6. des |
+| Bestemt | En felles bildeinnboks der du legger inn mange bilder og fordeler dem på figurene. Bygges etter kjernen (R-7) | 6. des |
 | Forslag | Hvert bilde kan få en jobb i planen: illustrasjonen, referansen ved malepulten, grunnlaget for fargene eller bildet til et steg | – |
 | Forslag | Bilder kommer inn ved å lime inn, dra fra nettleseren eller laste opp. Kilden lagres i bakgrunnen | – |
 | Forslag | Å velge bort et bilde er like lett som å legge det til | – |
@@ -54,14 +55,23 @@ Beslutningene i [beslutninger/](beslutninger/) gjelder fortsatt. Hvordan de pass
 | | Valg | Når |
 |---|---|---|
 | Forslag | En plan kan vise til en teknikk eller oppskrift i stedet for å forklare den på nytt. Dette finnes delvis i dag (O-2) | – |
+| Bestemt | Biblioteket står som det er mens kjernen gjøres ferdig, og får bare lenkene kjernen trenger | 6. des |
+| Bestemt | Verkstedguiden er forbildet for hvordan malepulten ser ut | 6. des |
 
 ## Agenten
 
 | | Valg | Når |
 |---|---|---|
 | Bestemt | Agentkolonnen skjules bak en innstilling mens kjernen gjøres ferdig. Koden beholdes | 6. des |
+| Bestemt | Den samme innstillingen skjuler alle AI-knappene og «Fordel bilder». Én bryter for hele agentlaget | 6. des |
 | Forslag | Agenten fyller de samme tingene som du fyller for hånd. Den har ingen egen kolonne og ingen egne skjermer | – |
 | Forslag | Agenten hjelper i planleggingen, ikke ved malepulten | – |
+
+## Ellers i appen
+
+| | Valg | Når |
+|---|---|---|
+| Bestemt | Toppen viser bare «Lagret» eller en feilmelding. Stien til datamappen står i innstillingene | 6. des |
 
 ## Prioritert ned
 

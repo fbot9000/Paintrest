@@ -20,10 +20,10 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-2 Vurder grensesnittet: hva er verdt å bevare
 
-- **Status:** pågår (Claude Code-økt på Macen, 5. desember 2026)
+- **Status:** ferdig (6. desember 2026, se commit-loggen)
 - **Avhenger av:** R-1
 - **Berører:** `docs/rehabilitering/`, `docs/PRODUKTSPESIFIKASJON.md`
-- **I dag:** alle flatene er vurdert ([R-2-grensesnittet.md](rehabilitering/R-2-grensesnittet.md)). Del 1 er besvart 6. desember. Del 2 har fem spørsmål som venter på brukeren.
+- **I dag:** alle flatene er vurdert ([R-2-grensesnittet.md](rehabilitering/R-2-grensesnittet.md)). Del 1 er besvart 6. desember. Del 2 er besvart samme dag, og vurderingen er godkjent.
 - **Ferdig når:** hver skjerm og flyt er vurdert mot prinsippene, med «bevar», «juster» eller «erstatt» og en begrunnelse, og brukeren har godkjent vurderingen.
 
 ### R-3 Dokumentene: ett sted for hver ting
@@ -62,8 +62,8 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 - **Status:** ledig
 - **Avhenger av:** R-2
-- **Berører:** `src/features/workspace/`, `src/features/painting/`, `src/features/miniatures/`, `src/features/projects/`, datamodellen for planer og avvik
-- **I dag:** mye virker nesten, men ingen flyt er prøvd fra start til slutt med ekte data. Innholdet er bestemt 6. desember ([beslutningen](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)): maleklar i stedet for godkjent, bilde per steg, notat ved malepulten, brikker i stedet for tellere, og agentkolonnen bak en innstilling. R-2 del 2 kan legge til mer.
+- **Berører:** `src/features/workspace/`, `src/features/painting/`, `src/features/miniatures/`, `src/features/projects/`, `src/features/images/`, `src/features/agent/`, innstillingene og toppen i `src/app/App.tsx`, datamodellen for planer og avvik
+- **I dag:** mye virker nesten, men ingen flyt er prøvd fra start til slutt med ekte data. Innholdet er bestemt 6. desember ([beslutningen](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)): maleklar i stedet for godkjent, bilde per steg, notat ved malepulten, brikker i stedet for tellere, og agentkolonnen bak en innstilling. Del 2 av R-2 la til samme dag ([beslutningen](beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)): de valgte bildene som tavle på Bilder-fanen, én bryter som også skjuler AI-knappene og «Fordel bilder», og bare «Lagret» i toppen.
 - **Ferdig når:** du kan lage en plan, avgjøre at den er maleklar og følge den på iPad ved malepulten, og det er prøvd på Macen med ekte data.
 
 ### R-8 Testversjon 2
