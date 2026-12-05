@@ -42,9 +42,12 @@ Beslutningene i [beslutninger/](beslutninger/) gjelder fortsatt. Hvordan de pass
 | | Valg | Når |
 |---|---|---|
 | Bestemt | iPad ved malepulten | 5. des |
+| Bestemt | En plan kan ligge under arbeid. Du merker den som *maleklar* når du er trygg, og «maleklar» erstatter «godkjent» | 6. des |
+| Bestemt | Et steg kan ha et bilde av hvordan det skal se ut når det er riktig | 6. des |
+| Bestemt | «Rediger» ved malepulten blir et notat om hva du gjorde annerledes, til læring for neste plan | 6. des |
 | Bestemt | Du avgjør selv når en plan er maleklar. Det kreves ikke at alle felt er fylt ut, og kjente teknikker trenger ikke forklares på nytt | 5. des |
 | Forslag | Painting Mode viser ingen nye forslag, alternativer eller research. Unntaket er «Planen virker ikke», som sender deg tilbake til planleggingen. Dette finnes i appen i dag | – |
-| Forslag | Hvor langt du har kommet, ser du på hvor figurene står, ikke på prosenter og statusmerker | – |
+| Bestemt | Tellere, fremdriftsstolper og statusmerker erstattes av brikker: hvor figuren står (ikke startet, maleklar, under maling, ferdig). Maleklar og malt holdes atskilt | 6. des |
 
 ## Kunnskapen
 
@@ -56,6 +59,7 @@ Beslutningene i [beslutninger/](beslutninger/) gjelder fortsatt. Hvordan de pass
 
 | | Valg | Når |
 |---|---|---|
+| Bestemt | Agentkolonnen skjules bak en innstilling mens kjernen gjøres ferdig. Koden beholdes | 6. des |
 | Forslag | Agenten fyller de samme tingene som du fyller for hånd. Den har ingen egen kolonne og ingen egne skjermer | – |
 | Forslag | Agenten hjelper i planleggingen, ikke ved malepulten | – |
 

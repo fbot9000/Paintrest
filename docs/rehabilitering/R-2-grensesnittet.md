@@ -51,6 +51,8 @@ Ingenting erstattes før du har avgjort det.
 
 ## Det du må avgjøre (del 1)
 
+**Besvart 6. desember 2026:** brukeren valgte forslaget på alle fem punktene, med «erstatt med brikker» på punkt 5 ([beslutningen](../beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)).
+
 1. **Maleklar.** Skal en plan kunne være «under arbeid», og bli maleklar først når du sier det? I dag er en lagret plan alltid godkjent.
    - *Forslag:* ja. «Maleklar» erstatter «godkjent» som det du ser og trykker på.
 2. **Agentkolonnen.** Skal den skjules i hele appen mens kjernen gjøres ferdig (R-7)?

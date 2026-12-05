@@ -62,8 +62,8 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 - **Status:** ledig
 - **Avhenger av:** R-2
-- **Berører:** avgjøres i R-2
-- **I dag:** mye virker nesten, men ingen flyt er prøvd fra start til slutt med ekte data.
+- **Berører:** `src/features/workspace/`, `src/features/painting/`, `src/features/miniatures/`, `src/features/projects/`, datamodellen for planer og avvik
+- **I dag:** mye virker nesten, men ingen flyt er prøvd fra start til slutt med ekte data. Innholdet er bestemt 6. desember ([beslutningen](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)): maleklar i stedet for godkjent, bilde per steg, notat ved malepulten, brikker i stedet for tellere, og agentkolonnen bak en innstilling. R-2 del 2 kan legge til mer.
 - **Ferdig når:** du kan lage en plan, avgjøre at den er maleklar og følge den på iPad ved malepulten, og det er prøvd på Macen med ekte data.
 
 ### R-8 Testversjon 2

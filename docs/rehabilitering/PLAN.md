@@ -86,13 +86,13 @@ D1–D14 står i revisjonen, del 7. Status 5. desember:
 |---|---|---|
 | D1 | Prinsippene | **Besvart:** [PRINSIPPER.md](../PRINSIPPER.md) |
 | D2 | Hvor sentral er agenten? | **Besvart:** grensesnittet først, og agenten hjelper (prinsipp 9) |
-| D3 | Godkjenningsmodellen, per område | Delvis: prinsipp 9 gir rammen. Regelen per område er åpen |
+| D3 | Godkjenningsmodellen, per område | Delvis: prinsipp 9 gir rammen, og for planer er «maleklar» det du merker selv ([6. des](../beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)). Resten er åpent |
 | D4 | Er PostgreSQL, flere brukere eller flere enheter et mål? | Åpen |
 | D5 | Arkivere kildedokumentene og avslutte AVVIK? | Åpen. Del A av VURDERING er erstattet |
 | D6 | Arbeidsprosessen | Åpen. Til den er avgjort: én agent om gangen, som i OPPGAVER |
 | D7 | Uferdige funksjoner (O-3, O-4, «Maleklar» og andre) | Åpen. «Maleklar» har nå en betydning: prinsipp 5 |
 | D8 | Agentresultater som forsvinner ved ny innlasting | Åpen |
-| D9 | Ordene | Delvis: «malepulten» og «maleklar» er tatt i bruk. Resten er åpent |
+| D9 | Ordene | Delvis: «malepulten» og «maleklar» er tatt i bruk, og «notat» erstatter «avvik» ved malepulten. Resten er åpent |
 | D10 | Testversjon 1: de 15 agentvalgene | Åpen |
 | D11 | Bildejakten | Åpen. Prinsipp 2 gir retningen |
 | D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |
