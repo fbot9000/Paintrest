@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { homedir } from 'node:os';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { DataStore, isInside, moveKeysFrom } from './data-store.ts';
 import { createHandler } from './app.ts';
 import { CredentialStore } from './credential-store.ts';
@@ -10,11 +11,18 @@ import { ResponsesProvider } from './provider.ts';
 import { WebSearch } from './search.ts';
 
 // One fixed folder for everything: data, images, backups and the encrypted keys.
-const dataDir = resolve((process.env.PAINTREST_DATA_DIR ?? '~/Paintrest-data').replace(/^~(?=$|\/)/, homedir()));
+// By default the folder `data` next to the project folder, so the two can be moved together:
+// <collection>/app (this project) and <collection>/data.
+const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dataDir = process.env.PAINTREST_DATA_DIR
+  ? resolve(process.env.PAINTREST_DATA_DIR.replace(/^~(?=$|\/)/, homedir()))
+  : resolve(projectDir, '..', 'data');
 // The keys and the data must never end up in git: refuse a data folder inside the project.
-if (isInside(dataDir, process.cwd())) {
-  console.error(`[api] Datamappen ${dataDir} ligger i prosjektmappen ${process.cwd()}. Nøklene og dataene kan da havne i git. Velg en mappe utenfor prosjektet med PAINTREST_DATA_DIR.`);
-  process.exit(1);
+for (const dir of new Set([projectDir, process.cwd()])) {
+  if (isInside(dataDir, dir)) {
+    console.error(`[api] Datamappen ${dataDir} ligger i prosjektmappen ${dir}. Nøklene og dataene kan da havne i git. Velg en mappe utenfor prosjektet med PAINTREST_DATA_DIR.`);
+    process.exit(1);
+  }
 }
 const data = new DataStore(dataDir);
 const moved = moveKeysFrom(resolve('.paintrest-data'), dataDir);

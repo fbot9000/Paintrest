@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 5. desember 2026, etter O-21 (datamappen utenfor prosjektet).
+**Sist oppdatert:** 5. desember 2026, etter O-22 (samlemappe for koden og dataene).
 
 ## Helse
 
@@ -31,7 +31,7 @@ Bitene kommer fra byggeplanen den første økta laget 9. november (README i «Pr
 | Agent og verksted | Agentkolonnen (Jobber nå, Venter på deg, Samtale) i prosjektet og i verkstedet, miniatyrverkstedet, bildejakt i tre faser, kartlegging av spillet og maleplan med AI. Bildefunn kan dras fra kolonnen til en miniatyr (O-17) | – |
 | Malingssamlingen | Søk og filtre (eierskap, produsent og type, med typene ink, dry og air), legg til en og en (med «Fyll ut med AI»), rediger, skjul og slett for godt, fjern eksempelmalingene, import av en liste eller fil med AI, produktbilder (agenten finner, du velger), og malekjeder som oppskrifter, med oppskriftene malingen er med i | – |
 | Handleliste | Malinger du ikke har fra godkjente planer, og dem du legger til selv. Prioritet, filter per prosjekt og «Kjøpt». Under «Malinger → Handleliste», og fra «Finn fram malingene» i Painting Mode | – |
-| Lagring | Paintrest-serveren og datamappen `~/Paintrest-data`, med revisjon og sikkerhetskopier. Uten server: IndexedDB i nettleseren. Se [ARKITEKTUR.md](ARKITEKTUR.md) | Ekte database |
+| Lagring | Paintrest-serveren og datamappen `data` ved siden av prosjektet, med revisjon og sikkerhetskopier. Uten server: IndexedDB i nettleseren. Se [ARKITEKTUR.md](ARKITEKTUR.md) | Ekte database |
 
 ## Kjente risikoer
 

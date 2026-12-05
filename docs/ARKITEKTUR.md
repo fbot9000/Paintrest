@@ -39,19 +39,22 @@ En godkjent planversjon endres aldri. En endring blir en ny versjon, og den forr
 - **Det som ikke endres:** den gamle versjonens deler og steg, forseglede avvik og `paint_completion`.
 - Detaljene og hva som er antatt, står i avvik 42 i [AVVIK.md](AVVIK.md).
 
-## Lagring: datamappen ~/Paintrest-data
+## Lagring: datamappen ved siden av prosjektet
 
 Paintrest-serveren eier dataene. De ligger i en fast mappe på maskinen, ikke i nettleseren. Derfor ser du de samme dataene uansett port, nettleser eller fane.
 
 ```
-~/Paintrest-data/
-  data.json        prosjektene, med revisjonsnummer
-  files/           bildene (files/trash/ for bilder som er fjernet; ingenting slettes)
-  backups/         sikkerhetskopier av data.json, de 30 siste beholdes
-  master.key, ai_credential.json, search_credential.json   krypterte nøkler
+~/Skunkworks/Paintrest/      samlemappen
+  app/                       dette prosjektet (git)
+  data/                      datamappen
+    data.json                prosjektene, med revisjonsnummer
+    files/                   bildene (files/trash/ for bilder som er fjernet; ingenting slettes)
+    backups/                 sikkerhetskopier av data.json, de 30 siste beholdes
+    master.key, ai_credential.json, search_credential.json   krypterte nøkler
 ```
 
-- Mappen kan flyttes med `PAINTREST_DATA_DIR=/annen/mappe npm run dev`.
+- Serveren bruker mappen `data` ved siden av prosjektmappen. Flyttes samlemappen, følger dataene med ([beslutningen](beslutninger/2026-12-05-samlemappe-for-kode-og-data.md)).
+- En annen mappe velges med `PAINTREST_DATA_DIR=/annen/mappe npm run dev`.
 - Serveren nekter å starte hvis datamappen ligger i prosjektmappen, slik at nøklene og dataene ikke havner i git ([beslutningen](beslutninger/2026-12-05-datamappen-utenfor-prosjektet.md)).
 - Første gang serveren finner en tom datamappe og nettleseren har data fra før, tilbyr appen å flytte dem. Kopien i nettleseren blir liggende urørt.
 - Nøkler fra den gamle mappen `.paintrest-data/` i prosjektet kopieres til datamappen ved oppstart.
@@ -65,8 +68,8 @@ Paintrest-serveren eier dataene. De ligger i en fast mappe på maskinen, ikke i 
 
 Appen virker fullt ut uten AI. Nøkkelen legges inn under «⋯ → Innstillinger: AI, nettsøk og data». Adressen er fylt ut med UiB sin: `https://models.api.uib.no/v1`.
 
-- Nøkkelen sendes én gang fra nettleseren til Paintrest-serveren (`server/`). Serveren krypterer den med AES-256-GCM og lagrer den i `~/Paintrest-data/ai_credential.json`.
-- Hovednøkkelen ligger i `~/Paintrest-data/master.key`, eller i miljøvariabelen `PAINTREST_MASTER_KEY` (64 heksadesimale tegn). Begge filene har tilgang bare for eieren. Datamappen ligger utenfor prosjektet og kommer aldri med i git.
+- Nøkkelen sendes én gang fra nettleseren til Paintrest-serveren (`server/`). Serveren krypterer den med AES-256-GCM og lagrer den i `data/ai_credential.json`.
+- Hovednøkkelen ligger i `data/master.key`, eller i miljøvariabelen `PAINTREST_MASTER_KEY` (64 heksadesimale tegn). Begge filene har tilgang bare for eieren. Datamappen ligger utenfor prosjektet og kommer aldri med i git.
 - Nettleseren får aldri nøkkelen tilbake, bare de fire siste tegnene.
 - Bare `server/provider.ts` bruker den dekrypterte nøkkelen, i ett kall om gangen (`GET /models` og `POST /responses`, `Authorization: Bearer …`).
 - Den publiserte forhåndsvisningen på claude.ai har ingen server. Der står det at nøkkelen må legges inn i en lokal kjøring.

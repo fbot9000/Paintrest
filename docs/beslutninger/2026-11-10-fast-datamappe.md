@@ -1,7 +1,7 @@
 # Dataene ligger i en fast datamappe
 
 - **Dato:** 10. november 2026
-- **Status:** gjelder til en ekte database er valgt. Mappen `~/Paintrest` er erstattet av `~/Paintrest-data` ([beslutningen 5. desember 2026](2026-12-05-datamappen-utenfor-prosjektet.md))
+- **Status:** gjelder til en ekte database er valgt. Mappen `~/Paintrest` er erstattet av `data` i samlemappen `~/Skunkworks/Paintrest` ([utenfor prosjektet](2026-12-05-datamappen-utenfor-prosjektet.md), [samlemappen](2026-12-05-samlemappe-for-kode-og-data.md))
 
 ## Beslutning
 

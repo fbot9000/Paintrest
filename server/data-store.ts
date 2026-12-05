@@ -1,5 +1,5 @@
 /**
- * Paintrest's data on disk, in one fixed folder (default ~/Paintrest-data):
+ * Paintrest's data on disk, in one fixed folder (default ../data next to the project):
  *   data.json   all tables, with a revision number (written atomically)
  *   files/      images and other files, one file per id (+ .type with the media type)
  *   backups/    snapshots of data.json: at start-up and at most once a minute on change; 30 kept

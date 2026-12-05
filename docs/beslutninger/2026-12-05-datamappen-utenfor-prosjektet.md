@@ -1,7 +1,7 @@
 # Dataene ligger i ~/Paintrest-data, utenfor prosjektet
 
 - **Dato:** 5. desember 2026
-- **Status:** gjelder til en ekte database er valgt
+- **Status:** gjelder, men mappen `~/Paintrest-data` er erstattet av [samlemappen](2026-12-05-samlemappe-for-kode-og-data.md) samme dag
 
 ## Beslutning
 

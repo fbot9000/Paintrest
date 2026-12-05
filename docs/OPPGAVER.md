@@ -252,6 +252,14 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **I dag:** prosjektet var flyttet til `~/Paintrest`, som også var datamappen. Nøklene og dataene lå i git-mappen uten å være ignorert.
 - **Ferdig når:** dataene ligger i `~/Paintrest-data`, serveren nekter å bruke en datamappe inne i prosjektet, og datafilene står i `.gitignore` ([beslutningen](beslutninger/2026-12-05-datamappen-utenfor-prosjektet.md)).
 
+### O-22 Samlemappe for koden og dataene
+
+- **Status:** ferdig (5. desember 2026, se commit-loggen)
+- **Avhenger av:** O-21
+- **Berører:** `server/main.ts`, dokumentene om lagring
+- **I dag:** koden lå i `~/Paintrest` og dataene i `~/Paintrest-data`.
+- **Ferdig når:** koden ligger i `~/Skunkworks/Paintrest/app` og dataene i `~/Skunkworks/Paintrest/data`, og serveren finner dataene i mappen `data` ved siden av prosjektet uten oppsett ([beslutningen](beslutninger/2026-12-05-samlemappe-for-kode-og-data.md)).
+
 ## Senere
 
 - Ekte database i stedet for `data.json`. Valget er ikke tatt (avvik 29).
