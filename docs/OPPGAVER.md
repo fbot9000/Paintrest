@@ -44,7 +44,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-5 Kodegrensene
 
-- **Status:** ledig
+- **Status:** pågår, steg 1 (Claude Code-økt på Macen, 6. desember 2026)
 - **Avhenger av:** R-1. Steg 1 (felles typer for klienten og serveren, og døde rester) kan starte straks
 - **Berører:** `server/`, `src/`
 - **I dag:** agenten er spredt over mange filer, typene er kopiert mellom klienten og serveren, og noen ting kan opprettes flere steder (revisjonen 2.7).
