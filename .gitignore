@@ -4,3 +4,10 @@ dist
 .DS_Store
 .paintrest-data
 .env
+# Paintrest data, in case the data folder ends up inside the project
+/data.json
+/data.json.tmp
+/files/
+/backups/
+/master.key
+/*_credential.json

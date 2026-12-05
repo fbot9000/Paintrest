@@ -1,5 +1,5 @@
 /**
- * Paintrest's data on disk, in one fixed folder (default ~/Paintrest):
+ * Paintrest's data on disk, in one fixed folder (default ~/Paintrest-data):
  *   data.json   all tables, with a revision number (written atomically)
  *   files/      images and other files, one file per id (+ .type with the media type)
  *   backups/    snapshots of data.json: at start-up and at most once a minute on change; 30 kept
@@ -7,7 +7,7 @@
  * A step towards the database the schema describes (skjema §4); the API can stay the same.
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { isAbsolute, join, relative, resolve } from 'node:path';
 import { UserError } from './credential-store.ts';
 
 export interface StoredData {
@@ -144,4 +144,10 @@ export function moveKeysFrom(oldDir: string, newDir: string): string[] {
     }
   }
   return moved;
+}
+
+/** True when `dir` is `parent` itself or lies somewhere below it. */
+export function isInside(dir: string, parent: string): boolean {
+  const rel = relative(resolve(parent), resolve(dir));
+  return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
 }

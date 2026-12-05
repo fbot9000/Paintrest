@@ -2,14 +2,14 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 24. november 2026, etter O-19 (dra og slipp i maleplanen).
+**Sist oppdatert:** 5. desember 2026, etter O-21 (datamappen utenfor prosjektet).
 
 ## Helse
 
 | Sjekk | Resultat |
 |---|---|
-| `npm test` | 259 tester i 22 filer går gjennom |
-| `npm run build` | Typesjekk og bygg går gjennom. Vite varsler om at JavaScript-fila er over 500 kB (741 kB, 214 kB gzip) |
+| `npm test` | 260 tester i 22 filer går gjennom |
+| `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 417 kB (124 kB gzip), og sidene lastes når de åpnes (O-10) |
 | Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Antakelser» i [AVVIK.md](AVVIK.md) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |
 
@@ -31,7 +31,7 @@ Bitene kommer fra byggeplanen den første økta laget 9. november (README i «Pr
 | Agent og verksted | Agentkolonnen (Jobber nå, Venter på deg, Samtale) i prosjektet og i verkstedet, miniatyrverkstedet, bildejakt i tre faser, kartlegging av spillet og maleplan med AI. Bildefunn kan dras fra kolonnen til en miniatyr (O-17) | – |
 | Malingssamlingen | Søk og filtre (eierskap, produsent og type, med typene ink, dry og air), legg til en og en (med «Fyll ut med AI»), rediger, skjul og slett for godt, fjern eksempelmalingene, import av en liste eller fil med AI, produktbilder (agenten finner, du velger), og malekjeder som oppskrifter, med oppskriftene malingen er med i | – |
 | Handleliste | Malinger du ikke har fra godkjente planer, og dem du legger til selv. Prioritet, filter per prosjekt og «Kjøpt». Under «Malinger → Handleliste», og fra «Finn fram malingene» i Painting Mode | – |
-| Lagring | Paintrest-serveren og datamappen `~/Paintrest`, med revisjon og sikkerhetskopier. Uten server: IndexedDB i nettleseren. Se [ARKITEKTUR.md](ARKITEKTUR.md) | Ekte database |
+| Lagring | Paintrest-serveren og datamappen `~/Paintrest-data`, med revisjon og sikkerhetskopier. Uten server: IndexedDB i nettleseren. Se [ARKITEKTUR.md](ARKITEKTUR.md) | Ekte database |
 
 ## Kjente risikoer
 

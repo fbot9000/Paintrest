@@ -1,6 +1,6 @@
 /**
  * Persistence through the Paintrest server: the data lives in the fixed data
- * folder (~/Paintrest), whatever port or browser the app runs in.
+ * folder (~/Paintrest-data), whatever port or browser the app runs in.
  *
  * Saves are coalesced (only the newest state is sent) and carry the revision
  * they are based on. If another tab or device saved in between, the server

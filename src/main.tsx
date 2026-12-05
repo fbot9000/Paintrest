@@ -17,7 +17,7 @@ import type { DbState, Persistence } from './data/store';
 
 /**
  * Start-up. With the Paintrest server running, the data lives in its data
- * folder (~/Paintrest) and the port does not matter. Without it (for example
+ * folder (~/Paintrest-data) and the port does not matter. Without it (for example
  * a static preview), the app falls back to this browser's storage and says so.
  */
 async function boot() {

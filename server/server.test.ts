@@ -9,7 +9,7 @@ import { CredentialStore } from './credential-store.ts';
 import { decrypt, encrypt, loadOrCreateMasterKey } from './crypto.ts';
 import { ResponsesProvider } from './provider.ts';
 import { WebSearch } from './search.ts';
-import { DataStore, moveKeysFrom } from './data-store.ts';
+import { DataStore, isInside, moveKeysFrom } from './data-store.ts';
 
 const SECRET = 'sk-test-HEMMELIG-1234567890';
 
@@ -194,6 +194,14 @@ describe('datamappen', () => {
     const other = mkdtempSync(join(tmpdir(), 'paintrest-new2-'));
     writeFileSync(join(other, 'master.key'), 'b'.repeat(64));
     expect(moveKeysFrom(oldDir, other)).toEqual([]);
+  });
+
+  it('kjenner igjen en datamappe inne i prosjektet', () => {
+    expect(isInside('/home/a/Paintrest', '/home/a/Paintrest')).toBe(true);
+    expect(isInside('/home/a/Paintrest/data', '/home/a/Paintrest')).toBe(true);
+    expect(isInside('/home/a/Paintrest-data', '/home/a/Paintrest')).toBe(false);
+    expect(isInside('/home/a', '/home/a/Paintrest')).toBe(false);
+    expect(isInside('/annet/sted', '/home/a/Paintrest')).toBe(false);
   });
 });
 

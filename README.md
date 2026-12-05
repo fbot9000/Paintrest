@@ -28,7 +28,7 @@ npm run build     # typesjekk og produksjonsbygg til dist/
 
 Ved første start får appen eksempeldata: prosjektet Avalon med fire figurer og maleplaner for Merlin og Druid Champions, et tomt prosjekt («Nytt spill 1») og én eksempelteknikk i biblioteket. Eksempeldataene har ingen malinger: malingssamlingen er din egen (se «Malingssamlingen» i [brukerveiledningen](docs/BRUKERVEILEDNING.md)). «⋯ → Tilbakestill eksempeldata» setter dataene tilbake, men beholder malingssamlingen. Du må skrive «tilbakestill» for å bekrefte, og serveren tar en sikkerhetskopi først.
 
-Dataene ligger i `~/Paintrest`, og AI-nøkkelen legges inn under «⋯ → Innstillinger». Se [ARKITEKTUR.md](docs/ARKITEKTUR.md).
+Dataene ligger i `~/Paintrest-data`, og AI-nøkkelen legges inn under «⋯ → Innstillinger». Se [ARKITEKTUR.md](docs/ARKITEKTUR.md).
 
 ## Dokumentene
 

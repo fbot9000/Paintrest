@@ -244,6 +244,14 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
   - De sju valgene brukeren godtok 24. november, er ikke med blant valgene som skal gås gjennom.
   - Taggen `testversjon-1` er pushet, eller commit-hashen står i dokumentet.
 
+### O-21 Datamappen utenfor prosjektet
+
+- **Status:** ferdig (5. desember 2026, se commit-loggen)
+- **Avhenger av:** –
+- **Berører:** `server/main.ts`, `server/data-store.ts`, `.gitignore`, dokumentene om lagring
+- **I dag:** prosjektet var flyttet til `~/Paintrest`, som også var datamappen. Nøklene og dataene lå i git-mappen uten å være ignorert.
+- **Ferdig når:** dataene ligger i `~/Paintrest-data`, serveren nekter å bruke en datamappe inne i prosjektet, og datafilene står i `.gitignore` ([beslutningen](beslutninger/2026-12-05-datamappen-utenfor-prosjektet.md)).
+
 ## Senere
 
 - Ekte database i stedet for `data.json`. Valget er ikke tatt (avvik 29).
