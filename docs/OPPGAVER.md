@@ -2,41 +2,77 @@
 
 Hva som skal gjøres, og hvem som gjør det. Hvordan du tar en oppgave og leverer den, står i [PROSESS.md](PROSESS.md).
 
-## Uka 24.–29. november 2026
+## Rehabiliteringen (fra 5. desember 2026)
 
-Satt av brukeren 24. november, og utvidet samme dag. Ta den øverste ledige oppgaven i ditt spor. Oppgaver som ikke står her, tar du bare etter å ha spurt brukeren.
+Brukeren har satt funksjonsutviklingen på pause. Til rehabiliteringen er ferdig, tar agentene bare R-oppgavene under, i rekkefølgen og med avhengighetene i [rehabilitering/PLAN.md](rehabilitering/PLAN.md). O-oppgavene venter. Feil som hindrer bruk av appen, kan rettes.
 
-**Høyst én agent per spor**, altså to samtidig.
+Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educator's Cookbook, ikke bare bedre dokumentasjon. Grunnlaget er [revisjonen](rehabilitering/REVISJON-2026-12-05.md).
 
-**Tirsdag** ble O-1, O-13 (med O-9), O-2, O-5, O-14, O-15 og O-16 ferdige.
+**Én agent om gangen** til arbeidsprosessen er avgjort (R-4).
 
-**Målet for resten av uka er testversjon 1 (O-20)**, som brukeren tester fredag. Ingen agent ber brukeren teste noe før den er klar. Små valg tar agentene selv, og de samles i testversjonen.
+### R-1 Prinsippene og planen for rehabiliteringen i repoet
 
-Prinsippet for alt som bygges: [enkle prosesser med nok kontroll](beslutninger/2026-11-24-enkle-prosesser-nok-kontroll.md), gjerne med dra og slipp.
+- **Status:** pågår (økta «Paintrest – strukturell rehabilitering», 5. desember 2026)
+- **Avhenger av:** –
+- **Berører:** `docs/`, `CLAUDE.md`, `README.md`
+- **I dag:** prinsippene er godkjent av brukeren 5. desember, men ligger utenfor repoet. Revisjonen og produktspesifikasjonen er utkast utenfor repoet.
+- **Ferdig når:** `docs/PRINSIPPER.md`, `docs/PRODUKTSPESIFIKASJON.md` (utkast) og `docs/rehabilitering/` finnes, beslutningene er skrevet, B-5 er lukket, og CLAUDE.md, PROSESS.md og kildedokumentene viser til prinsippene i stedet for del A av VURDERING.
 
-### Spor A: agenten og maleplanen
+### R-2 Vurder grensesnittet: hva er verdt å bevare
 
-1. **O-17** Agentkolonnen på miniatyrsiden og i verkstedet
-2. **O-19** Dra og slipp i maleplanen og paletten
+- **Status:** ledig
+- **Avhenger av:** R-1
+- **Berører:** `docs/rehabilitering/`, `docs/PRODUKTSPESIFIKASJON.md`
+- **I dag:** grensesnittet oppleves som et KPI-dashbord, men ingenting er vurdert skjerm for skjerm.
+- **Ferdig når:** hver skjerm og flyt er vurdert mot prinsippene, med «bevar», «juster» eller «erstatt» og en begrunnelse, og brukeren har godkjent vurderingen.
 
-### Spor B: malinger, bibliotek og drift
+### R-3 Dokumentene: ett sted for hver ting
 
-1. **O-12** Tester og bygg på GitHub ved hver push til main
-2. **O-18** Handlelisten fra «Finn fram malingene» i Painting Mode
-3. **O-6** Forbedre oppskrifter med agenten
-4. **O-7** Knytt en erfaring til en miniatyr
-5. **O-10** Del opp JavaScript-fila
-6. **O-20** Testversjon 1, når spor A er ferdig med O-17 og O-19. Er de ikke ferdige torsdag kveld, lages den med det som er ferdig da
+- **Status:** ledig
+- **Avhenger av:** R-1, og D5 i planen for arkiveringen
+- **Berører:** `docs/`
+- **I dag:** samme regel står flere steder, og flere dokumenter motsier hverandre (revisjonen 2.5).
+- **Ferdig når:** kriteriene for dokumentene i planen er oppfylt.
 
-### Fredag: brukeren tester testversjon 1
+### R-4 Arbeidsprosessen
 
-Brukeren kjører testversjon 1 lokalt med UiB-nøkkel. Testen mot de ekte tjenestene (O-8) er en del av den.
+- **Status:** ledig
+- **Avhenger av:** D6 i planen
+- **Berører:** `CLAUDE.md`, `docs/PROSESS.md`
+- **I dag:** push rett til `main`, to spor og egne commits for å ta en oppgave. Ingen har ansvaret for helheten, og eksperimenter havner i `main`.
+- **Ferdig når:** PROSESS.md beskriver prosessen brukeren har valgt, med et eget spor for eksperimenter og en fast form for overlevering.
 
-### Felles filer
+### R-5 Kodegrensene
 
-Begge sporene kan endre `src/domain/types.ts`, `src/data/local-commands.ts` og `src/domain/views.ts`. Ta små commits, og hent `main` ofte. Spor A endrer `src/features/workspace/` og rører ikke Painting Mode denne uka. Spor B endrer Painting Mode (O-18) og rører ikke verkstedet.
+- **Status:** ledig
+- **Avhenger av:** R-1. Steg 1 (felles typer for klienten og serveren, og døde rester) kan starte straks
+- **Berører:** `server/`, `src/`
+- **I dag:** agenten er spredt over mange filer, typene er kopiert mellom klienten og serveren, og noen ting kan opprettes flere steder (revisjonen 2.7).
+- **Ferdig når:** kriteriene for koden i planen er oppfylt, uten endring i hva brukeren ser.
 
-**Skjemaversjonen** (`SCHEMA_VERSION` i `src/domain/types.ts`, migrering i `src/data/store.ts`) kan bare økes av ett spor om gangen. Skriv i statuslinja til oppgaven at du øker den, og push endringen alene og tidlig.
+### R-6 Datamodellen
+
+- **Status:** ledig
+- **Avhenger av:** D4 og D13 i planen
+- **Berører:** `src/domain/types.ts`, `src/data/store.ts`, `server/data-store.ts`
+- **I dag:** migreringen legger bare til tabeller, og 35 felt er merket `PROTOTYPE`.
+- **Ferdig når:** kriteriene for datamodellen i planen er oppfylt.
+
+### R-7 Kjernen virker helt
+
+- **Status:** ledig
+- **Avhenger av:** R-2
+- **Berører:** avgjøres i R-2
+- **I dag:** mye virker nesten, men ingen flyt er prøvd fra start til slutt med ekte data.
+- **Ferdig når:** du kan lage en plan, avgjøre at den er maleklar og følge den på iPad ved malepulten, og det er prøvd på Macen med ekte data.
+
+### R-8 Testversjon 2
+
+- **Status:** ledig
+- **Avhenger av:** R-7
+- **Berører:** `docs/testversjoner/`
+- **I dag:** testversjon 1 fikk aldri tilbakemelding.
+- **Ferdig når:** brukeren har testet versjonen, og tilbakemeldingen og avgjørelsene står i dokumentet.
 
 ## Venter på brukeren
 
