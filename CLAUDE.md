@@ -12,17 +12,22 @@ Gjelder alle økter, også når flere agenter jobber samtidig. Les [docs/PROSESS
 
 | Spørsmål | Svaret står i |
 |---|---|
+| Hva er Paintrest, og hvilke prinsipper gjelder? | [docs/PRINSIPPER.md](docs/PRINSIPPER.md) |
+| Hva skal Paintrest gjøre, konkret? | [docs/PRODUKTSPESIFIKASJON.md](docs/PRODUKTSPESIFIKASJON.md) (utkast, skiller «bestemt» og «forslag») |
+| Hvordan går rehabiliteringen? | [docs/rehabilitering/PLAN.md](docs/rehabilitering/PLAN.md) |
 | Hva skal gjøres, og hvem gjør det? | [docs/OPPGAVER.md](docs/OPPGAVER.md) |
 | Hva er bygget? | [docs/STATUS.md](docs/STATUS.md) |
 | Hva har brukeren bestemt? | [docs/beslutninger/](docs/beslutninger/) |
-| Hva var den opprinnelige tanken, og hvilke prinsipper bør vi holde fast ved? | [docs/kilder/VURDERING.md](docs/kilder/VURDERING.md), og dokumentene i [docs/kilder/](docs/kilder/README.md) |
+| Hva var den opprinnelige tanken? | [docs/kilder/](docs/kilder/README.md). Historisk grunnlag, ikke krav |
 | Hvor avviker koden fra kildedokumentene? | [docs/AVVIK.md](docs/AVVIK.md) |
 | Hvordan virker appen? | [docs/BRUKERVEILEDNING.md](docs/BRUKERVEILEDNING.md) |
 | Hvordan er koden bygd opp? | [docs/ARKITEKTUR.md](docs/ARKITEKTUR.md) |
 
 Koden og testene er fasiten for hva som finnes. Motsier et dokument koden, er dokumentet feil: rett det i samme push.
 
-Brukerens beslutninger går foran kildedokumentene. Kildedokumentene er historisk grunnlag fra 8. og 9. november 2026, ikke krav. Bruk dem til å forstå intensjonen. De tre originaldokumentene endres aldri, men [VURDERING.md](docs/kilder/VURDERING.md) holdes oppdatert: når noe i del A eller C er bygget eller avgjort, retter du kolonnen «I dag». Vil du gjøre noe som bryter med et prinsipp i del A av VURDERING.md, spør brukeren først.
+[Prinsippene](docs/PRINSIPPER.md) er godkjent av brukeren og går foran alt annet unntatt brukerens beslutninger. Vil du gjøre noe som bryter med et av dem, spør brukeren først. Kildedokumentene er historisk grunnlag fra 8. og 9. november 2026, ikke krav. Bruk dem til å forstå intensjonen. De tre originaldokumentene endres aldri. Del A av [VURDERING.md](docs/kilder/VURDERING.md) er erstattet av prinsippene. Del C holdes oppdatert til rehabiliteringen har avgjort hva som skjer med den (D5).
+
+**Rehabiliteringen pågår.** Funksjonsutviklingen er satt på pause ([beslutningen](docs/beslutninger/2026-12-05-rehabilitering-grensesnittet-forst.md)). Ta bare R-oppgavene i OPPGAVER.md.
 
 ## Arbeidsflyt
 
@@ -33,8 +38,8 @@ Brukerens beslutninger går foran kildedokumentene. Kildedokumentene er historis
 
 ## Spør brukeren
 
-- før du tar en oppgave som ikke står i ukeplanen øverst i OPPGAVER.md
-- når et produktvalg er stort: det endrer hvordan brukeren jobber, sletter eller endrer data brukeren allerede har, eller går mot en beslutning eller et prinsipp i del A av VURDERING.md. Skriv svaret som en beslutning i `docs/beslutninger/`
+- før du tar en oppgave som ikke står i planen øverst i OPPGAVER.md
+- når et produktvalg er stort: det endrer hvordan brukeren jobber, sletter eller endrer data brukeren allerede har, eller går mot en beslutning eller et av [prinsippene](docs/PRINSIPPER.md). Skriv svaret som en beslutning i `docs/beslutninger/`
 - før du sletter data, kode du ikke har skrevet, eller noe som ikke kan angres
 
 **Små valg tar du selv**, ut fra beslutningene og særlig [enkle prosesser med nok kontroll](docs/beslutninger/2026-11-24-enkle-prosesser-nok-kontroll.md). Før dem som «Antatt av agenten» i AVVIK.md. Brukeren går gjennom dem samlet i neste testversjon.

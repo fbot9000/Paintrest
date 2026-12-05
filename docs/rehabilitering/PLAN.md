@@ -1,0 +1,134 @@
+# Plan for rehabiliteringen
+
+Startet 5. desember 2026. Oppgavene (R-1 til R-8) står i [OPPGAVER.md](../OPPGAVER.md). Bakgrunnen og funnene står i [revisjonsrapporten](REVISJON-2026-12-05.md).
+
+## Målet
+
+Paintrest skal bli like helhetlig, oversiktlig og håndterbart som The Educator's Cookbook, og ikke bare få bedre dokumentasjon. For brukeren betyr det at noe virker helt, ikke at mye virker nesten.
+
+Dette er ikke en omstart. Det verdifulle i det som er laget, tas vare på, også kode, design, data og det vi har lært av eksperimentene. Eksperimenter kan arkiveres uten å være en del av appen.
+
+## Det som er bestemt
+
+Alt dette bestemte brukeren 5. desember 2026:
+
+- **[Prinsippene](../PRINSIPPER.md)** er godkjent og erstatter del A av `kilder/VURDERING.md` ([beslutningen](../beslutninger/2026-12-05-prinsippene-for-paintrest.md)).
+- **Grensesnittet først, agenten etterpå:**
+  - Funksjonsutviklingen er satt på pause.
+  - Grensesnittet bygges først, og agentstøtten kommer etterpå.
+  - Ingenting i grensesnittet erstattes før det er vurdert hva som er verdt å bevare.
+
+  Se [beslutningen](../beslutninger/2026-12-05-rehabilitering-grensesnittet-forst.md).
+- **[Produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md)** er utgangspunktet for å samle de konkrete produktvalgene. Skillet mellom «bestemt» og «forslag» beholdes.
+
+## Rekkefølge
+
+```
+R-1  Prinsippene og planen i repoet                      ferdig når denne planen er pushet
+ │
+ ├── R-2  Vurder grensesnittet: hva er verdt å bevare    sammen med brukeren
+ │     │
+ │     └── R-7  Kjernen virker helt: plan → maleklar → malepulten på iPad
+ │            │
+ │            └── R-8  Testversjon 2, med tilbakemelding
+ │
+ ├── R-3  Dokumentene: ett sted for hver ting            arkiveringen venter på D5
+ ├── R-4  Arbeidsprosessen                               venter på D6
+ ├── R-5  Kodegrensene                                   steg 1 kan starte straks
+ └── R-6  Datamodellen                                   venter på D4 og D13
+```
+
+R-3, R-5 og R-6 skal være ferdige før R-8. R-7 bygger på det R-2 og R-5 har ryddet.
+
+### R-2 Vurder grensesnittet
+
+Hver skjerm og hver flyt vurderes mot prinsippene og lakmustesten. Hver av dem får «bevar», «juster» eller «erstatt», med en begrunnelse.
+
+- **Agenten gjør:** en første gjennomgang i appen, med eksempeldata.
+- **Brukeren gjør:** avgjør.
+
+Resultatet går inn i produktspesifikasjonen som «bestemt», og bestemmer innholdet i R-7.
+
+### R-3 Dokumentene
+
+Revisjonen, del 4.2 og 5, beskriver arbeidet:
+
+- **Tabell over hva som avgjør hva.** CLAUDE.md får en tabell over hvilke dokumenter som avgjør hva. Arkivet er bare referanse.
+- **Produktvalg samles i produktspesifikasjonen.** Valg fra AVVIK, BRUKERVEILEDNING og beslutningene samles der, merket «bestemt» eller «forslag».
+- **ARKITEKTUR skrives på nytt etter koden.** Den skal ha:
+  - modulkart
+  - datamodell med historikk for skjemaversjonene
+  - agentens oppdrag
+  - API
+  - lagring
+  - A11 og A12 som tekniske regler
+- **Ordliste** i produktspesifikasjonen.
+- **BRUKERVEILEDNING og STATUS** ordnes etter område.
+- **Motsigelsene i revisjonen, del 2.5,** rettes.
+- **Til arkivet**, når D5 er avgjort: AVVIK.md, BIT7-KUNNSKAP.md og kildedokumentene med VURDERING.
+
+### R-5 Kodegrensene
+
+Revisjonen, del 4.3–4.5. Ingen steg endrer det brukeren ser. Der testene mangler, skrives de før koden flyttes.
+
+| Steg | Innhold |
+|---|---|
+| 1 | Felles typer for klienten og serveren, felles små hjelpere. Døde rester fjernes, med D12 for det som er data |
+| 2 | Én skrivevei per ting, og én regel for å kjenne igjen en maling |
+| 3 | Agenten som én modul, med ett oppdrag per fil |
+| 4 | Lagdelingen, en test som sjekker importene, og felles komponenter og CSS |
+
+## Avklaringer
+
+D1–D14 står i revisjonen, del 7. Status 5. desember:
+
+| | Spørsmål | Status |
+|---|---|---|
+| D1 | Prinsippene | **Besvart:** [PRINSIPPER.md](../PRINSIPPER.md) |
+| D2 | Hvor sentral er agenten? | **Besvart:** grensesnittet først, og agenten hjelper (prinsipp 9) |
+| D3 | Godkjenningsmodellen, per område | Delvis: prinsipp 9 gir rammen. Regelen per område er åpen |
+| D4 | Er PostgreSQL, flere brukere eller flere enheter et mål? | Åpen |
+| D5 | Arkivere kildedokumentene og avslutte AVVIK? | Åpen. Del A av VURDERING er erstattet |
+| D6 | Arbeidsprosessen | Åpen. Til den er avgjort: én agent om gangen, som i OPPGAVER |
+| D7 | Uferdige funksjoner (O-3, O-4, «Maleklar» og andre) | Åpen. «Maleklar» har nå en betydning: prinsipp 5 |
+| D8 | Agentresultater som forsvinner ved ny innlasting | Åpen |
+| D9 | Ordene | Delvis: «malepulten» og «maleklar» er tatt i bruk. Resten er åpent |
+| D10 | Testversjon 1: de 15 agentvalgene | Åpen |
+| D11 | Bildejakten | Åpen. Prinsipp 2 gir retningen |
+| D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |
+| D13 | Forsøkene i datamodellen (`PROTOTYPE`) | Åpen |
+| D14 | Hvor verifiseringen skjer | Delvis: R-7 prøves på Macen med ekte data |
+
+## Fra del A av VURDERING til prinsippene
+
+Del A av `kilder/VURDERING.md` var et forslag fra 24. november. Brukeren bekreftet ikke prinsippene enkeltvis, men godkjente [PRINSIPPER.md](../PRINSIPPER.md), som tar vare på dem slik:
+
+| Del A | Nå |
+|---|---|
+| A1 appen kan brukes fullt ut uten AI | Prinsipp 9 |
+| A2 du tar valgene, ingenting skjer i det skjulte | Prinsipp 9 |
+| A3 eksakte malingsprodukter | Prinsipp 3, for den maleklare planen |
+| A4 skill kildegrunnlag, antakelser, godkjente valg og erfaring | Prinsipp 8 |
+| A5 agenten dikter ikke opp | Prinsipp 9 |
+| A6 en godkjent plan endres aldri i stillhet | Prinsipp 9 (og prinsipp 5) |
+| A7 planfremdrift og malefremdrift er to ting | Prinsipp 6 |
+| A8 minst mulig administrasjon | Prinsipp 10 |
+| A9 gjenbruk er en grunnverdi | Prinsipp 7 |
+| A10 research på stor skjerm, maling på iPad | «To øyeblikk» |
+| A11 API-nøkkelen er kryptert | Teknisk regel. Flyttes til ARKITEKTUR (R-3) og gjelder fortsatt |
+| A12 endringer har historikk | Teknisk regel. Flyttes til ARKITEKTUR (R-3) og gjelder fortsatt |
+| A13 nye objekter kan være ufullstendige | Prinsipp 4 |
+
+## Når rehabiliteringen er ferdig
+
+Kriteriene står i revisjonen, del 8. Disse er endret eller kommet til siden da:
+
+- **Produktet:**
+  - PRINSIPPER.md er godkjent (ferdig 5. desember).
+  - Produktspesifikasjonen har ikke lenger produktvalg som også står i andre dokumenter.
+- **Grensesnittet:**
+  - R-2 er godkjent.
+  - Kjernen (plan → maleklar → malepulten) består lakmustesten i prinsippene.
+  - Brukeren har prøvd kjernen på iPad og sier at den virker helt.
+- **Prosjektet:**
+  - En ny agent kan bare ut fra CLAUDE.md, PRINSIPPER.md og PRODUKTSPESIFIKASJON.md svare riktig på hva Paintrest er, hva det ikke skal bli, og hvor en gitt ting hører hjemme i koden.

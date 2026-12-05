@@ -1,0 +1,66 @@
+# Produktspesifikasjon (utkast)
+
+**Utkast, startet 5. desember 2026.** Godkjent av brukeren som utgangspunkt for videre konsolidering, men ikke ferdig. Her står de konkrete produktvalgene. [Prinsippene](PRINSIPPER.md) sier *hvorfor* Paintrest er som det er; spesifikasjonen sier *hva* Paintrest gjør. Rehabiliteringen samler produktvalg hit fra de andre dokumentene ([planen](rehabilitering/PLAN.md), R-2 og R-3).
+
+Hvert punkt er merket. Skillet beholdes:
+
+- **Bestemt:** brukeren har bestemt det, med dato.
+- **Forslag:** foreslått av en agent, ikke bestemt. Brukeren avgjør forslagene i R-2 eller senere.
+
+Beslutningene i [beslutninger/](beslutninger/) gjelder fortsatt. Hvordan de passer inn her, gås gjennom når spesifikasjonen skrives ferdig.
+
+---
+
+## Retning for utviklingen
+
+| | Valg | Når |
+|---|---|---|
+| Bestemt | Funksjonsutviklingen er satt på pause til rehabiliteringen er ferdig | 5. des |
+| Bestemt | Grensesnittet bygges først, slik at du får ferdig malte miniatyrer. Agentstøtte legges til etterpå, for å fylle grensesnittet | 5. des |
+| Bestemt | Paintrest skal føles som et brettspill, ikke som et KPI-dashbord, med grensesnittet i Cookbook som inspirasjon | 5. des |
+| Bestemt | Vi bygger på styrken: å finne gode bilder, bruke dem aktivt og vise funnene godt | 5. des |
+| Bestemt | Vi starter med prinsippene, ikke med designstudier. Figma har fungert middels | 5. des |
+| Bestemt | Ingenting i dagens grensesnitt erstattes før det er vurdert hva som er verdt å bevare (R-2) | 5. des |
+| Forslag | Datamodellen, planversjonene, lagringen og serveren beholdes som grunnmur | – |
+
+## Planleggingen
+
+| | Valg | Når |
+|---|---|---|
+| Bestemt | Navnet er bevisst Paint + Pinterest | 5. des |
+| Bestemt | Gode bilder du kan bruke, er det viktigste. Hvor de kommer fra, er ikke det viktige | 5. des |
+| Forslag | En tavle per figur, der bildene samles, som på Pinterest | – |
+| Forslag | Hvert bilde kan få en jobb i planen: illustrasjonen, referansen ved malepulten, grunnlaget for fargene eller bildet til et steg | – |
+| Forslag | Bilder kommer inn ved å lime inn, dra fra nettleseren eller laste opp. Kilden lagres i bakgrunnen | – |
+| Forslag | Å velge bort et bilde er like lett som å legge det til | – |
+| Forslag | Funnene kan sammenlignes: flere malte versjoner av samme figur side om side, fargene i et bilde ved siden av malingene du har, og det malte eksempelet ved siden av steget det viser | – |
+| Bestemt | Eksakte malingsprodukter kreves i den maleklare planen, ikke når du utforsker | 5. des |
+| Forslag | Mangler planen en maling, havner den på handlelisten før du går ut i verkstedet | – |
+
+## Malepulten (Painting Mode)
+
+| | Valg | Når |
+|---|---|---|
+| Bestemt | iPad ved malepulten | 5. des |
+| Bestemt | Du avgjør selv når en plan er maleklar. Det kreves ikke at alle felt er fylt ut, og kjente teknikker trenger ikke forklares på nytt | 5. des |
+| Forslag | Painting Mode viser ingen nye forslag, alternativer eller research. Unntaket er «Planen virker ikke», som sender deg tilbake til planleggingen. Dette finnes i appen i dag | – |
+| Forslag | Hvor langt du har kommet, ser du på hvor figurene står, ikke på prosenter og statusmerker | – |
+
+## Kunnskapen
+
+| | Valg | Når |
+|---|---|---|
+| Forslag | En plan kan vise til en teknikk eller oppskrift i stedet for å forklare den på nytt. Dette finnes delvis i dag (O-2) | – |
+
+## Agenten
+
+| | Valg | Når |
+|---|---|---|
+| Forslag | Agenten fyller de samme tingene som du fyller for hånd. Den har ingen egen kolonne og ingen egne skjermer | – |
+| Forslag | Agenten hjelper i planleggingen, ikke ved malepulten | – |
+
+## Prioritert ned
+
+| | Valg | Når |
+|---|---|---|
+| Bestemt | Bilde av din egen ferdige figur er langt fra prioritet | 5. des |

@@ -37,11 +37,14 @@ Hvert tema har ett dokument. Står noe to steder, er det en feil.
 | Dokument | Hva det svarer på |
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | Reglene alle agenter følger |
+| [docs/PRINSIPPER.md](docs/PRINSIPPER.md) | Hva Paintrest er, og prinsippene som gjelder |
+| [docs/PRODUKTSPESIFIKASJON.md](docs/PRODUKTSPESIFIKASJON.md) | Hva Paintrest skal gjøre, konkret (utkast) |
+| [docs/rehabilitering/](docs/rehabilitering/PLAN.md) | Rehabiliteringen: revisjonen og planen |
 | [docs/PROSESS.md](docs/PROSESS.md) | Hvordan vi jobber: oppgaver, commits, testing og push |
 | [docs/OPPGAVER.md](docs/OPPGAVER.md) | Hva som skal gjøres, og hvem som gjør det |
 | [docs/STATUS.md](docs/STATUS.md) | Hva som er bygget, hva som er sjekket, og kjente risikoer |
 | [docs/beslutninger/](docs/beslutninger/) | Brukerens beslutninger, én fil per beslutning |
-| [docs/kilder/](docs/kilder/README.md) | Det opprinnelige grunnlaget (produktspesifikasjon, datamodell og databaseskjema), og en vurdering av hva som fortsatt gjelder. Historisk grunnlag, ikke fasit |
+| [docs/kilder/](docs/kilder/README.md) | Det opprinnelige grunnlaget (produktspesifikasjon, datamodell og databaseskjema), og en vurdering av det. Historisk grunnlag, ikke fasit |
 | [docs/AVVIK.md](docs/AVVIK.md) | Hvor prototypen avviker fra kildedokumentene, og antakelser som ikke er bekreftet |
 | [docs/BRUKERVEILEDNING.md](docs/BRUKERVEILEDNING.md) | Slik virker appen |
 | [docs/ARKITEKTUR.md](docs/ARKITEKTUR.md) | Kodestruktur, lagring og AI-nøkkel |

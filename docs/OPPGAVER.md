@@ -12,7 +12,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-1 Prinsippene og planen for rehabiliteringen i repoet
 
-- **Status:** pågår (økta «Paintrest – strukturell rehabilitering», 5. desember 2026)
+- **Status:** ferdig (5. desember 2026, se commit-loggen)
 - **Avhenger av:** –
 - **Berører:** `docs/`, `CLAUDE.md`, `README.md`
 - **I dag:** prinsippene er godkjent av brukeren 5. desember, men ligger utenfor repoet. Revisjonen og produktspesifikasjonen er utkast utenfor repoet.
@@ -96,7 +96,11 @@ Spørsmål og handlinger bare brukeren kan ta. Ingen agent begynner på det som 
 
 ### B-5 Bekreft prinsippene fra kildedokumentene
 
-Del A i [kilder/VURDERING.md](kilder/VURDERING.md) har 13 prinsipper fra de opprinnelige dokumentene som ser ut til å gjelde fortsatt. Si hvilke som skal gjelde, endres eller strykes. De du bekrefter, skrives som en beslutning. Til da er de et forslag.
+**Besvart** 5. desember 2026. Brukeren godkjente [PRINSIPPER.md](PRINSIPPER.md), som erstatter del A av VURDERING ([beslutningen](beslutninger/2026-12-05-prinsippene-for-paintrest.md)).
+
+### B-6 Avklaringene i rehabiliteringen
+
+D3–D14 i [rehabilitering/PLAN.md](rehabilitering/PLAN.md) står åpne. R-oppgavene sier hvilke de venter på.
 
 ## Oppgaver
 

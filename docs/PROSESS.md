@@ -36,7 +36,7 @@ Har økta fått en egen branch (`claude/…`), kan du jobbe i den lokalt, men du
 - Små commits, som hver for seg går gjennom testene. Commit-meldingen er på norsk, og første linje sier hva som er endret.
 - Hold deg til oppgaven. Ser du noe annet som bør gjøres, legg det til i OPPGAVER.md som en ny oppgave.
 - Store produktvalg spør du brukeren om, og svaret skrives som en beslutning (se steg 5). Små valg tar du selv, ut fra beslutningene og [enkle prosesser med nok kontroll](beslutninger/2026-11-24-enkle-prosesser-nok-kontroll.md). Før dem som «Antatt av agenten» i AVVIK.md. Hva som er stort, står i CLAUDE.md.
-- Bryter arbeidet med et prinsipp i del A av [kilder/VURDERING.md](kilder/VURDERING.md), spør brukeren før du gjør det. Kildedokumentene er historisk grunnlag. Bruk dem til å forstå intensjonen, men følg beslutningene når de sier noe annet.
+- Bryter arbeidet med et av [prinsippene](PRINSIPPER.md), spør brukeren før du gjør det. Kildedokumentene er historisk grunnlag. Bruk dem til å forstå intensjonen, men følg beslutningene når de sier noe annet.
 - Ny oppførsel får tester.
 
 ## 4. Sjekk
@@ -65,7 +65,8 @@ Dokumentene oppdateres i samme push som koden. Hvert tema har ett dokument:
 | Koden avviker fra kildedokumentene | Nytt punkt i [AVVIK.md](AVVIK.md), med neste ledige nummer |
 | Noe er antatt om en ekstern tjeneste | «Antakelser» i [AVVIK.md](AVVIK.md) |
 | Kodestruktur, lagring eller nøkler endres | [ARKITEKTUR.md](ARKITEKTUR.md) |
-| Noe i del A eller C av vurderingen er bygget eller avgjort | «I dag» i [kilder/VURDERING.md](kilder/VURDERING.md) |
+| Et produktvalg er tatt eller foreslått | [PRODUKTSPESIFIKASJON.md](PRODUKTSPESIFIKASJON.md), merket «bestemt» eller «forslag» |
+| Noe i del C av vurderingen er bygget eller avgjort | «I dag» i [kilder/VURDERING.md](kilder/VURDERING.md) |
 
 Står noe to steder, eller motsier et dokument koden, er dokumentet feil. Rett det.
 

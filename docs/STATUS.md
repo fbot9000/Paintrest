@@ -4,6 +4,8 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 
 **Sist oppdatert:** 5. desember 2026, etter O-22 (samlemappe for koden og dataene).
 
+**Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
+
 ## Helse
 
 | Sjekk | Resultat |

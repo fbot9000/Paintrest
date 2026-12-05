@@ -1,5 +1,7 @@
 # Vurdering av kildedokumentene
 
+> **Del A er erstattet** av [PRINSIPPER.md](../PRINSIPPER.md), som brukeren godkjente 5. desember 2026 ([beslutningen](../beslutninger/2026-12-05-prinsippene-for-paintrest.md)). Del A står igjen som historikk. Hvor hvert prinsipp havnet, står i [rehabilitering/PLAN.md](../rehabilitering/PLAN.md).
+
 Gjort 24. november 2026, mot koden på `main` og brukerens beslutninger. «I dag» er oppdatert samme dag, etter at O-1, O-2, O-5, O-13, O-14, O-15 og O-16 var ferdige. Gjelder:
 
 - [produktspesifikasjon-v2.0.md](produktspesifikasjon-v2.0.md) (8. november, filnavn «hovedkonsept»), kalt **spec** under
