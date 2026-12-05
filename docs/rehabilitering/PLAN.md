@@ -47,7 +47,7 @@ Hver skjerm og hver flyt vurderes mot prinsippene og lakmustesten. Hver av dem f
 - **Agenten gjør:** en første gjennomgang i appen, med eksempeldata.
 - **Brukeren gjør:** avgjør.
 
-Resultatet går inn i produktspesifikasjonen som «bestemt», og bestemmer innholdet i R-7.
+Resultatet går inn i produktspesifikasjonen som «bestemt», og bestemmer innholdet i R-7. Arbeidsdokument: [R-2-grensesnittet.md](R-2-grensesnittet.md). Del 1 (kjerneflyten) er klar for brukeren.
 
 ### R-3 Dokumentene
 
