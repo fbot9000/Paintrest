@@ -41,10 +41,12 @@ Det står ingen tall eller fremdriftsstolper. Tallene leses opp for skjermlesere
 
 Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for miniatyren, som bruker hele skjermen:
 
-- **Venstre: bildene av miniatyren.** Bildet du har valgt vises stort, og du kan zoome. Her gjør du et bilde til illustrasjon, fjerner bilder, åpner kilden og krysser av for hvilke bilder (høyst 4) maleplanen skal bygge på.
+- **Venstre: bildene av miniatyren** (på Maleplan og Palett). Bildet du har valgt vises stort, og du kan zoome. Her gjør du et bilde til illustrasjon, fjerner bilder, åpner kilden og krysser av for hvilke bilder (høyst 4) maleplanen skal bygge på.
 - **Midten: faner.**
   - **Bilder:**
-    - «Let etter bilder med AI» starter en bildejakt på flere språk.
+    - **Tavla** øverst viser bildene du har valgt, store, som på Pinterest. Trykk på et bilde for å zoome. «⋯» under bildet gjør det til illustrasjon, åpner kilden eller fjerner det. På denne fanen er tavla i stedet for bildekolonnen til venstre.
+    - Under tavla limer du inn et bilde eller en lenke fra nettet, eller laster opp.
+    - «Let etter bilder med AI» (når agenten er på) starter en bildejakt på flere språk.
     - Bilder fra sidene agenten leser, dukker opp underveis, og du kan velge med en gang.
     - Agentens forslag kommer med sikkerhet, norsk begrunnelse og originaltekst.
     - Du kan også velge en kilde i høyre kolonne og hente bilder fra den uten AI, eller laste opp et bilde.

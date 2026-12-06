@@ -48,8 +48,10 @@ function view(t: Tables, s: MiniatureSubject) {
   return { proposals, suggested, saved, read, videos, savedVideos, guides, savedGuides, tagged, likely };
 }
 
-export function ImagesTab({ subject: s, game, run, browseUrl, setBrowseUrl, referenceFileId, review = null }: {
-  subject: MiniatureSubject; game: string; run: Run | null; browseUrl: string | null; setBrowseUrl: (u: string | null) => void; referenceFileId: Id | null;
+export function ImagesTab({ subject: s, game, run, browseUrl, setBrowseUrl, referenceFileId, hasRefs, review = null }: {
+  subject: MiniatureSubject; game: string; run: Run | null; browseUrl: string | null; setBrowseUrl: (u: string | null) => void; /** The miniature already has pictures (they are shown as the board above). */
+  hasRefs: boolean;
+  referenceFileId: Id | null;
   /** «Gjennomgang»: the pictures the agent is sure of are ticked in advance, and saving can go straight on to the next miniature. */
   review?: { next: () => void; nextName: string | null } | null;
 }) {
@@ -375,9 +377,10 @@ export function ImagesTab({ subject: s, game, run, browseUrl, setBrowseUrl, refe
         </section>
       )}
 
-      {!data.suggested.length && !videos.length && !guides.length && !identity && !livePages.length && !browseUrl && !pasted.length && (
+      {!hasRefs && !data.suggested.length && !videos.length && !guides.length && !identity && !livePages.length && !browseUrl && !pasted.length && (
         <div className="ws-empty">
-          <p>Ingen bilder å velge mellom ennå.</p>
+          <p>Ingen bilder ennå.</p>
+          <p className="small muted">Lim inn et bilde eller en lenke fra nettet i feltet over, eller last opp et bilde. Bildene du velger, blir tavla for figuren.</p>
         </div>
       )}
 

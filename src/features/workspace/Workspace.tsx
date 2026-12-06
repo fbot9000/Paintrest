@@ -142,8 +142,8 @@ function WorkspacePage() {
         </p>
       )}
 
-      <div className={`ws-body ${!agentLayer ? 'no-agent' : agentOpen ? 'agent-open' : 'agent-closed'} ${collapsed ? 'refs-collapsed' : ''} ${data.refs.length ? '' : 'no-refs'} ${drop.over === s.id ? 'drop-over' : ''}`} {...drop.dropOn(s.id)}>
-        {data.refs.length > 0 && <aside className="ws-refs" aria-label="Bilder av miniatyren">
+      <div className={`ws-body ${!agentLayer ? 'no-agent' : agentOpen ? 'agent-open' : 'agent-closed'} ${collapsed ? 'refs-collapsed' : ''} ${data.refs.length && tab !== 'bilder' ? '' : 'no-refs'} ${drop.over === s.id ? 'drop-over' : ''}`} {...drop.dropOn(s.id)}>
+        {data.refs.length > 0 && tab !== 'bilder' && <aside className="ws-refs" aria-label="Bilder av miniatyren">
           <button type="button" className="ws-refs-toggle" onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed}
             aria-label={collapsed ? 'Vis bildekolonnen' : 'Skjul bildekolonnen'} title={collapsed ? 'Vis bildene' : 'Skjul bildene'}>{collapsed ? '›' : '‹'}</button>
           {collapsed ? (
@@ -198,7 +198,30 @@ function WorkspacePage() {
         </aside>}
 
         <main className="ws-main">
-          {tab === 'bilder' && <ImagesTab subject={s} game={data.game} run={imagesRun} browseUrl={browseUrl} setBrowseUrl={setBrowseUrl} referenceFileId={data.refs.find((r) => r.cover)?.file_id ?? data.refs[0]?.file_id ?? null}
+          {tab === 'bilder' && data.refs.length > 0 && (
+            <section className="ws-board" aria-label="Bildene du har valgt">
+              {data.refs.map((r) => (
+                <figure key={r.asset.id} className="ws-board-item">
+                  <button type="button" className="ws-board-pic" onClick={() => { setViewing(r.asset.id); setZoom(true); }} aria-label={`Forstørr ${r.label}`}>
+                    <FileImage fileId={r.file_id} alt={r.label} className="ws-board-img" />
+                    {r.cover && <span className="ws-star" title="Illustrasjon" aria-label="Illustrasjon">★</span>}
+                  </button>
+                  <figcaption>
+                    <span className="small" title={[r.label, r.source.title, r.source.creator].filter(Boolean).join(' · ')}>{r.source.creator ?? r.source.title ?? r.label}</span>
+                    <details className="pd-more">
+                      <summary aria-label="Valg for bildet">⋯</summary>
+                      <div className="pd-menu">
+                        {!r.cover && <button type="button" onClick={(e) => { closeMenu(e); run((c) => c.setSubjectCover(s.id, r.asset.id)); }}>Gjør til illustrasjon</button>}
+                        {r.source.url && <button type="button" onClick={(e) => { closeMenu(e); window.open(r.source.url!, '_blank', 'noreferrer'); }}>Åpne kilden ↗</button>}
+                        <button type="button" className="danger" onClick={(e) => { closeMenu(e); run((c) => c.detachSubjectImage(s.id, r.asset.id)); }}>Fjern bildet</button>
+                      </div>
+                    </details>
+                  </figcaption>
+                </figure>
+              ))}
+            </section>
+          )}
+          {tab === 'bilder' && <ImagesTab subject={s} game={data.game} run={imagesRun} browseUrl={browseUrl} setBrowseUrl={setBrowseUrl} referenceFileId={data.refs.find((r) => r.cover)?.file_id ?? data.refs[0]?.file_id ?? null} hasRefs={data.refs.length > 0}
             review={review ? { next: review.next ? () => navigate(`${base}/${review.next!.subject_id}/bilder?gjennomgang=1`) : () => navigate(`/p/${projectId}/miniatyrer`), nextName: review.next?.name ?? null } : null} />}
           {tab === 'bilder' && data.sources.length > 0 && (
             <section className="ws-sources" aria-label="Kilder for spillet">
