@@ -7,7 +7,8 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useApp, useView } from '../../app/context';
-import { describeOps, matchProduct, planProductRefs, productKey, proposalTitle } from '../../domain/agent';
+import { describeOps, planProductRefs, productKey, proposalTitle } from '../../domain/agent';
+import { matchProduct } from '../../domain/paints';
 import type { CatalogChangePayload, CatalogSubjectPayload, PaintPlanPayload, ReferenceSelectionPayload, SourceRef } from '../../domain/agent';
 import type { ResearchEvent } from '../../domain/ai';
 import { runs, useRuns } from '../../app/runs';

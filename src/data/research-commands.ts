@@ -1,6 +1,7 @@
 import { CommandError } from '../domain/commands';
 import { newId, now } from '../domain/ids';
-import { describeOps, matchProduct, planProductRefs, productKey, proposalTitle, recipeProductRefs, variantsText } from '../domain/agent';
+import { describeOps, planProductRefs, productKey, proposalTitle, recipeProductRefs, variantsText } from '../domain/agent';
+import { guessKind, matchProduct } from '../domain/paints';
 import type { CatalogChangePayload, CatalogSubjectPayload, KnowledgeImage, NormalisedProposal, PaintPlanPayload, PaletteItem, ProductRef, ProposalKind, RecipePayload, ReferenceSelectionPayload, SourceRead, SourceRef, SubjectFields, TechniquePayload } from '../domain/agent';
 import type { AgentCommands, ApproveOptions, ProposalWrite, ResearchCommands } from '../domain/research';
 import type { ChangeAction, Id, MiniatureSubject, PaintChoice, ResearchProposal, ResultType, RowPatch, Tables, Uncertainty } from '../domain/types';
@@ -13,6 +14,7 @@ import { revertPatches } from './store';
 import { addSourceLayers, attachImages, attachImagesTo, downloadImages, setCover, sourceBelongsTo, sourceFor } from './images-tx';
 import type { Downloaded } from './images-tx';
 import { must, recordBy } from './tx-helpers';
+import { insertPaletteEntry, insertProduct, insertRecipe, insertSubject, insertTechnique } from './rows';
 import type { Who } from './tx-helpers';
 
 /** Result types implemented in this version. See docs/AVVIK.md. */
@@ -696,19 +698,15 @@ function approve(t: Tables, ws: Id, proposal_id: Id, opts: ApproveOptions, files
     const ex = c.expansion_name
       ? attachedExpansions(t, project_id).find((e) => e.name.trim().toLowerCase() === c.expansion_name!.trim().toLowerCase())
       : undefined;
-    const id = newId();
-    t.miniature_subject[id] = {
-      id, project_id, expansion_id: ex?.id ?? null, name: c.name, grouping: c.grouping,
+    const { id } = insertSubject(t, ws, {
+      project_id, expansion_id: ex?.id ?? null, name: c.name, grouping: c.grouping,
       physical_count: c.grouping === 'single' ? 1 : c.physical_count, category_label: c.category_label,
-      official_asset_id: null, plan_state: 'none', in_progress: false, finished_count: 0,
       count_basis: c.count_basis, grouping_basis: c.grouping_basis,
       uncertainty: [
         ...p.uncertainty,
         ...(c.expansion_name && !ex ? [{ path: 'expansion', reason: `Utvidelsen «${c.expansion_name}» er ikke med i prosjektet` }] : []),
       ],
-      current_plan_version_id: null, deleted_at: null,
-    };
-    recordBy(t, ws, 'miniature_subject', id, 'create', who);
+    }, who);
     linkEvidence(t, ws, c.sources ?? [], id, who);
     // From a game survey: who the figure is (still to be confirmed), and the pages that probably show it.
     if (c.identity) t.miniature_subject[id]!.identity = { ...structuredClone(c.identity), status: 'proposed', found_by_task_id: p.task_id, updated_at: now() };
@@ -786,17 +784,13 @@ function applyCatalogChange(t: Tables, ws: Id, project_id: Id, payload: CatalogC
     if (s.finished_count > s.physical_count) s.finished_count = s.physical_count;
   };
   const create = (f: SubjectFields & { name: string }, from?: MiniatureSubject): Id => {
-    const id = newId();
-    const s: MiniatureSubject = {
-      id, project_id, expansion_id: from?.expansion_id ?? null, name: f.name, grouping: 'single', physical_count: 1,
-      category_label: from?.category_label ?? null, official_asset_id: from?.official_asset_id ?? null, plan_state: 'none',
-      in_progress: false, finished_count: 0, count_basis: null, grouping_basis: null, uncertainty: uncertainty.length ? uncertainty : null,
-      current_plan_version_id: null, deleted_at: null,
-    };
+    const s = insertSubject(t, ws, {
+      project_id, expansion_id: from?.expansion_id ?? null, name: f.name,
+      category_label: from?.category_label ?? null, official_asset_id: from?.official_asset_id ?? null,
+      uncertainty: uncertainty.length ? uncertainty : null,
+    }, who);
     apply(s, f);
-    t.miniature_subject[id] = s;
-    recordBy(t, ws, 'miniature_subject', id, 'create', who);
-    return id;
+    return s.id;
   };
   const remove = (s: MiniatureSubject) => {
     s.deleted_at = now();
@@ -831,13 +825,7 @@ function addPalette(t: Tables, ws: Id, project_id: Id, subject_id: Id, items: Pa
     const exists = Object.values(t.palette_entry).some((e) => !e.deleted_at && e.project_id === project_id && e.product_id === product_id
       && e.scope_kind === 'subjects' && t.palette_entry_subject.some((x) => x.palette_entry_id === e.id && x.subject_id === subject_id));
     if (exists) continue;
-    const id = newId();
-    t.palette_entry[id] = {
-      id, project_id, product_id, role_label: it.role_label, note: it.part, scope_kind: 'subjects',
-      expansion_id: null, category_label: null, deleted_at: null,
-    };
-    t.palette_entry_subject.push({ palette_entry_id: id, subject_id });
-    recordBy(t, ws, 'palette_entry', id, 'create', who);
+    insertPaletteEntry(t, ws, { project_id, subject_id, product_id, role_label: it.role_label, note: it.part }, who);
     added++;
   }
   if (added && t.project[project_id]) t.project[project_id]!.content_revision++;
@@ -918,19 +906,16 @@ function approveTechnique(t: Tables, ws: Id, p: ResearchProposal, primary: numbe
   const x = p.payload as TechniquePayload;
   // The compared variants, with the user's choice first, replace the agent's free text.
   const variants = variantsText(x.comparison, primary) ?? x.variants;
-  const id = newId();
-  const ts = now();
   const taken = new Set(Object.values(t.technique).filter((r) => !r.deleted_at).map((r) => r.name.toLowerCase()));
-  t.technique[id] = {
-    id, workspace_id: ws, name: taken.has(x.name.toLowerCase()) ? `${x.name} (ny)` : x.name, tags: x.tags, status: 'draft',
+  const { id } = insertTechnique(t, ws, {
+    name: taken.has(x.name.toLowerCase()) ? `${x.name} (ny)` : x.name, tags: x.tags, status: 'draft',
     desired_result: x.desired_result, use_area: x.use_area, materials: x.materials, variants, risk_note: x.risk_note,
-    evidence: p.evidence, uncertainty: p.uncertainty, created_at: ts, updated_at: ts, deleted_at: null,
-  };
+    evidence: p.evidence, uncertainty: p.uncertainty,
+  }, who);
   x.steps.forEach((st, position) => {
     const sid = newId();
     t.technique_step[sid] = { id: sid, technique_id: id, position, title: st.title, instruction: st.instruction, basis: st.basis };
   });
-  recordBy(t, ws, 'technique', id, 'create', who);
   linkMethodSources(t, ws, 'technique', id, x.sources, x.sources_read, who);
   return id;
 }
@@ -986,15 +971,12 @@ function approveRecipe(t: Tables, ws: Id, p: ResearchProposal, choices: Record<s
   const variants = variantsText(x.comparison, primary);
   const note = [x.note, variants ? `Varianter:\n${variants}` : null].filter(Boolean).join('\n\n') || null;
   const products = resolveProducts(t, ws, recipeProductRefs(x), choices, who);
-  const id = newId();
-  const ts = now();
   const taken = new Set(Object.values(t.recipe).filter((r) => !r.deleted_at).map((r) => r.name.toLowerCase()));
-  t.recipe[id] = {
-    id, workspace_id: ws, name: taken.has(x.name.toLowerCase()) ? `${x.name} (ny)` : x.name, tags: x.tags, status: 'draft',
-    effect: x.effect, note, evidence: p.evidence, uncertainty: p.uncertainty, created_at: ts, updated_at: ts, deleted_at: null,
-  };
+  const { id } = insertRecipe(t, ws, {
+    name: taken.has(x.name.toLowerCase()) ? `${x.name} (ny)` : x.name, tags: x.tags, status: 'draft',
+    effect: x.effect, note, evidence: p.evidence, uncertainty: p.uncertainty,
+  }, who);
   writeRecipeRows(t, id, x, products);
-  recordBy(t, ws, 'recipe', id, 'create', who);
   linkMethodSources(t, ws, 'recipe', id, x.sources, x.sources_read, who);
   return id;
 }
@@ -1007,14 +989,11 @@ function resolveProducts(t: Tables, ws: Id, refs: ProductRef[], choices: Record<
     const key = productKey(ref);
     const choice = choices[key];
     if (choice === 'create') {
-      const id = newId();
-      t.paint_product[id] = {
-        id, workspace_id: ws, manufacturer: ref.manufacturer, range_name: ref.range, name: ref.name,
-        product_kind: 'other', coverage: null, finish: null, identity_status: 'unconfirmed', swatch_hex: ref.hex ?? null,
-        created_at: now(), deleted_at: null,
-      };
-      recordBy(t, ws, 'paint_product', id, 'create', { ...who, initiated_by: 'user' });
-      out[key] = id;
+      // The user chose to create it; the colour is the agent's estimate, and the type is read from the range.
+      out[key] = insertProduct(t, ws, {
+        manufacturer: ref.manufacturer, range_name: ref.range, name: ref.name,
+        product_kind: ref.range ? guessKind(ref.range) : 'other', swatch_hex: ref.hex, swatch_estimated: true,
+      }, { ...who, initiated_by: 'user' }).id;
     } else if (choice) {
       if (!t.paint_product[choice] || t.paint_product[choice]!.deleted_at) throw new CommandError(`Valgt produkt for «${ref.name}» finnes ikke`);
       out[key] = choice;

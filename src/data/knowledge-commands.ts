@@ -15,6 +15,7 @@ import type {
 } from '../domain/types';
 import type { Store } from './store';
 import { must, record } from './tx-helpers';
+import { insertRecipe, insertTechnique } from './rows';
 
 const EVIDENCE: readonly Evidence[] = ['documented', 'synthesized', 'unresolved'];
 const STATUS: readonly KnowledgeStatus[] = ['draft', 'approved'];
@@ -115,17 +116,9 @@ export function createKnowledgeCommands(store: Store): KnowledgeCommands {
     async createTechnique(input) {
       return tx((t, ws) => {
         const taken = Object.values(t.technique).filter((x) => !x.deleted_at).map((x) => x.name);
-        const id = newId();
-        const ts = now();
-        const row: Technique = {
-          id, workspace_id: ws, name: nextAutoName(AUTO.technique, taken), tags: [], status: 'draft',
-          desired_result: null, use_area: null, materials: [], variants: null, risk_note: null,
-          evidence: null, uncertainty: [], created_at: ts, updated_at: ts, deleted_at: null,
-        };
+        const row = insertTechnique(t, ws, { name: nextAutoName(AUTO.technique, taken) });
         if (input) applyTechniquePatch(row, input);
-        t.technique[id] = row;
-        record(t, ws, { target_type: 'technique', target_id: id, action: 'create' });
-        return id;
+        return row.id;
       });
     },
 
@@ -214,17 +207,9 @@ export function createKnowledgeCommands(store: Store): KnowledgeCommands {
     async createRecipe(input) {
       return tx((t, ws) => {
         const taken = Object.values(t.recipe).filter((x) => !x.deleted_at).map((x) => x.name);
-        const id = newId();
-        const ts = now();
-        const row: Recipe = {
-          id, workspace_id: ws, name: nextAutoName(AUTO.recipe, taken), tags: [], status: 'draft',
-          effect: null, note: null, evidence: null, uncertainty: [],
-          created_at: ts, updated_at: ts, deleted_at: null,
-        };
+        const row = insertRecipe(t, ws, { name: nextAutoName(AUTO.recipe, taken) });
         if (input) applyRecipePatch(row, input);
-        t.recipe[id] = row;
-        record(t, ws, { target_type: 'recipe', target_id: id, action: 'create' });
-        return id;
+        return row.id;
       });
     },
 

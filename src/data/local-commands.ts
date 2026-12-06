@@ -2,25 +2,22 @@ import type { BggCandidate, Commands, ImportSummary, LinkBggResult, SubjectPatch
 import { CommandError } from '../domain/commands';
 import { newId, now } from '../domain/ids';
 import { AUTO, isAutoName, nextAutoName } from '../domain/naming';
-import { bySpecificity, findProduct, sampleProducts } from '../domain/paints';
+import { bySpecificity, findProduct, matchProduct, sampleProducts } from '../domain/paints';
 import type {
-  GameCoverSource, Id, LocalDeviation, MiniatureSubject,
+  GameCoverSource, Id, LocalDeviation,
 } from '../domain/types';
 import { currentPlanVersion, liveExpansionsOfGame, ownershipOf } from '../domain/views';
 import type { Store } from './store';
 import { buildSampleData } from './seed';
 import { attachImages, downloadImages, setCover, sourceFor } from './images-tx';
 import { must, record, setOwn } from './tx-helpers';
+import { clean, hex, insertPaletteEntry, insertProduct, insertSubject, normaliseSubject } from './rows';
 import { writePlanVersion } from './plan-version';
-import { matchProduct, planProductRefs, productKey } from '../domain/agent';
+import { planProductRefs, productKey } from '../domain/agent';
 import type { PaintPlanPayload } from '../domain/agent';
 import { cleanPlanPayload } from '../domain/plan-versions';
 import { createKnowledgeCommands } from './knowledge-commands';
 import { createShoppingCommands } from './shopping-commands';
-
-function clean(v: string | null | undefined): string | null {
-  return v?.trim() || null;
-}
 
 /** An http(s) address for the game's website; «cmon.com/x» gets https://. Empty means none. */
 export function websiteOf(v: string | null | undefined): string | null {
@@ -44,18 +41,7 @@ function coverSourceOf(s: GameCoverSource): GameCoverSource {
   return { image_url: s.image_url.trim(), page_url: s.page_url.trim(), page_title: s.page_title?.trim().slice(0, 200) || null };
 }
 
-function hex(v: string | null | undefined): string | null {
-  return v && /^#[0-9a-f]{6}$/i.test(v.trim()) ? v.trim().toLowerCase() : null;
-}
 
-function normaliseSubject(s: MiniatureSubject): void {
-  if (!Number.isInteger(s.physical_count) || s.physical_count < 1) {
-    throw new CommandError('Antall fysiske figurer må være minst 1');
-  }
-  // PROTOTYPE: datamodell v3 §7 says a single figure has physicalCount 1.
-  if (s.grouping === 'single') s.physical_count = 1;
-  if (s.finished_count > s.physical_count) s.finished_count = s.physical_count;
-}
 
 export function createLocalCommands(store: Store, deps: { fetchImage?: (url: string) => Promise<Blob> } = {}): Commands {
   const tx = store.transaction.bind(store);
@@ -282,28 +268,14 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
         const taken = Object.values(t.miniature_subject)
           .filter((s) => s.project_id === project_id && !s.deleted_at)
           .map((s) => s.name);
-        const id = newId();
-        const s: MiniatureSubject = {
-          id, project_id,
+        return insertSubject(t, ws, {
+          project_id,
           expansion_id: input?.expansion_id ?? null,
           name: input?.name?.trim() || nextAutoName(AUTO.subject, taken),
           grouping: input?.grouping ?? 'single',
           physical_count: input?.physical_count ?? 1,
           category_label: input?.category_label ?? null,
-          official_asset_id: null,
-          plan_state: 'none',
-          in_progress: false,
-          finished_count: 0,
-          count_basis: null,
-          grouping_basis: null,
-          uncertainty: null,
-          current_plan_version_id: null,
-          deleted_at: null,
-        };
-        normaliseSubject(s);
-        t.miniature_subject[id] = s;
-        record(t, ws, { target_type: 'miniature_subject', target_id: id, action: 'create' });
-        return id;
+        }).id;
       });
     },
 
@@ -522,15 +494,11 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
       return tx((t, ws) => {
         const s = must(t.miniature_subject[subject_id], 'Miniatyren');
         must(t.paint_product[product_id], 'Malingen');
-        const id = newId();
-        t.palette_entry[id] = {
-          id, project_id: s.project_id, product_id, role_label: input?.role_label?.trim() || null, note: input?.part?.trim() || null,
-          scope_kind: 'subjects', expansion_id: null, category_label: null, deleted_at: null,
-        };
-        t.palette_entry_subject.push({ palette_entry_id: id, subject_id });
+        const id = insertPaletteEntry(t, ws, {
+          project_id: s.project_id, subject_id, product_id, role_label: input?.role_label?.trim() || null, note: input?.part?.trim() || null,
+        });
         const p = t.project[s.project_id];
         if (p) p.content_revision++;
-        record(t, ws, { target_type: 'palette_entry', target_id: id, action: 'create' });
         return id;
       });
     },
@@ -560,26 +528,20 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
     async createProduct(input) {
       return tx((t, ws) => {
         const taken = Object.values(t.paint_product).filter((p) => !p.deleted_at).map((p) => p.name);
-        const id = newId();
-        const manufacturer = clean(input?.manufacturer);
-        const name = input?.name?.trim() || nextAutoName(AUTO.product, taken);
-        t.paint_product[id] = {
-          id, workspace_id: ws,
-          manufacturer,
-          range_name: clean(input?.range_name),
-          name,
-          product_kind: input?.product_kind ?? 'other',
-          coverage: null, finish: clean(input?.finish),
+        const { id } = insertProduct(t, ws, {
+          manufacturer: input?.manufacturer,
+          range_name: input?.range_name,
+          name: input?.name?.trim() || nextAutoName(AUTO.product, taken),
+          product_kind: input?.product_kind,
+          finish: input?.finish,
+          product_code: input?.product_code,
+          swatch_hex: input?.swatch_hex,
+          swatch_estimated: input?.swatch_estimated,
           // The user entering maker and name in the collection is the confirmation (spesifikasjon §1: exact identity).
-          identity_status: input?.confirmed && manufacturer && input.name?.trim() ? 'confirmed' : 'unconfirmed',
-          swatch_hex: hex(input?.swatch_hex),
-          swatch_estimated: !!hex(input?.swatch_hex) && !!input?.swatch_estimated,
-          product_code: clean(input?.product_code),
-          created_at: now(), deleted_at: null,
-        };
+          confirmed: !!input?.confirmed && !!input.name?.trim(),
+        });
         const ownership = input?.ownership ?? (input?.owns ? 'owns' : null);
         if (ownership) setOwn(t, ws, id, ownership, 'manual');
-        record(t, ws, { target_type: 'paint_product', target_id: id, action: 'create' });
         return id;
       });
     },
@@ -684,16 +646,8 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
             touched.add(m.id);
             sum.restored++;
           } else {
-            const id = newId();
-            t.paint_product[id] = {
-              id, workspace_id: ws, manufacturer: input.manufacturer, range_name: input.range_name, name: input.name,
-              product_kind: input.product_kind, coverage: null, finish: input.finish,
-              identity_status: input.confirmed && input.manufacturer ? 'confirmed' : 'unconfirmed',
-              swatch_hex: hex(input.swatch_hex), swatch_estimated: !!hex(input.swatch_hex) && input.swatch_estimated,
-              product_code: input.product_code, created_at: now(), deleted_at: null,
-            };
+            const { id } = insertProduct(t, ws, input);
             if (input.ownership !== 'unknown') setOwn(t, ws, id, input.ownership, source);
-            record(t, ws, { target_type: 'paint_product', target_id: id, action: 'create' });
             touched.add(id);
             sum.created++;
           }

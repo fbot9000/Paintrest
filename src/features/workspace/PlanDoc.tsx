@@ -5,7 +5,7 @@
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { matchProduct } from '../../domain/agent';
+import { matchProduct } from '../../domain/paints';
 import type { PaintPlanPayload } from '../../domain/agent';
 import type { ElementKind, MaterialRole, Tables } from '../../domain/types';
 import type { PaintingView } from '../../domain/views';

@@ -524,23 +524,6 @@ export function productKey(p: ProductRef): string {
   return `${(p.manufacturer ?? '').trim().toLowerCase()}|${p.name.trim().toLowerCase()}`;
 }
 
-/**
- * Exact-name match against the catalogue. A manufacturer, when both sides
- * have one, must match too. Ambiguous matches return null: the user decides.
- */
-export function matchProduct(t: Tables, ref: ProductRef): PaintProduct | null {
-  // A plan written in Paintrest names the exact product, also one that is hidden from the catalogue.
-  if (ref.product_id && t.paint_product[ref.product_id]) return t.paint_product[ref.product_id]!;
-  const name = ref.name.trim().toLowerCase();
-  const maker = ref.manufacturer?.trim().toLowerCase() || null;
-  const hits = Object.values(t.paint_product).filter((p) => {
-    if (p.deleted_at || p.name.trim().toLowerCase() !== name) return false;
-    const pm = p.manufacturer?.trim().toLowerCase() || null;
-    return !maker || !pm || maker === pm;
-  });
-  return hits.length === 1 ? hits[0]! : null;
-}
-
 /** Every distinct product a plan payload names. */
 export function planProductRefs(p: PaintPlanPayload): ProductRef[] {
   const out = new Map<string, ProductRef>();

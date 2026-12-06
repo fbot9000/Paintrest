@@ -7,7 +7,7 @@ import { Store, emptyTables } from './store';
 import type { ImportPaintInput } from '../domain/commands';
 import type { PaintDiscussResult, PaintReadResult, PaintWire } from '../domain/ai';
 import {
-  addReadResult, applyDiscussResult, chunkRequest, editRow, chainPrompt, findProduct, importInputs, kindsIn, newDraft, recipesWithPaint, paintRows, usageDetail,
+  addReadResult, applyDiscussResult, chunkRequest, editRow, chainPrompt, findProduct, importInputs, matchProduct, kindsIn, newDraft, recipesWithPaint, paintRows, usageDetail,
   breakLongLine, planChunks, plannedImport, productUsage, rowsWithoutAi, sampleProducts, splitCells, splitLines, tableForAi, uncoveredLines,
 } from '../domain/paints';
 import type { ImportDraft } from '../domain/paints';
@@ -199,6 +199,20 @@ describe('identitet', () => {
     expect(findProduct(products, { manufacturer: 'Army Painter', range_name: null, name: 'Wizards Orb' })?.id).toBe('d');
     expect(findProduct(products, { manufacturer: 'Citadel', range_name: 'Base', name: 'Bugmans Glow' })?.id).toBe('e');
     expect(findProduct(products, { manufacturer: 'Vallejo', range_name: null, name: 'Leadbelcher' })).toBeNull();
+  });
+
+  it('agenten og importen kjenner igjen en maling med samme regel (R-5)', () => {
+    const t = { ...emptyTables(), paint_product: products };
+    // Maker aliases and spelling, as in the import.
+    expect(matchProduct(t, { manufacturer: 'Games Workshop', range: 'Base', name: 'leadbelcher' })?.id).toBe('a');
+    expect(matchProduct(t, { manufacturer: 'Army Painter', range: null, name: 'Wizards Orb' })?.id).toBe('d');
+    // A range that contradicts the collection is not the same paint.
+    expect(matchProduct(t, { manufacturer: 'Vallejo', range: 'Game Color', name: 'Black' })).toBeNull();
+    // Two paints with the same name: the user decides.
+    expect(matchProduct(t, { manufacturer: 'Citadel', range: null, name: 'Leadbelcher' })).toBeNull();
+    // Hidden paints are not offered, unless the plan names the exact product.
+    expect(matchProduct(t, { manufacturer: 'Citadel', range: null, name: "Bugman's Glow" })).toBeNull();
+    expect(matchProduct(t, { manufacturer: 'Citadel', range: null, name: "Bugman's Glow", product_id: 'e' })?.id).toBe('e');
   });
 });
 

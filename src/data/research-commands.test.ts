@@ -281,7 +281,8 @@ describe('maleplan med palett', () => {
     expect(pv.summary).toBe('Svart grunning, slapchop og grønne glasurer.');
     const pal = paintingView(t, s.id)!.palette;
     expect(pal.filter((x) => !x.project_wide).map((x) => [x.product.name, x.entry.role_label])).toEqual([['Caliban Green', 'hud – base'], ['Lizard Green', 'hud – glasur']]);
-    expect(Object.values(t.paint_product).find((x) => x.name === 'Lizard Green')!.swatch_hex).toBe('#4a7a2a');
+    // Created the same way as in the collection (R-5): the colour is marked as the agent's estimate, and Xpress means contrast.
+    expect(Object.values(t.paint_product).find((x) => x.name === 'Lizard Green')).toMatchObject({ swatch_hex: '#4a7a2a', swatch_estimated: true, product_kind: 'contrast', product_code: null });
     expect(Object.values(t.source_link).some((l) => l.use === 'method' && l.target_id === s.id)).toBe(true);
     expect(Object.values(t.source_layer).some((l) => l.layer === 'translation' && l.body === 'Guiden bruker grønne glasurer.')).toBe(true);
     expect(t.project[project.id]!.content_revision).toBe(1);

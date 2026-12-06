@@ -4,7 +4,8 @@
  * with «Rediger alt». The user curates the agent's proposal before approving.
  */
 import { useState } from 'react';
-import { matchProduct, productKey } from '../../domain/agent';
+import { productKey } from '../../domain/agent';
+import { matchProduct } from '../../domain/paints';
 import type { PlanElementPayload, PlanStepPayload, ProductRef } from '../../domain/agent';
 import { refOf } from '../../domain/plan-versions';
 import type { Id, MaterialRole, PaintProduct, Tables } from '../../domain/types';

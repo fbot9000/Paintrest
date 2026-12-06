@@ -14,6 +14,7 @@ src/domain/plan-versions.ts   hvilke deler og steg som er de samme i to planvers
 src/data/plan-version.ts  skriver en ny planversjon (brukerens og agentens), med avvik og fremdrift
 src/data/local-*.ts      v0-implementasjon av kommandolaget (også knowledge- og shopping-commands.ts)
 src/data/research-commands.ts   sjekker omfanget og godkjenner forslag (kjører i nettleseren)
+src/data/rows.ts         én skrivevei for miniatyrer, malinger, palettrader, teknikker og oppskrifter, brukt av både brukerens og agentens kommandoer
 src/data/server-persistence.ts  lagring gjennom Paintrest-serveren, med revisjon
 src/data/seed.ts         eksempeldata
 src/app/runs.ts          agentkjøringene, som fortsetter når du bytter fane eller side
@@ -33,6 +34,10 @@ De fleste sidene lastes først når de åpnes (`route.lazy` i `src/app/App.tsx`,
 Skjermene skriver aldri rett til data. De kaller `Commands`. Senere erstattes `createLocalCommands` med en klient mot applikasjonslaget og PostgreSQL. Typer, kommandogrensesnitt, lesefunksjoner og skjermer kan stå som de er.
 
 Hver kommando kjører som én transaksjon og skriver `change_record` med `initiated_by = user`. Hvis kommandoen feiler, endres ingenting. `record` og `must` i `src/data/tx-helpers.ts` brukes av alle kommandoene, også agentens (`recordBy` med `initiated_by = agent`).
+
+**Én skrivevei per ting.** En miniatyr, en maling, en palettrad, en teknikk eller en oppskrift opprettes bare i `src/data/rows.ts` (`insertSubject`, `insertProduct` og de andre). Brukerens kommandoer og agentens godkjenning kaller de samme funksjonene, så standardverdiene og kontrollene er de samme. Eneste unntak er eksempeldataene i `src/data/seed.ts`.
+
+**Én regel for å kjenne igjen en maling.** `findProduct` i `src/domain/paints.ts` avgjør om to malinger er den samme: koden, produsenten med andre navn og skrivemåter, navnet og serien. `matchProduct` bruker den for planer, oppskrifter og agentens utkast, og importen bruker den direkte.
 
 Avvik fra dokumentene og antakelser står i [AVVIK.md](AVVIK.md).
 

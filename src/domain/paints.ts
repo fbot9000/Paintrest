@@ -5,6 +5,7 @@
  * before the user presses «Legg inn i samlingen».
  */
 import type { PaintChangeWire, PaintQuestionWire, PaintReadResult, PaintDiscussResult, PaintWire } from './ai';
+import type { ProductRef } from './agent';
 import type { ImportPaintInput } from './commands';
 import type { Id, MaterialRole, Ownership, PaintProduct, ProductKind, Recipe, Tables } from './types';
 import { ownershipOf } from './views';
@@ -103,6 +104,18 @@ function pick(list: PaintProduct[], x: PaintIdentity): PaintProduct | null {
   // Several hidden copies of the same paint: take the newest.
   if (!live.length) return [...pool].sort((a, b) => b.created_at.localeCompare(a.created_at))[0]!;
   return null;
+}
+
+/**
+ * The paint a plan, recipe or agent draft names, among the paints in the collection.
+ * The same rule as the import (findProduct): maker aliases, code, and range must not
+ * contradict. Hidden paints are not offered; ambiguous matches give null, and the user
+ * decides. A plan written in Paintrest names the exact product, also a hidden one.
+ */
+export function matchProduct(t: Tables, ref: ProductRef): PaintProduct | null {
+  if (ref.product_id && t.paint_product[ref.product_id]) return t.paint_product[ref.product_id]!;
+  const m = findProduct(t.paint_product, { manufacturer: ref.manufacturer, range_name: ref.range, name: ref.name });
+  return m && !m.deleted_at ? m : null;
 }
 
 /** «Citadel · Base · Caliban Green» */
@@ -753,7 +766,8 @@ export function splitCells(line: string, sep: string): string[] {
   return out;
 }
 
-function guessKind(s: string): ProductKind {
+/** The paint type a range or type text suggests (Shade → shade, Xpress → contrast); other when unclear. */
+export function guessKind(s: string): ProductKind {
   const k = normText(s);
   if (PRODUCT_KINDS.includes(k as ProductKind)) return k as ProductKind;
   if (/wash|shade/.test(k)) return 'shade';
