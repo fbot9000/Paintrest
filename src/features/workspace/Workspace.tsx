@@ -13,6 +13,7 @@ import type { Id, Tables } from '../../domain/types';
 import { attachedExpansions, linkedSources, liveSubjects, subjectReferences, suggestedSources } from '../../domain/views';
 import { Button, ErrorNote, FileImage } from '../../ui/components';
 import { AgentPanel, AgentPanelProvider, useAgentPanel } from '../agent/AgentPanel';
+import { useAgentLayer } from '../../app/agentLayer';
 import { useImageDrop } from '../images/dragImages';
 import { ImagesTab, TagButton, tagState } from './ImagesTab';
 import { reviewQueue } from '../../domain/review';
@@ -66,6 +67,7 @@ export function Workspace() {
 function WorkspacePage() {
   const { projectId = '', subjectId = '', tab: tabParam } = useParams();
   const { open: agentOpen } = useAgentPanel();
+  const agentLayer = useAgentLayer();
   const tab: Tab = tabParam === 'maleplan' || tabParam === 'palett' ? tabParam : 'bilder';
   const data = useView((t) => view(t, projectId, subjectId), [projectId, subjectId]);
   const navigate = useNavigate();
@@ -140,7 +142,7 @@ function WorkspacePage() {
         </p>
       )}
 
-      <div className={`ws-body ${agentOpen ? 'agent-open' : 'agent-closed'} ${collapsed ? 'refs-collapsed' : ''} ${data.refs.length ? '' : 'no-refs'} ${drop.over === s.id ? 'drop-over' : ''}`} {...drop.dropOn(s.id)}>
+      <div className={`ws-body ${!agentLayer ? 'no-agent' : agentOpen ? 'agent-open' : 'agent-closed'} ${collapsed ? 'refs-collapsed' : ''} ${data.refs.length ? '' : 'no-refs'} ${drop.over === s.id ? 'drop-over' : ''}`} {...drop.dropOn(s.id)}>
         {data.refs.length > 0 && <aside className="ws-refs" aria-label="Bilder av miniatyren">
           <button type="button" className="ws-refs-toggle" onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed}
             aria-label={collapsed ? 'Vis bildekolonnen' : 'Skjul bildekolonnen'} title={collapsed ? 'Vis bildene' : 'Skjul bildene'}>{collapsed ? '›' : '‹'}</button>
@@ -224,7 +226,7 @@ function WorkspacePage() {
           {tab === 'palett' && <PaletteTab subject={s} />}
         </main>
 
-        <AgentPanel projectId={projectId} subjectId={s.id} />
+        {agentLayer && <AgentPanel projectId={projectId} subjectId={s.id} />}
       </div>
 
       {zoom && current && (

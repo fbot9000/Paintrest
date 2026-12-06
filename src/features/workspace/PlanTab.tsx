@@ -24,6 +24,7 @@ import { PaintTray, usePlanDnd } from './PlanDnd';
 import type { Drag } from './PlanDnd';
 import { addPaint, moveElement, moveStep } from './planMoves';
 import { Outline, PaletteStrip, PlanRead, docFromPayload, docFromView, markChanges } from './PlanDoc';
+import { useAgentLayer } from '../../app/agentLayer';
 
 function view(t: Tables, s: MiniatureSubject) {
   const proposal = pendingPlanProposal(t, s);
@@ -51,6 +52,7 @@ const emptyPlan = (subject_id: Id): PaintPlanPayload => ({
 });
 
 export function PlanTab({ subject: s, game, run, planFileIds }: { subject: MiniatureSubject; game: string; run: Run | null; planFileIds: (Id | null)[] }) {
+  const agentLayer = useAgentLayer();
   const app = useApp();
   const navigate = useNavigate();
   const data = useView((t) => view(t, s), [s]);
@@ -156,7 +158,7 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
 
   const start = (paints: 'owned' | 'best') => startPlan(app, s, game, planFileIds, paints);
   /** Two explicit choices instead of a hidden preference for paints the user owns. */
-  const startButtons = (label: string, variant: 'primary' | 'secondary' | 'ghost', disabled: boolean) => (
+  const startButtons = (label: string, variant: 'primary' | 'secondary' | 'ghost', disabled: boolean) => !agentLayer ? null : (
     <span className="plan-start" role="group" aria-label={label}>
       <span className="small muted">{label}</span>
       <Button variant={variant} disabled={disabled} onClick={() => start('owned')} title={agentHelp}>Malinger jeg har</Button>

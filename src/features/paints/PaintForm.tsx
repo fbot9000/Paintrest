@@ -6,6 +6,7 @@ import { COMMON_MAKERS, KIND_LABEL, OWNERSHIP_LABEL, PRODUCT_KINDS, findProduct,
 import type { ImportField } from '../../domain/paints';
 import { ownershipOf } from '../../domain/views';
 import { Badge, Button, ErrorNote, Segmented } from '../../ui/components';
+import { useAgentLayer } from '../../app/agentLayer';
 
 export interface PaintValue {
   manufacturer: string;
@@ -45,6 +46,7 @@ export function PaintForm({ mode, initial, productId, onSave, onCancel, onDelete
   onDelete?: () => void;
   saveLabel?: string;
 }) {
+  const agentLayer = useAgentLayer();
   const { ai } = useApp();
   const status = useAiStatus();
   const [v, setV] = useState<PaintValue>(initial);
@@ -193,7 +195,7 @@ export function PaintForm({ mode, initial, productId, onSave, onCancel, onDelete
       <div className="paint-form-actions">
         {onDelete && <Button variant="danger" onClick={onDelete}>Skjul malingen</Button>}
         <span className="spacer" />
-        {status === 'ready' && (
+        {status === 'ready' && agentLayer && (
           <Button onClick={fillWithAi} disabled={aiBusy || !v.name.trim()} title="AI-en fyller inn produsent, serie, type, kode og omtrentlig farge">
             {aiBusy ? 'AI-en ser på det …' : 'Fyll ut med AI'}
           </Button>

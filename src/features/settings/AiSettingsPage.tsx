@@ -8,6 +8,7 @@ import { forgetAiStatus } from '../../app/ai-status';
 import type { AiCredentialView, AiTestResult, HostedSearchSetting, HostedSearchTest, SearchCredentialView } from '../../domain/ai';
 import { Badge, Button, Card, Dialog, ErrorNote, Field, Segmented } from '../../ui/components';
 import './settings.css';
+import { setAgentLayer, useAgentLayer } from '../../app/agentLayer';
 
 /** UiB's Responses API (oppgitt av brukeren 9. november 2026). */
 export const UIB_BASE_URL = 'https://models.api.uib.no/v1';
@@ -19,6 +20,7 @@ type Load =
 
 export function AiSettingsPage() {
   const ai = useAi();
+  const agentLayer = useAgentLayer();
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [label, setLabel] = useState('UiB');
   const [baseUrl, setBaseUrl] = useState(UIB_BASE_URL);
@@ -103,10 +105,22 @@ export function AiSettingsPage() {
       <div className="page-head">
         <div>
           <span className="eyebrow">Innstillinger</span>
-          <h1>AI, nettsøk og data</h1>
-          <p className="muted">Paintrest virker fullt ut uten AI. Nøkkelen trengs bare for researchagenten.</p>
+          <h1>Agenten og dataene</h1>
+          <p className="muted">Paintrest virker fullt ut uten AI.</p>
         </div>
       </div>
+
+      <Card className="settings-status">
+        <label className="agent-switch">
+          <input type="checkbox" checked={agentLayer} onChange={(e) => setAgentLayer(e.target.checked)} />
+          <span>
+            <strong>Vis agenten</strong>
+            <span className="small muted"> Agentkolonnen, AI-knappene og «Fordel bilder». Av mens kjernen gjøres ferdig. Ingenting slettes når den er av, og valget gjelder denne enheten.</span>
+          </span>
+        </label>
+      </Card>
+
+      {agentLayer && (<>
 
       {load.state === 'loading' && <p className="muted">Henter status …</p>}
 
@@ -227,6 +241,7 @@ export function AiSettingsPage() {
       )}
 
       {load.state === 'ready' && <SearchSettings />}
+      </>)}
       <DataSettings />
 
       <Dialog

@@ -221,6 +221,9 @@
 .ws-body.agent-closed { grid-template-columns: 300px minmax(0, 1fr) 48px; }
 .ws-body.agent-closed.refs-collapsed { grid-template-columns: 64px minmax(0, 1fr) 48px; }
 .ws-body.no-refs.agent-closed { grid-template-columns: minmax(0, 1fr) 48px; }
+.ws-body.no-agent { grid-template-columns: 300px minmax(0, 1fr); }
+.ws-body.no-agent.refs-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
+.ws-body.no-agent.no-refs { grid-template-columns: minmax(0, 1fr); }
 .ws-body.drop-over .ws-main { outline: 3px solid var(--moss); outline-offset: -3px; }
 .ws > .drop-note { margin: 8px 24px 0; }
 @media (max-width: 1180px) {

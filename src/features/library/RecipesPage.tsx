@@ -5,6 +5,7 @@ import { deletedRecipes, libraryRecipes, libraryTags } from '../../domain/librar
 import type { RecipeCard } from '../../domain/library';
 import { Button, ErrorNote, Swatch } from '../../ui/components';
 import { Chip, EvidenceBadge, SearchBox, StatusBadge } from './parts';
+import { AgentOnly } from '../../app/agentLayer';
 
 type Filter = { kind: 'all' } | { kind: 'method' } | { kind: 'tag'; tag: string };
 
@@ -42,7 +43,7 @@ export function RecipesPage() {
           <p className="muted">Fargerekker, og hvordan du bruker dem.</p>
         </div>
         <div className="head-actions">
-          <Link className="btn btn-secondary" to="/bibliotek/research?type=recipe">Research ny oppskrift</Link>
+          <AgentOnly><Link className="btn btn-secondary" to="/bibliotek/research?type=recipe">Research ny oppskrift</Link></AgentOnly>
           <Button variant="primary" icon="+" onClick={create}>Ny oppskrift</Button>
         </div>
       </div>

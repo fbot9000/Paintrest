@@ -5,9 +5,11 @@ import { projectSummary } from '../../domain/views';
 import { imagePool } from '../../domain/review';
 import { Badge } from '../../ui/components';
 import { AgentPanel, AgentPanelProvider, useAgentPanel } from '../agent/AgentPanel';
+import { useAgentLayer } from '../../app/agentLayer';
 
 export function ProjectLayout() {
   const { projectId = '' } = useParams();
+  const agentLayer = useAgentLayer();
   const p = useView((t) => {
     const sum = projectSummary(t, projectId);
     // Found pictures not yet on a miniature.
@@ -27,7 +29,7 @@ export function ProjectLayout() {
         </div>
         <NavLink to="spill">Spill og illustrasjon</NavLink>
         <NavLink to="miniatyrer">Miniatyrer <span className="small">{p.subject_count || ''}</span></NavLink>
-        <NavLink to="bilder">Fordel bilder <span className="small">{p.pool || ''}</span></NavLink>
+        {agentLayer && <NavLink to="bilder">Fordel bilder <span className="small">{p.pool || ''}</span></NavLink>}
         <NavLink to="palett">Palett og prosess <span className="soon">snart</span></NavLink>
       </nav>
       <div className="project-main">
@@ -40,10 +42,11 @@ export function ProjectLayout() {
 
 function ProjectGrid({ projectId, children }: { projectId: string; children: ReactNode }) {
   const { open } = useAgentPanel();
+  const agentLayer = useAgentLayer();
   return (
-    <div className={`project ${open ? 'with-agent' : 'agent-closed'}`}>
+    <div className={`project ${!agentLayer ? 'no-agent' : open ? 'with-agent' : 'agent-closed'}`}>
       {children}
-      <AgentPanel projectId={projectId} />
+      {agentLayer && <AgentPanel projectId={projectId} />}
     </div>
   );
 }

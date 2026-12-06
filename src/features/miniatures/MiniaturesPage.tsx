@@ -15,6 +15,7 @@ import { startGameSurvey, surveyRefs } from '../workspace/agentRuns';
 import { openImages, pendingImageProposals, reviewQueue, savedImageUrls } from '../../domain/review';
 import type { ReviewItem } from '../../domain/review';
 import './miniatures.css';
+import { AgentOnly } from '../../app/agentLayer';
 
 /** Pictures still open in image proposals (not yet on a miniature, not set aside), per miniature. */
 function pendingImages(t: Tables, project_id: Id): Map<Id, number> {
@@ -82,10 +83,10 @@ export function MiniaturesPage() {
         </div>
         <div className="page-head-actions">
           {data.subjects.length > 0 && (
-            <Button onClick={() => startGameSurvey(app, projectId, data.game)} disabled={surveying}
+            <AgentOnly><Button onClick={() => startGameSurvey(app, projectId, data.game)} disabled={surveying}
               title="Én kjøring for hele spillet: agenten finner de beste kildene (offisielle sider, gallerier med malte figurer og maleguider), finner ut hvem hver miniatyr er, og foreslår bilder til hver. Det lagres for spillet, så senere bildejakt og maleplaner bygger på det.">
               {surveying ? 'Kartlegger …' : '✦ Kartlegg spillet med AI'}
-            </Button>
+            </Button></AgentOnly>
           )}
           <Button variant="primary" onClick={() => setEditing('new')} icon="+">Legg til miniatyr</Button>
         </div>
@@ -230,9 +231,9 @@ function MiniCard({ s, status, fileId, expansion, onEdit, onPaint, onAgent, onIm
           <Button variant="primary" onClick={onPaint}>{s.current_plan_version_id ? 'Mal' : 'Lag maleplan'}</Button>
           <Button onClick={onEdit}>Rediger</Button>
         </div>
-        <button type="button" className="mini-agent" onClick={onAgent}>
+        <AgentOnly><button type="button" className="mini-agent" onClick={onAgent}>
           ✦ {s.current_plan_version_id ? 'Maleplan og palett' : 'Lag maleplan og palett med AI'}
-        </button>
+        </button></AgentOnly>
       </div>
     </article>
   );

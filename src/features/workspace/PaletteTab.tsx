@@ -47,7 +47,7 @@ export function PaletteTab({ subject: s }: { subject: MiniatureSubject }) {
       {data.pendingPalette > 0 && <p className="ws-note">Forslaget i Maleplan-fanen har {data.pendingPalette} malinger. De legges i paletten når du godkjenner planen.</p>}
 
       {data.own.length === 0 ? (
-        <div className="ws-empty"><p>Paletten er tom.</p><p className="small muted">Lag en maleplan med AI, eller legg til malinger nedenfor.</p></div>
+        <div className="ws-empty"><p>Paletten er tom.</p><p className="small muted">Legg til malinger fra samlingen nedenfor, eller lag maleplanen først.</p></div>
       ) : (
         [...groups].map(([name, rows]) => (
           <section key={name} className="wspal-group">

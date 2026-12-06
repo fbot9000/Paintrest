@@ -11,6 +11,7 @@ import { LiveSteps } from '../agent/AgentPanel';
 import { applyProductImage, productImageResult, startProductImageSearch } from './productImage';
 import '../game/game.css';
 import { hostOf } from '../../../shared/url.ts';
+import { AgentOnly } from '../../app/agentLayer';
 
 const SOURCE_LABEL: Record<PaintImage['source_kind'], string> = { maker: 'Produsenten', shop: 'Butikk', other: 'Annen side' };
 const SURE: Record<'high' | 'medium' | 'low', string> = { high: 'Sikker', medium: 'Trolig', low: 'Usikker' };
@@ -38,19 +39,21 @@ export function ProductImageField({ productId }: { productId: Id }) {
             <span className="small">Fra <a href={product.image_source.page_url} target="_blank" rel="noreferrer" title={product.image_source.page_title ?? product.image_source.page_url}>
               {hostOf(product.image_source.page_url)} ↗</a>. Lagret for personlig bruk.</span>
           ) : product.image_file_id ? <span className="small muted">Lastet opp av deg.</span>
-            : <span className="small muted">Agenten kan finne et bilde hos produsenten eller en butikk. Du velger før noe lagres.</span>}
+            : <AgentOnly><span className="small muted">Agenten kan finne et bilde hos produsenten eller en butikk. Du velger før noe lagres.</span></AgentOnly>}
           <div className="product-image-actions">
             {aiStatus === 'ready' && (
-              <Button onClick={() => startProductImageSearch(app, product)} disabled={busy}>{busy ? 'Agenten leter …' : 'Finn med AI'}</Button>
+              <AgentOnly><Button onClick={() => startProductImageSearch(app, product)} disabled={busy}>{busy ? 'Agenten leter …' : 'Finn med AI'}</Button></AgentOnly>
             )}
             <ImagePicker onPick={(f) => run((c) => c.setProductImage(product.id, f, null))}>Last opp</ImagePicker>
             {product.image_file_id && <button type="button" className="link small" onClick={() => run((c) => c.setProductImage(product.id, null))}>Fjern bildet</button>}
           </div>
+          <AgentOnly>
           {(aiStatus === 'no-key' || aiStatus === 'no-server') && (
             <span className="small muted">
               {aiStatus === 'no-key' ? <>AI-søket krever en nøkkel. Legg den inn under <Link to="/innstillinger">AI og nettsøk</Link>.</> : 'AI-søket krever Paintrest-serveren.'}
             </span>
           )}
+          </AgentOnly>
         </div>
       </div>
       <ErrorNote error={error} onClose={clearError} />

@@ -12,3 +12,7 @@
 .data-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; }
 .data-facts dt { color: var(--muted); }
 .data-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* The switch for the agent layer (R-7). */
+.agent-switch { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.agent-switch input { width: 22px; height: 22px; margin-top: 2px; flex: none; }

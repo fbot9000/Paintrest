@@ -15,6 +15,7 @@ import { AiStatusNote } from '../library/ResearchPage';
 import { ACCEPT, fileToText } from './fileText';
 import { importStore, useImport } from './importStore';
 import './paints.css';
+import { AgentOnly } from '../../app/agentLayer';
 
 /**
  * Import of a paint list: paste or upload, the AI reads it part by part, asks
@@ -104,10 +105,10 @@ function ImportStart({ status }: { status: ReturnType<typeof useAiStatus> }) {
           {filled && status === 'ready' ? ` · AI-en leser dem i ${parts} ${parts === 1 ? 'del' : 'deler'}` : ''}
           {parts > 25 ? '. Det er mange kall til AI-en, og det kan ta en stund.' : ''}
         </p>
-        <AiStatusNote status={status} />
+        <AgentOnly><AiStatusNote status={status} /></AgentOnly>
         <div className="import-start-actions">
           <Button onClick={() => begin(false)} disabled={!filled} title="Ett navn per linje, eller et regneark med kolonnenavn">Les uten AI</Button>
-          <Button variant="primary" onClick={() => begin(true)} disabled={!filled || status !== 'ready'}>Les listen med AI</Button>
+          <AgentOnly><Button variant="primary" onClick={() => begin(true)} disabled={!filled || status !== 'ready'}>Les listen med AI</Button></AgentOnly>
         </div>
       </section>
       <aside className="import-how">

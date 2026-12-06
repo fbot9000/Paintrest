@@ -107,7 +107,7 @@ function TopBar() {
         {menu && (
           <div className="menu" role="menu">
             <button role="menuitem" type="button" onClick={() => { setMenu(false); navigate('/innstillinger'); }}>
-              Innstillinger: AI, nettsøk og data
+              Innstillinger
             </button>
             <button role="menuitem" type="button" onClick={() => { setMenu(false); setConfirm(true); }}>
               Tilbakestill eksempeldata
@@ -172,7 +172,8 @@ function RunIndicator() {
 /** Where data is saved, and whether the last change got there. Never silent about a failed save. */
 function SaveIndicator() {
   const st = useSaveStatus();
-  const where = st.where === 'server' ? (st.data_dir ? shortPath(st.data_dir) : 'datamappen') : st.where === 'browser' ? 'denne nettleseren' : 'minnet (lagres ikke)';
+  // Only «Lagret» on top (beslutning 6. desember 2026); where the data is, is in the settings.
+  const saved = st.where === 'server' ? 'Lagret' : st.where === 'browser' ? 'Lagret i nettleseren' : 'Lagres ikke';
   const time = st.saved_at ? new Date(st.saved_at).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' }) : null;
   if (st.state === 'conflict' || st.state === 'error') {
     return (
@@ -183,8 +184,8 @@ function SaveIndicator() {
     );
   }
   return (
-    <span className={`save-ind ${st.where}`} title={st.data_dir ?? undefined}>
-      {st.state === 'saving' ? 'Lagrer …' : `Lagret i ${where}${time ? ` · ${time}` : ''}`}
+    <span className={`save-ind ${st.where}`} title={[st.data_dir && shortPath(st.data_dir), time && `sist ${time}`].filter(Boolean).join(' · ') || undefined}>
+      {st.state === 'saving' ? 'Lagrer …' : saved}
     </span>
   );
 }

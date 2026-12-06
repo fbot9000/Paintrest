@@ -6,6 +6,7 @@ import { chainPrompt, recipesWithPaint } from '../../domain/paints';
 import type { Id, MaterialRole } from '../../domain/types';
 import { Button, ErrorNote, Segmented } from '../../ui/components';
 import { startRun } from '../library/research-runs';
+import { AgentOnly } from '../../app/agentLayer';
 
 const ROLE_LABEL: Record<MaterialRole, string> = {
   base: 'base', shade: 'shade', layer: 'lag', highlight: 'høylys', wash: 'wash', glaze: 'glasur', mix: 'blanding', other: 'annet',
@@ -54,7 +55,7 @@ export function PaintChains({ productId }: { productId: Id }) {
         <div className="paint-chains-start">
           <Segmented label="Malinger i kjeden" value={choice} onChange={setChoice}
             options={[{ value: 'owned', label: 'Bare det jeg har' }, { value: 'best', label: 'Beste valg' }]} />
-          <Button onClick={start}>Lag malekjede med AI</Button>
+          <AgentOnly><Button onClick={start}>Lag malekjede med AI</Button></AgentOnly>
         </div>
       )}
       {status === 'ready' && <span className="small muted">Agenten lager en fargerekke (shade, base, layer, høylys) med denne malingen. Den lagres i biblioteket når du godkjenner den.</span>}

@@ -67,6 +67,8 @@ Alle sider agenten leser, lagres automatisk som kilder for spillet («Funnet av 
 
 ## Agentkolonnen
 
+**Agenten er av som standard** mens kjernen gjøres ferdig (R-7). Under «⋯ → Innstillinger» slår «Vis agenten» på agentkolonnen, alle AI-knappene og «Fordel bilder». Når den er av, er alt dette skjult, men ingenting er slettet. Valget gjelder enheten du står på.
+
 Kolonnen til høyre i hvert prosjekt (miniatyrlisten, «Fordel bilder», spillsiden) og i verkstedet. Den er den samme overalt, og har tre deler, alltid i samme rekkefølge:
 
 - **Jobber nå:** kartleggingen av spillet, og bildejakter og maleplaner for miniatyrene i prosjektet. Det som hører til siden du står på, viser stegene sine. Resten står på én linje med lenke og «Stopp». En ferdig kjøring står med oppsummeringen til du trykker «Lukk».
@@ -182,7 +184,7 @@ Sider som bygges med skript (typisk kampanjesider), har ofte bildene i sidedata 
 
 ## Research på nettet
 
-Agenten bruker først **nettsøket som er bygget inn i UiB sitt API** (OpenAIs `web_search`-verktøy i Responses API). Det står på som standard under «⋯ → AI og nettsøk», og «Test nettsøk via UiB» viser om det virker for modellen din. Avviser UiB verktøyet, går agenten automatisk over til **Tavily** eller **Brave Search** hvis du har lagt inn en nøkkel, ellers svarer den uten nettsøk. Sidene og bildene leses uansett av Paintrest-serveren, uten nøkkel. Da kan agenten:
+Agenten bruker først **nettsøket som er bygget inn i UiB sitt API** (OpenAIs `web_search`-verktøy i Responses API). Det står på som standard under «⋯ → Innstillinger» (med «Vis agenten» på), og «Test nettsøk via UiB» viser om det virker for modellen din. Avviser UiB verktøyet, går agenten automatisk over til **Tavily** eller **Brave Search** hvis du har lagt inn en nøkkel, ellers svarer den uten nettsøk. Sidene og bildene leses uansett av Paintrest-serveren, uten nøkkel. Da kan agenten:
 
 - søke på nettet og lese sider (serveren henter dem og trekker ut tekst og bilder)
 - foreslå **miniatyrer med kilder** (`catalog_subject` med `sources`)

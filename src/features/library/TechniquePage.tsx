@@ -8,6 +8,7 @@ import { ExperienceDialog } from './ExperienceDialog';
 import { EvidenceBadge, ExperienceBadge, KnowledgeGallery, StatusBadge, useAutosave } from './parts';
 import { useAiStatus } from './ResearchPage';
 import { startImprovement } from './research-runs';
+import { AgentOnly } from '../../app/agentLayer';
 
 /**
  * Skisse 05 «Global teknikkartikkel»: the technique as one readable guide.
@@ -49,7 +50,7 @@ export function TechniquePage() {
           <span className="eyebrow"><Link to="/bibliotek/teknikker">Teknikker</Link></span>
           {!deleted && (
             <div className="head-actions">
-              {ai === 'ready' && <Button onClick={improve}>Forbedre med agenten</Button>}
+              <AgentOnly>{ai === 'ready' && <Button onClick={improve}>Forbedre med agenten</Button>}</AgentOnly>
               <Link className="btn btn-secondary" to="rediger">Rediger</Link>
             </div>
           )}

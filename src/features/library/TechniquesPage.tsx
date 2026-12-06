@@ -5,6 +5,7 @@ import { deletedTechniques, libraryTags, libraryTechniques } from '../../domain/
 import type { TechniqueCard } from '../../domain/library';
 import { Button, ErrorNote } from '../../ui/components';
 import { Chip, EvidenceBadge, ExperienceBadge, SearchBox, StatusBadge } from './parts';
+import { AgentOnly } from '../../app/agentLayer';
 
 type Filter = { kind: 'all' } | { kind: 'tried' } | { kind: 'tag'; tag: string };
 
@@ -39,7 +40,7 @@ export function TechniquesPage() {
           <p className="muted">Metoder du kan bruke i alle spillene dine.</p>
         </div>
         <div className="head-actions">
-          <Link className="btn btn-secondary" to="/bibliotek/research?type=technique">Research ny teknikk</Link>
+          <AgentOnly><Link className="btn btn-secondary" to="/bibliotek/research?type=technique">Research ny teknikk</Link></AgentOnly>
           <Button variant="primary" icon="+" onClick={create}>Ny teknikk</Button>
         </div>
       </div>

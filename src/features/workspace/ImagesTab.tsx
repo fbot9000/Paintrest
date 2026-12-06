@@ -14,6 +14,7 @@ import { startImageHunt, tagPage } from './agentRuns';
 import { addPasted, removePasted, usePasted } from './pasted';
 import { dataUrlToBlob, parsePasted } from './pasteLinks';
 import { hostOf } from '../../../shared/url.ts';
+import { AgentOnly } from '../../app/agentLayer';
 
 interface Candidate extends ReferenceImage {
   proposal_id: Id | null;
@@ -221,12 +222,12 @@ export function ImagesTab({ subject: s, game, run, browseUrl, setBrowseUrl, refe
             }}
             onKeyDown={(e) => { if (e.key === 'Enter' && pasteText.trim()) { void takePaste([], pasteText); setPasteText(''); } }} />
           <ImagePicker onPick={(f) => cmdRun((c) => c.setSubjectImage(s.id, f, f.name))}>Last opp</ImagePicker>
-          <Button variant="primary" disabled={running} onClick={() => startImageHunt(app, s, game, referenceFileId)}
+          <AgentOnly><Button variant="primary" disabled={running} onClick={() => startImageHunt(app, s, game, referenceFileId)}
             title={s.identity?.status === 'confirmed'
               ? 'Figuren er bekreftet, så agenten går rett på bilder fra andre som har malt den, og så på maleguider og videoer.'
               : 'Agenten finner først ut hvilken figur det er (offisielt navn, beskrivelse og konseptkunst), leter så bredt etter malte versjoner på flere språk, og til slutt etter maleguider og videoer.'}>
             {running ? 'Agenten leter …' : data.suggested.length ? 'Let etter flere' : 'Let etter bilder med AI'}
-          </Button>
+          </Button></AgentOnly>
         </div>
       </div>
       <ErrorNote error={localError ?? error} onClose={() => { setLocalError(null); clearError(); }} />

@@ -56,6 +56,8 @@
 .project { flex: 1; display: grid; grid-template-columns: 240px 1fr; min-height: 0; }
 .project.with-agent { grid-template-columns: 240px minmax(0, 1fr) 380px; }
 .project.agent-closed { grid-template-columns: 240px minmax(0, 1fr) 48px; }
+/* The agent layer is off (R-7): no column at all. */
+.project.no-agent { grid-template-columns: 240px minmax(0, 1fr); }
 @media (max-width: 1180px) {
   .project.with-agent, .project.agent-closed { grid-template-columns: 240px minmax(0, 1fr); }
 }

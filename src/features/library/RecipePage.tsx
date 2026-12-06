@@ -9,6 +9,7 @@ import type { RecipePaintView } from '../../domain/library';
 import type { Id, MaterialRole, PaintProduct } from '../../domain/types';
 import { Button, Card, ErrorNote, InlineText, OwnershipFlag, ProductName, Swatch } from '../../ui/components';
 import { AutoField, ChipListEditor, EvidenceBadge, KnowledgeGallery, RowTools, SaveState, StatusBadge, moved, useAutosave } from './parts';
+import { AgentOnly } from '../../app/agentLayer';
 
 const ROLES: MaterialRole[] = ['base', 'shade', 'layer', 'highlight', 'wash', 'glaze', 'mix', 'other'];
 const ROLE_LABEL: Record<MaterialRole, string> = {
@@ -75,7 +76,7 @@ export function RecipePage() {
       <div className="tech-head">
         <div className="tech-head-row">
           <span className="eyebrow"><Link to="/bibliotek/oppskrifter">Oppskrifter</Link></span>
-          {!deleted && ai === 'ready' && <div className="head-actions"><Button onClick={improve}>Forbedre med agenten</Button></div>}
+          <AgentOnly>{!deleted && ai === 'ready' && <div className="head-actions"><Button onClick={improve}>Forbedre med agenten</Button></div>}</AgentOnly>
         </div>
         {deleted
           ? <h1>{x.name}</h1>

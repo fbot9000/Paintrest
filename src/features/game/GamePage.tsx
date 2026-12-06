@@ -16,6 +16,7 @@ import { applyGameInfo, defaultChoice, differs, lookupResult, startGameLookup } 
 import type { GameInfoChoice } from './gameLookup';
 import './game.css';
 import { hostOf } from '../../../shared/url.ts';
+import { AgentOnly } from '../../app/agentLayer';
 
 export function GamePage() {
   const { projectId = '' } = useParams();
@@ -91,14 +92,15 @@ export function GamePage() {
             <ImagePicker variant="moss" onPick={(f) => run((c) => c.setGameCover(game.id, f, f.name))}>
               {game.cover_file_id ? 'Bytt illustrasjon' : 'Last opp illustrasjon'}
             </ImagePicker>
-            <Button className="btn-on-dark" onClick={() => startGameLookup(app, project.id, game)} disabled={looking || aiStatus !== 'ready'}
+            <AgentOnly><Button className="btn-on-dark" onClick={() => startGameLookup(app, project.id, game)} disabled={looking || aiStatus !== 'ready'}
               title={aiTitle(aiStatus)}>
               {looking ? 'Leter …' : '✦ Finn bilde og fakta med AI'}
-            </Button>
+            </Button></AgentOnly>
             {game.cover_file_id && (
               <button type="button" className="link on-dark" onClick={() => run((c) => c.setGameCover(game.id, null))}>Fjern</button>
             )}
           </div>
+          <AgentOnly>
           {(aiStatus === 'no-key' || aiStatus === 'no-server') && (
             <p className="small hero-note">
               {aiStatus === 'no-key'
@@ -106,6 +108,7 @@ export function GamePage() {
                 : 'AI-søket krever Paintrest-serveren. Start appen lokalt med «npm run dev».'}
             </p>
           )}
+          </AgentOnly>
         </div>
       </section>
 
