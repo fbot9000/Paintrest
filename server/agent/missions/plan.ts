@@ -3,6 +3,10 @@ import type { PlanFocus } from '../../../shared/agent.ts';
 import { paintRule } from '../common.ts';
 import type { WebMode } from '../common.ts';
 import { identityText } from './images.ts';
+import { generalInstructions } from '../instructions.ts';
+import { finishProposals, knownPages } from '../mission.ts';
+import type { MissionRun, Run } from '../mission.ts';
+import { normUrl } from '../verify.ts';
 
 export const MAX_PLAN_STEPS = 16;
 
@@ -31,4 +35,25 @@ ${plan.problem ? `   Brukeren maler etter planen og sier at den ikke virker${pla
    Gi også "hex" (omtrentlig farge) på hvert "product" i stegene.
 ${paintRule(plan.paints ?? null, 'plan')}
 Lag ikke andre forslagstyper i dette oppdraget.`;
+}
+
+/** A paint plan: the chosen pictures go with the message, and the pages the user saved or tagged count as found. */
+export function paintPlan(run: Run, focus: PlanFocus): MissionRun {
+  // Tagged while the agent works: the instructions are rebuilt with the new list.
+  let live = focus;
+  knownPages(run, [...(focus.tagged_sources ?? []), ...(focus.guides ?? []), ...(focus.game_guides ?? [])]);
+  return {
+    maxSteps: MAX_PLAN_STEPS,
+    pictures: (focus.reference_images ?? []).slice(0, 4),
+    imageSearch: false,
+    instructions: (o) => generalInstructions(o, { maxSteps: MAX_PLAN_STEPS, task: planInstructions(live, o.mode, o.imagesAttached) }),
+    status: () => `Maleplan for ${focus.subject_name}${run.imagesAttached ? ` · ${focus.reference_images.length} bilder` : ''}`,
+    onHint: (url, title, tagged) => {
+      const rest = (live.tagged_sources ?? []).filter((t) => normUrl(t.url) !== normUrl(url));
+      live = { ...live, tagged_sources: tagged ? [...rest, { url, title }] : rest };
+      return '';
+    },
+    lookReference: () => focus.reference_images[0] ?? null,
+    finish: async (a) => finishProposals(run, a.message || '', a.proposals),
+  };
 }

@@ -1,6 +1,6 @@
 /** The JSON actions the model answers with, and how they are read. (R-5: moved from server/research-agent.ts.) */
 
-type Action =
+export type Action =
   | { action: 'search'; query: string; why: string | null }
   | { action: 'open'; url: string; why: string | null }
   | { action: 'look'; image_urls: string[]; question: string; why: string | null; compare_with: string[] }

@@ -3,6 +3,7 @@ import type { PageResult } from '../../fetch-page.ts';
 import type { PaintImageFocus, PaintImage, ImageHit } from '../../../shared/agent.ts';
 import { MAX_LOOK } from '../common.ts';
 import type { WebMode } from '../common.ts';
+import type { MissionRun, Run } from '../mission.ts';
 import { pickImages } from '../verify.ts';
 
 export const MAX_PAINT_IMAGE_STEPS = 8;
@@ -75,4 +76,28 @@ export function verifyPaintImages(raw: unknown, opened: Map<string, PageResult>,
   }).sort((a, b) => kindOrder[a.source_kind] - kindOrder[b.source_kind] || (order[a.confidence ?? ''] ?? 3) - (order[b.confidence ?? ''] ?? 3));
   const uncertainty = typeof o.uncertainty === 'string' && o.uncertainty.trim() ? o.uncertainty.trim().slice(0, 400) : null;
   return { images: images.slice(0, MAX_PAINT_IMAGES), uncertainty, warnings };
+}
+
+/** A product picture for a paint: the pictures must come from a page or an image search. */
+export function paintImageSearch(run: Run, focus: PaintImageFocus): MissionRun {
+  let readNudged = false;
+  return {
+    maxSteps: MAX_PAINT_IMAGE_STEPS,
+    instructions: (o) => paintImageInstructions(focus, o.mode, o.vision && o.mode !== 'none', o.imageSearch && o.mode !== 'none'),
+    status: () => `Produktbilde av ${paintTitle(focus)}`,
+    lookQuestion: () => `Viser bildene flasken eller potten til ${paintTitle(focus)}?`,
+    onAction: async (action) => {
+      // The agent gets one reminder to open a page or search for pictures.
+      if (action.action !== 'final' || run.mode === 'none' || readNudged || run.opened.size || run.hostedOpened.size || run.imageHits.size
+        || run.steps >= run.maxSteps) return false;
+      readNudged = true;
+      run.tell(`Du har verken åpnet en side eller gjort et bildesøk. Åpne produsentens produktside eller en butikk med {"action": "open", …}${run.imageSearch ? ', eller bruk {"action": "image_search", …}' : ''}, og svar så med final. Paintrest godtar bare bilder fra sider du har åpnet${run.imageSearch ? ' eller et bildesøk' : ''}.`);
+      return true;
+    },
+    finish: async (a) => {
+      const checked = verifyPaintImages(a.paint, run.opened, run.imageHits);
+      if (run.mode === 'none') checked.warnings.unshift('Uten nettsøk kan agenten ikke finne bilder. Slå på nettsøk under «AI og nettsøk».');
+      run.emit({ ...run.final(a.message || '', [], checked.warnings), paint_images: { images: checked.images, uncertainty: checked.uncertainty } });
+    },
+  };
 }

@@ -26,8 +26,8 @@ src/app/                 oppsettet, rutene og det flere skjermer deler: kontekst
 src/features/*           skjermene
 src/ui/*                 komponenter og stil som flere områder bruker (også Chip og SearchBox)
 server/                  Paintrest-serveren: datamappen, nøklene, modellkall, nettsøk, sidehenting og agenten
-server/agent/            agenten på serveren (R-5): loop.ts kjører ett oppdrag steg for steg, actions.ts leser JSON-handlingene, verify.ts sjekker kilder og bilder, instructions.ts setter sammen instruksen
-server/agent/missions/   ett oppdrag per fil: images, plan, knowledge, game-survey, game-info og paint-image (instruks, budsjett og egne kontroller)
+server/agent/            agenten på serveren (R-5): loop.ts kjører ett oppdrag steg for steg, mission.ts sier hva et oppdrag er, actions.ts leser JSON-handlingene, verify.ts sjekker kilder og bilder, instructions.ts har den felles instruksen
+server/agent/missions/   ett oppdrag per fil: images, plan, knowledge, game-survey, game-info, paint-image og panel (instruks, budsjett, faser og kontroller). index.ts er lista over oppdragene
 shared/agent.ts          meldingene mellom nettleseren og serveren for agenten (ResearchInput, ResearchEvent og fokusene)
 shared/paint-import.ts   meldingene for malingsimporten
 shared/paints.ts         malingstypene (PAINT_KINDS)
@@ -68,7 +68,9 @@ Avvik fra dokumentene og antakelser står i [AVVIK.md](AVVIK.md).
 
 ## Agenten på serveren
 
-`server/agent/index.ts` er det eneste resten av serveren bruker (`runResearch`). Et oppdrag har sin egen fil i `server/agent/missions/`, med instruksen, budsjettet (`MAX_…_STEPS`) og det som bare gjelder det oppdraget, for eksempel fasene i bildejakten og kartleggingen. `instructions.ts` velger oppdragets instruks ut fra fokuset, og `loop.ts` velger budsjett og kontroll. Et nytt, enkelt oppdrag (som `paint-image.ts`) krever i dag en ny fil i `missions/`, én linje i `instructions.ts`, budsjett og kontroll i `loop.ts`, og fokuset i `shared/agent.ts`. I nettleseren starter `src/agent/start.ts` hvert oppdrag, og `src/agent/apply.ts` lagrer det du velger fra spillfakta og produktbilder. Forslag som godkjennes i agentkolonnen, går gjennom `src/data/research-commands.ts`. Malingsimporten har sin egen kjøring i `src/features/paints/importStore.ts`.
+`server/agent/index.ts` er det eneste resten av serveren bruker (`runResearch`). Løkka i `loop.ts` kjenner ingen oppdrag. Den kjører verktøyene og stegene, og spør oppdraget om resten gjennom `MissionRun` i `mission.ts`: instruksen, budsjettet (`MAX_…_STEPS`), statuslinja, fasene, påminnelsene før et svar godtas, og hvordan svaret sjekkes og sendes. Et oppdrag som ikke har en del, får det panelet gjør. `missions/index.ts` velger oppdraget ut fra fokuset, og `missions/panel.ts` er et spørsmål i panelet uten oppdrag. Instruksen som panelet, bildejakten, kartleggingen og maleplanen deler, står i `instructions.ts`.
+
+Et nytt oppdrag krever tre filer for agenten: en fil i `missions/`, én linje i `missions/index.ts` og fokuset i `shared/agent.ts`. TypeScript sier fra hvis linja i `index.ts` mangler. I appen trengs i tillegg en start i `src/agent/start.ts` (og en type i `runs.ts`), og stedet der du bruker resultatet. I nettleseren starter `src/agent/start.ts` hvert oppdrag, og `src/agent/apply.ts` lagrer det du velger fra spillfakta og produktbilder. Forslag som godkjennes i agentkolonnen, går gjennom `src/data/research-commands.ts`. Malingsimporten har sin egen kjøring i `src/features/paints/importStore.ts`.
 
 ## Maleplan: nye versjoner
 

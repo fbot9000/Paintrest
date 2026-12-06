@@ -4,6 +4,8 @@ import type { SearchHit } from '../../search.ts';
 import type { GameInfoFocus, GameFact, GameInfoImage, GameInfo, ImageHit } from '../../../shared/agent.ts';
 import { MAX_LOOK } from '../common.ts';
 import type { WebMode } from '../common.ts';
+import { knownPages } from '../mission.ts';
+import type { MissionRun, Run } from '../mission.ts';
 import { normUrl, pickImages } from '../verify.ts';
 
 export const MAX_GAME_INFO_STEPS = 10;
@@ -192,3 +194,40 @@ export function verifyGameInfo(raw: unknown, opened: Map<string, PageResult>, se
 }
 
 /** A query without quotation marks; exact phrases are the usual reason a search finds nothing. */
+
+/** Facts and a picture for a game. The official pages a survey found, and the website the user saved, count as found. */
+export function gameInfoLookup(run: Run, focus: GameInfoFocus): MissionRun {
+  knownPages(run, [...(focus.known_pages ?? []), ...(focus.website ? [{ url: focus.website, title: focus.website }] : [])]);
+  let readNudged = false;
+  let websiteNudged = false;
+  return {
+    maxSteps: MAX_GAME_INFO_STEPS,
+    instructions: (o) => gameInfoInstructions(focus, o.mode, o.vision && o.mode !== 'none', o.imageSearch && o.mode !== 'none'),
+    status: () => `Fakta og illustrasjon for ${focus.game}`,
+    lookQuestion: () => `Viser bildene esken eller illustrasjonen til ${focus.game}?`,
+    onAction: async (action) => {
+      if (action.action !== 'final' || run.mode === 'none' || run.steps >= run.maxSteps) return false;
+      // The agent must read something before it finishes (once).
+      if (!!action.game && !readNudged && !run.opened.size && !run.hostedOpened.size) {
+        readNudged = true;
+        run.say('Du har ikke åpnet noen sider ennå. Åpne utgiverens side for spillet, og gjerne en side med år og utgiver, med {"action": "open", …} før du svarer med final. Da kan Paintrest sjekke opplysningene.');
+        return true;
+      }
+      // A website the agent has neither opened nor found in a search would be dropped; it gets one chance to open it.
+      if (websiteNudged) return false;
+      const site = websiteUrlOf(action.game);
+      const key = site ? normUrl(site) : '';
+      if (site && /^https?:\/\//i.test(site) && !run.opened.has(key) && !run.hostedOpened.has(key) && !run.searched.has(key)) {
+        websiteNudged = true;
+        run.tell(`Nettsiden ${site} har du verken åpnet eller fått i et søk, så Paintrest kan ikke godta den. Åpne den med {"action": "open", …}, eller bruk eksakt adresse fra et søketreff. Svar så med final igjen.`);
+        return true;
+      }
+      return false;
+    },
+    finish: async (a) => {
+      const checked = verifyGameInfo(a.game, run.opened, run.searched, run.imageHits, run.hostedOpened);
+      if (run.mode === 'none') checked.warnings.unshift('Uten nettsøk: forslagene bygger bare på det modellen vet fra før, og ingenting er sjekket mot kilder. Slå på nettsøk under «AI og nettsøk».');
+      run.emit({ ...run.final(a.message || '', [], checked.warnings), game_info: checked.info });
+    },
+  };
+}

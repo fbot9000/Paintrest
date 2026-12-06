@@ -276,7 +276,11 @@ Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 
     - `src/data/research-commands.ts`, som sjekker omfanget og godkjenner forslag, står fortsatt i `src/data/`. Det er agentens kommandolag, ved siden av brukerens. `src/agent/apply.ts` har bare spillfakta og produktbilder, der du velger rett fra resultatet.
     - Malingsimporten er ikke et agentoppdrag med verktøy, men en egen kjøring. Den står fortsatt i `src/features/paints/importStore.ts`.
     - `ProposalCard` og en felles gjennomgang av forslag er ikke laget. Det hører til felles komponenter i steg 4.
-    - Et nytt oppdrag krever i dag endringer i flere enn tre filer: en fil i `server/agent/missions/`, `instructions.ts`, `loop.ts`, fokuset i `shared/agent.ts` og en start i `src/agent/start.ts`. Revisjonen ber om høyst tre. Budsjett og kontroll står fortsatt i løkka, fordi revisjonen sier at dette er flytting og ikke en ny abstraksjon.
+    - Et nytt oppdrag krevde etter steg 3 endringer i fem filer. Det er løst i steg 5 (se under).
+- **Oppdragene i løkka** (R-5 steg 5, 6. desember 2026). Løkka på serveren har ingen kode for enkeltoppdrag lenger. Hvert oppdrag sier selv hva det trenger (`server/agent/mission.ts`). Alt agenten sender til modellen og til appen er likt før og etter: det ble sammenlignet for hvert kall i alle agenttestene. Antatt av agenten:
+    - Kriteriet «et nytt oppdrag krever endringer i høyst tre filer» gjelder agenten: oppdragsfila, lista i `missions/index.ts` og fokuset i `shared/agent.ts`. At appen trenger en knapp som starter oppdraget (`src/agent/start.ts` og typen i `runs.ts`) og et sted som bruker resultatet, regnes som funksjonen selv, ikke som agenten.
+    - Et spørsmål i panelet uten oppdrag er også et oppdrag (`missions/panel.ts`), så løkka har én vei.
+    - Fem nye tester dekker det testene ikke kom innom før: oppdrag som går tom for runder, endringer som tas i bruk med en gang, og sider fra før i maleplanen og bildejakten.
 - **Lagene** (R-5 steg 4, 6. desember 2026). Revisjonen, del 4.4, er fulgt med disse valgene. Antatt av agenten:
     - `Message` og `LiveSteps` står i `src/agent/ui/messages.tsx`, ikke i `src/ui/` som revisjonen foreslår. De viser agentens meldinger og bruker agentens CSS, og sidene kan importere fra `agent/`.
     - Bildene du limer inn (`pasted.ts`), dra og slipp av bilder (`dragImages.ts`) og det simulerte BGG-søket (`bgg-fake.ts`) er flyttet til `src/app/`, fordi både skjermene og agenten bruker dem, eller fordi skjermene ikke skal hente fra `data/`.

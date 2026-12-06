@@ -1,25 +1,25 @@
-/** The instructions for a run: the general ones (the panel), and which mission adds its own. (R-5: moved from server/research-agent.ts.) */
-import type { AnyFocus } from '../../shared/agent.ts';
-import { MAX_TOOL_STEPS, paintRule, MAX_LOOK } from './common.ts';
-import type { WebMode } from './common.ts';
-import { MAX_IMAGE_STEPS, huntInstructions } from './missions/images.ts';
-import type { HuntState } from './missions/images.ts';
-import { MAX_GAME_STEPS, MAX_COMPARE, surveyInstructions } from './missions/game-survey.ts';
-import type { SurveyState } from './missions/game-survey.ts';
-import { MAX_PLAN_STEPS, planInstructions } from './missions/plan.ts';
-import { knowledgeInstructions } from './missions/knowledge.ts';
-import { gameInfoInstructions } from './missions/game-info.ts';
-import { paintImageInstructions } from './missions/paint-image.ts';
+/**
+ * The general instructions for a run: the panel, the image hunt, the game survey and the paint plan
+ * share them, and the mission adds its own part. (R-5: moved from server/research-agent.ts.)
+ */
+import { paintRule, MAX_LOOK } from './common.ts';
+import type { InstructionOptions } from './mission.ts';
 
-export function researchInstructions(context: unknown, resultTypes: string[], mode: WebMode, anyFocus: AnyFocus | null = null, vision = false, imagesAttached = false, direct = false, hunt0: HuntState | null = null, imageSearch = false, survey0: SurveyState | null = null): string {
-  if (anyFocus?.kind === 'knowledge') return knowledgeInstructions(context, resultTypes, mode, anyFocus, imageSearch && mode !== 'none', imagesAttached ? (anyFocus.reference_images ?? []).slice(0, 4).length : 0);
-  if (anyFocus?.kind === 'game_info') return gameInfoInstructions(anyFocus, mode, vision && mode !== 'none', imageSearch && mode !== 'none');
-  if (anyFocus?.kind === 'paint_image') return paintImageInstructions(anyFocus, mode, vision && mode !== 'none', imageSearch && mode !== 'none');
-  const img = imageSearch && mode !== 'none';
-  const focus = anyFocus?.kind === 'images' ? anyFocus : null;
-  const plan = anyFocus?.kind === 'plan' ? anyFocus : null;
-  const game = anyFocus?.kind === 'game' ? anyFocus : null;
-  const maxSteps = focus ? MAX_IMAGE_STEPS : plan ? MAX_PLAN_STEPS : game ? MAX_GAME_STEPS : MAX_TOOL_STEPS;
+/** What a mission adds to the general instructions. */
+export interface MissionPart {
+  maxSteps: number;
+  /** «look» shows a known picture of the miniature first. */
+  lookReference?: boolean;
+  /** More about «look» for this mission. */
+  lookMore?: string;
+  /** The mission's own task, after the tools. */
+  task?: string;
+}
+
+export function generalInstructions(o: InstructionOptions, part: MissionPart): string {
+  const { context, resultTypes, mode, vision, direct } = o;
+  const img = o.imageSearch && mode !== 'none';
+  const maxSteps = part.maxSteps;
   const sourceRules = `Kildekrav (viktig):
 - Påstander om hvilke miniatyrer og hvor mange som finnes, skal bygge på kilder. Oppgi dem i "sources" med eksakt URL.
 - Bilder du foreslår, må være fra bildelisten på en side du har åpnet med "open"${img ? ' eller fra et bildesøk ("image_search")' : ''}. Bruk eksakt bilde-URL og sidens URL. Ikke gjett eller lag bilde-URL-er.
@@ -49,7 +49,7 @@ Det du vet fra opplæringen, merkes "synthesized". Ikke foreslå bilder.`;
     ? `
 Du kan også SE på bilder:
   {"action": "look", "image_urls": ["https://…", …], "question": "hva du vil vite", "why": "kort grunn"}
-Bildene må være fra bildelisten på en side du har åpnet${img ? ' eller fra et bildesøk' : ''} (høyst ${MAX_LOOK} per gang). Paintrest viser deg bildene${focus?.reference_image || hunt0?.identity?.images.length ? ', med et kjent bilde av miniatyren først som referanse' : ''}, og du får en vurdering tilbake.
+Bildene må være fra bildelisten på en side du har åpnet${img ? ' eller fra et bildesøk' : ''} (høyst ${MAX_LOOK} per gang). Paintrest viser deg bildene${part.lookReference ? ', med et kjent bilde av miniatyren først som referanse' : ''}, og du får en vurdering tilbake.
 Bruk dette til å avgjøre om et dårlig merket bilde faktisk viser figuren.`
     : '';
   const imageTool = img ? `
@@ -57,16 +57,11 @@ Du har også BILDESØK, slik en person bruker Google Bilder:
   {"action": "image_search", "query": "…", "why": "kort grunn"}
 Du får inntil 40 bilder, hvert med siden det kommer fra. Bilder fra bildesøket kan vises med "look" og foreslås direkte (eksakt bilde-URL og side-URL fra listen), uten at du åpner siden.
 Mange av de beste kildene (Reddit, BoardGameGeek, Etsy, Instagram, Facebook) kan ikke åpnes av Paintrest, men bildene deres finnes i bildesøket.` : '';
-  const hunt = focus ? huntInstructions(focus, hunt0 ?? { phase: 'identify', identity: null, confirmed: false }, mode, vision, img)
-    : game ? surveyInstructions(game, survey0 ?? { phase: 'sources', identities: new Map() }, mode, vision, img) : '';
-  const lookCompare = game && vision && mode !== 'none' ? `
-I kartleggingen kan "look" også ha "compare_with": ["M1", "M3"] (høyst ${MAX_COMPARE} miniatyrer). Da viser Paintrest de offisielle bildene av dem først, merket med ref og navn, og du kan spørre hvilke kandidater som viser hvilken miniatyr.` : '';
-  const planTask = plan ? planInstructions(plan, mode, imagesAttached) : '';
   return `Du er researchagenten i Paintrest, et personlig arbeidsverktøy for miniatyrmaling.
 Du hjelper brukeren å kartlegge miniatyrer i brettspillprosjekter, finne referansebilder og lage maleplaner med eksakte malingsprodukter.
 Svar alltid på norsk bokmål.
 
-${web}${look}${lookCompare}${imageTool}${hunt}${planTask}
+${web}${look}${part.lookMore ?? ''}${imageTool}${part.task ?? ''}
 
 Regler for forslag:
 - Du arbeider fritt INNE I DETTE PROSJEKTET mens brukeren setter det opp. Du kan lage, endre, dele, slå sammen og slette miniatyrer, og lage nye versjoner av maleplaner, også for det som allerede er godkjent. Ikke be brukeren gjøre endringer manuelt; gjør det selv gjennom "proposals".

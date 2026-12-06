@@ -10,7 +10,7 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 
 | Sjekk | Resultat |
 |---|---|
-| `npm test` | 272 tester i 24 filer går gjennom. Én av dem sjekker lagene i koden (R-5) |
+| `npm test` | 277 tester i 24 filer går gjennom. Én av dem sjekker lagene i koden (R-5) |
 | `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 387 kB (116 kB gzip), og sidene lastes når de åpnes (O-10) |
 | Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Antakelser» i [AVVIK.md](AVVIK.md) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |

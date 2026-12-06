@@ -7,7 +7,10 @@ import type { KnownIdentity, ImageFocus, HuntPhase, IdentityImage, SubjectIdenti
 import { MAX_LOOK } from '../common.ts';
 import type { WebMode } from '../common.ts';
 import type { IdentifyAction } from '../actions.ts';
-import { normUrl, isSel, checkSourcesRead } from '../verify.ts';
+import { normUrl, isSel, checkSourcesRead, verifyProposals } from '../verify.ts';
+import { generalInstructions } from '../instructions.ts';
+import { knownImages, knownPages } from '../mission.ts';
+import type { MissionRun, Run } from '../mission.ts';
 import type { Sel } from '../verify.ts';
 
 export interface HuntState {
@@ -391,4 +394,157 @@ async function verifyVideos(raw: unknown[], opened: Map<string, PageResult>, sea
   }
   if (dropped) warnings.push(`Fjernet ${dropped} video(er) som verken YouTube eller søket kunne bekrefte.`);
   return out;
+}
+
+/**
+ * The image hunt for one miniature, in three phases: identify the figure, find painted versions, find
+ * painting guides. A figure the user has confirmed is not identified again: the hunt starts in phase 2.
+ */
+export function imageHunt(run: Run, focus: ImageFocus): MissionRun {
+  const given = focus.identity ?? null;
+  const confirmedId = given?.status === 'confirmed' ? withoutStatus(given) : null;
+  const hunt: HuntState = { phase: confirmedId ? 'painted' : 'identify', identity: confirmedId, confirmed: !!confirmedId };
+  const rejectedUrls = new Set((focus.rejected ?? []).flatMap((r) => r.image_urls.map(normUrl)));
+  // Tagged while the agent works: the instructions are rebuilt with the new list.
+  let live = focus;
+  /** The picture «look» compares with, as a data URL. */
+  let identityRef: string | null = null;
+  let foundIdentity: SubjectIdentity | null = null;
+  // A final answer given in phase 2 is kept, in case the one at the end of phase 3 leaves the pictures out.
+  let held: { message: string; proposals: unknown[] } | null = null;
+  let phaseStart = 0;
+  let nudges = 0;
+
+  // The user's own finds count as seen: the agent may look at them and use them in the identification.
+  for (const u of (focus.user_images ?? []).slice(0, 12)) {
+    if (!/^https?:\/\//.test(u.image_url) || !/^https?:\/\//.test(u.page_url)) continue;
+    run.imageHits.set(normUrl(u.image_url), { image_url: u.image_url, thumbnail_url: null, page_url: u.page_url, title: String(u.title ?? '').slice(0, 200), site: hostOf(u.page_url, '') });
+  }
+  // So do the pictures and pages of an identification from an earlier hunt, and the pages the user tagged.
+  knownImages(run, given?.images ?? []);
+  knownPages(run, [...(given?.sources ?? []), ...(focus.tagged_sources ?? []), ...(focus.suggested_sources ?? [])]);
+
+  /** The picture «look» compares with: the figure itself (photo or render) before concept art. */
+  const loadIdentityRef = async (id: SubjectIdentity) => {
+    if (focus.reference_image || !run.deps.imageAsDataUrl) return;
+    const best = [...id.images].sort((a, b) => Number(a.kind === 'concept_art') - Number(b.kind === 'concept_art'));
+    for (const i of best) {
+      for (const u of [i.image_url, i.thumbnail_url].filter((x): x is string => !!x)) {
+        try { identityRef = await run.deps.imageAsDataUrl(u); return; } catch { /* next */ }
+      }
+    }
+    if (best.length) run.emit({ type: 'tool_error', action: 'look', target: 'det offisielle bildet', error: '«look» sammenligner uten referanse, fordi bildet ikke kunne hentes.' });
+  };
+  const startPainted = async (identity: SubjectIdentity, note: string) => {
+    hunt.identity = identity;
+    hunt.phase = 'painted';
+    phaseStart = run.steps;
+    nudges = 0;
+    if (identity.official_name || identity.description || identity.images.length) {
+      foundIdentity = identity;
+      run.emit({ type: 'identity', identity });
+    }
+    await loadIdentityRef(identity);
+    run.rebuild();
+    run.emit({ type: 'phase', phase: 'painted', text: PHASE_TEXT.painted });
+    run.trace.push({ action: 'identify', target: identity.official_name ?? 'ikke identifisert', result: (identity.why ?? '').slice(0, 160) });
+    run.tell(`${note} Fase 2 starter nå. Du har ${Math.max(0, run.maxSteps - run.steps)} verktøysteg igjen, og fase 3 (maleguider) starter når ${GUIDE_STEPS} gjenstår. Følg instruksene for fase 2.`);
+  };
+  const startGuides = (note: string) => {
+    hunt.phase = 'guides';
+    phaseStart = run.steps;
+    nudges = 0;
+    run.rebuild();
+    run.emit({ type: 'phase', phase: 'guides', text: PHASE_TEXT.guides });
+    run.tell(`${note} Fase 3 starter nå: maleguider og videoer. Du har ${Math.max(0, run.maxSteps - run.steps)} verktøysteg igjen. Avslutt med final, med alt fra jakten i forslaget.`);
+  };
+  /** Checks the answer, with what the hunt found along the way, and sends it. */
+  const finish: MissionRun['finish'] = async (a) => {
+    const raw = mergeHeld(a.proposals, held?.proposals ?? []);
+    const checked = verifyProposals(raw, run.opened, run.searched, run.imageHits, run.hostedOpened);
+    await finishHunt(checked, raw, focus, hunt, run.opened, run.searched, run.hostedOpened, run.deps.videoInfo, run.imageHits);
+    run.emit(run.final(a.message || held?.message || '', checked.proposals, checked.warnings, foundIdentity));
+  };
+
+  return {
+    maxSteps: MAX_IMAGE_STEPS,
+    extraRounds: 14,
+    instructions: (o) => generalInstructions(o, {
+      maxSteps: MAX_IMAGE_STEPS,
+      lookReference: !!(live.reference_image || hunt.identity?.images.length),
+      task: huntInstructions(live, hunt, o.mode, o.vision, o.imageSearch && o.mode !== 'none'),
+    }),
+    status: () => `Bildejakt for ${focus.subject_name}`,
+    begin: async () => {
+      run.emit({ type: 'phase', phase: hunt.phase, text: hunt.confirmed ? `${PHASE_TEXT.painted} (figuren er bekreftet, så fase 1 hoppes over)` : PHASE_TEXT.identify });
+      if (confirmedId) await loadIdentityRef(confirmedId);
+    },
+    onHint: (url, title, tagged) => {
+      const rest = (live.tagged_sources ?? []).filter((t) => normUrl(t.url) !== normUrl(url));
+      live = { ...live, tagged_sources: tagged ? [...rest, { url, title }] : rest };
+      return tagged && hunt.phase === 'identify' ? ' Den er det sikreste sporet til hvem figuren er.' : '';
+    },
+    onAction: async (action) => {
+      if (action.action === 'identify') {
+        if (hunt.phase !== 'identify') {
+          run.tell('Figuren er allerede identifisert. Fortsett med verktøyene for denne fasen.');
+          return true;
+        }
+        const checked = identityFrom(action, run.opened, run.searched, run.imageHits, run.hostedOpened, rejectedUrls);
+        const rejectedName = (focus.rejected ?? []).find((r) => r.official_name && checked.identity.official_name
+          && r.official_name.trim().toLowerCase() === checked.identity.official_name.trim().toLowerCase());
+        if (rejectedName && ++nudges <= 2) {
+          run.tell(`Brukeren har sagt at «${rejectedName.official_name}» ikke er figuren. Finn riktig figur, eller svar med det du vet og sett "official_name" til null.`);
+          return true;
+        }
+        if (action.images.length && !checked.identity.images.length && ++nudges <= 2) {
+          run.tell(`Bildene (${checked.dropped.slice(0, 3).join(', ')}) finnes ikke i bildelisten på en side du har åpnet${run.imageSearch ? ' eller i et bildesøk' : ''}, eller brukeren har avvist dem. Bruk eksakte bilde-URL-er fra en bildeliste, eller la "images" være tom.`);
+          return true;
+        }
+        await startPainted(checked.identity, checked.identity.images.length || checked.identity.official_name ? 'Identifiseringen er registrert.' : 'Figuren er ikke sikkert identifisert; det er registrert.');
+        return true;
+      }
+      if (action.action === 'next_phase') {
+        if (hunt.phase === 'painted') startGuides('Greit.');
+        else run.tell(hunt.phase === 'identify' ? 'Avslutt fase 1 med {"action": "identify", …}.' : 'Dette er siste fase. Avslutt med final.');
+        return true;
+      }
+      if (action.action === 'final' && hunt.phase === 'identify' && nudges < 2) {
+        nudges++;
+        run.tell('Du er fortsatt i fase 1. Svar først med {"action": "identify", …} (ukjente felt kan være null). Deretter starter fase 2.');
+        return true;
+      }
+      // A final answer in phase 2 is kept, and the hunt goes on to the painting guides.
+      if (action.action === 'final' && hunt.phase === 'painted' && run.mode !== 'none' && run.steps < run.maxSteps) {
+        held = { message: action.message, proposals: action.proposals };
+        startGuides('Forslaget ditt er tatt vare på.');
+        return true;
+      }
+      return false;
+    },
+    beforeTool: async () => {
+      if (hunt.phase === 'identify' && run.steps - phaseStart >= IDENTIFY_STEPS) {
+        if (++nudges <= 2) {
+          run.tell(`Fase 1 har brukt sine ${IDENTIFY_STEPS} steg. Svar nå med {"action": "identify", …} med det du har funnet, og null for det du ikke vet.`);
+          return true;
+        }
+        await startPainted(emptyIdentity('Agenten identifiserte ikke figuren i tide.'), 'Fase 1 er over uten identifisering.');
+        return true;
+      }
+      if (hunt.phase === 'painted' && run.steps >= run.maxSteps - GUIDE_STEPS) {
+        startGuides('Fase 2 har brukt stegene sine.');
+        return true;
+      }
+      return false;
+    },
+    lookQuestion: () => `Viser bildene ${focus.subject_name ?? 'figuren'}?`,
+    lookReference: () => focus.reference_image ?? identityRef ?? null,
+    finish,
+    // Out of rounds: the hunt still delivers what it found (the identification, and an answer kept earlier).
+    outOfRounds: async () => {
+      if (!held && !foundIdentity) return false;
+      await finish({ message: held?.message || 'Agenten ble ikke ferdig innen grensen for antall steg, men dette ble funnet.', proposals: [] });
+      return true;
+    },
+  };
 }

@@ -5,8 +5,11 @@ import type { GameFocus, SurveyPhase, GameSource, SubjectIdentity, ImageHit } fr
 import type { WebMode } from '../common.ts';
 import { identityFrom, mergeHeld, completeSelection } from './images.ts';
 import { toIdentifyAction } from '../actions.ts';
-import { normUrl, isSel } from '../verify.ts';
+import { normUrl, isSel, verifyProposals } from '../verify.ts';
 import type { Sel } from '../verify.ts';
+import { generalInstructions } from '../instructions.ts';
+import { knownImages, knownPages } from '../mission.ts';
+import type { MissionRun, Run } from '../mission.ts';
 
 export const MAX_GAME_STEPS = 50;
 
@@ -182,3 +185,130 @@ export function verifyGameSources(raw: unknown[], opened: Map<string, PageResult
 }
 
 /** Keeps YouTube videos that YouTube (oEmbed) or this turn's search confirms; at most MAX_VIDEOS. */
+
+/** The game survey: phase 1 finds the sources for the whole game, phase 2 works out who is who. */
+export function gameSurvey(run: Run, game: GameFocus): MissionRun {
+  const survey: SurveyState = { phase: 'sources', identities: new Map() };
+  const gameRefs = new Map((game.miniatures ?? []).map((m) => [m.ref, m]));
+  /** Data URLs of each miniature's official picture, for «look» with compare_with. */
+  const refImages = new Map<string, string | null>();
+  // A final answer given while finding sources is kept; the survey goes on to who is who.
+  let held: { message: string; proposals: unknown[]; game_sources?: unknown[] } | null = null;
+  let phaseStart = 0;
+
+  // Pictures and pages from earlier identifications count as seen.
+  for (const m of game.miniatures ?? []) knownImages(run, m.identity?.images ?? []);
+  knownPages(run, (game.miniatures ?? []).flatMap((m) => m.identity?.sources ?? []));
+
+  const startMatch = (note: string) => {
+    survey.phase = 'match';
+    phaseStart = run.steps;
+    run.rebuild();
+    run.emit({ type: 'phase', phase: 'match', text: SURVEY_TEXT.match });
+    run.tell(`${note} Fase 2 starter nå: hvem er hvem. Du har ${Math.max(0, run.maxSteps - run.steps)} verktøysteg igjen. Avslutt med final, med forslag per miniatyr og "game_sources".`);
+  };
+  /** The official picture of a miniature, for «look» (found in this run, or known from before). */
+  const refImage = async (ref: string): Promise<string | null> => {
+    if (refImages.has(ref)) return refImages.get(ref)!;
+    const id = survey.identities.get(ref) ?? gameRefs.get(ref)?.identity ?? null;
+    let out: string | null = null;
+    if (id && run.deps.imageAsDataUrl) {
+      const best = [...id.images].sort((a, b) => Number(a.kind === 'concept_art') - Number(b.kind === 'concept_art'));
+      for (const u of best.flatMap((i) => [i.image_url, i.thumbnail_url]).filter((x): x is string => !!x)) {
+        try { out = await run.deps.imageAsDataUrl(u); break; } catch { /* next */ }
+      }
+    }
+    refImages.set(ref, out);
+    return out;
+  };
+  const finish: MissionRun['finish'] = async (a) => {
+    const raw = mergeSurvey(a.proposals, held?.proposals ?? []);
+    const checked = verifyProposals(raw, run.opened, run.searched, run.imageHits, run.hostedOpened);
+    checked.proposals = checked.proposals.filter((p) => isSel(p) && gameRefs.has(String(p.payload.subject)) || !isSel(p));
+    await finishSurvey(checked, raw, game, survey, run.opened, run.searched, run.hostedOpened, run.deps.videoInfo, run.imageHits);
+    // Missing miniatures: their identification is checked like any other, and their keys (N1 …) may be used in «shows».
+    const keys = checkNewMiniatures(checked.proposals, run.opened, run.searched, run.imageHits, run.hostedOpened);
+    const sources = verifyGameSources([...(a.game_sources ?? []), ...(held?.game_sources ?? [])], run.opened, run.searched, run.hostedOpened, new Set([...gameRefs.keys(), ...keys]), checked.warnings);
+    run.emit({ ...run.final(a.message || held?.message || '', checked.proposals, checked.warnings),
+      identities: [...survey.identities].map(([subject_ref, identity]) => ({ subject_ref, identity })), game_sources: sources });
+  };
+
+  return {
+    maxSteps: MAX_GAME_STEPS,
+    extraRounds: 14,
+    instructions: (o) => generalInstructions(o, {
+      maxSteps: MAX_GAME_STEPS,
+      lookMore: o.vision && o.mode !== 'none' ? `
+I kartleggingen kan "look" også ha "compare_with": ["M1", "M3"] (høyst ${MAX_COMPARE} miniatyrer). Da viser Paintrest de offisielle bildene av dem først, merket med ref og navn, og du kan spørre hvilke kandidater som viser hvilken miniatyr.` : '',
+      task: surveyInstructions(game, survey, o.mode, o.vision, o.imageSearch && o.mode !== 'none'),
+    }),
+    begin: async () => run.emit({ type: 'phase', phase: 'sources', text: SURVEY_TEXT.sources }),
+    onAction: async (action) => {
+      if (action.action === 'identify') {
+        const ref = action.subject ?? '';
+        const m = gameRefs.get(ref);
+        if (!m) {
+          run.tell(`"subject" må være en av miniatyrene: ${[...gameRefs.keys()].join(', ')}.`);
+          return true;
+        }
+        if (m.identity?.status === 'confirmed') {
+          run.tell(`${ref} er allerede bekreftet av brukeren. Identifiser de andre.`);
+          return true;
+        }
+        const wrongUrls = new Set((m.rejected ?? []).flatMap((r) => r.image_urls.map(normUrl)));
+        const checked = identityFrom(action, run.opened, run.searched, run.imageHits, run.hostedOpened, wrongUrls);
+        const wrongName = (m.rejected ?? []).find((r) => r.official_name && checked.identity.official_name
+          && r.official_name.trim().toLowerCase() === checked.identity.official_name.trim().toLowerCase());
+        if (wrongName) {
+          run.tell(`Brukeren har sagt at «${wrongName.official_name}» ikke er ${ref}. Finn riktig figur, eller la den være.`);
+          return true;
+        }
+        if (!(checked.identity.official_name || checked.identity.description || checked.identity.images.length)) {
+          run.tell(`Identifiseringen av ${ref} var tom. Ta med navn, beskrivelse eller bilder, eller la den være.`);
+          return true;
+        }
+        survey.identities.set(ref, checked.identity);
+        refImages.delete(ref);
+        run.rebuild();
+        run.emit({ type: 'identity', identity: checked.identity, subject_ref: ref });
+        run.trace.push({ action: 'identify', target: `${ref}: ${checked.identity.official_name ?? 'uten navn'}`, result: (checked.identity.why ?? '').slice(0, 160) });
+        run.tell(`Registrert: ${ref} er «${checked.identity.official_name ?? 'uten navn'}»${checked.identity.images.length ? ` med ${checked.identity.images.length} offisielle bilder` : ''}.`
+          + (checked.dropped.length ? ` Disse bildene ble ikke godtatt (ikke fra en åpnet side eller et bildesøk): ${checked.dropped.slice(0, 3).join(', ')}.` : '') + ' Fortsett.');
+        return true;
+      }
+      if (action.action === 'next_phase') {
+        if (survey.phase === 'sources') startMatch('Greit.');
+        else run.tell('Dette er siste fase. Avslutt med final.');
+        return true;
+      }
+      if (action.action === 'final' && survey.phase === 'sources' && run.mode !== 'none' && run.steps < run.maxSteps) {
+        held = { message: action.message, proposals: action.proposals, game_sources: action.game_sources };
+        startMatch('Svaret ditt er tatt vare på.');
+        return true;
+      }
+      return false;
+    },
+    beforeTool: async () => {
+      if (survey.phase !== 'sources' || run.steps - phaseStart < GAME_SOURCE_STEPS) return false;
+      startMatch(`Fase 1 har brukt sine ${GAME_SOURCE_STEPS} steg.`);
+      return true;
+    },
+    // The official pictures of the miniatures asked about go first, labelled.
+    compare: async (refs) => {
+      const references: { label: string; image: string }[] = [];
+      for (const ref of [...new Set(refs)].filter((r) => gameRefs.has(r)).slice(0, MAX_COMPARE)) {
+        const image = await refImage(ref);
+        const id = survey.identities.get(ref) ?? gameRefs.get(ref)!.identity;
+        if (image) references.push({ label: `${ref} «${id?.official_name ?? gameRefs.get(ref)!.name}»`, image });
+      }
+      return references;
+    },
+    finish,
+    // Out of rounds: the survey still delivers its identifications, and an answer kept earlier.
+    outOfRounds: async () => {
+      if (!held && !survey.identities.size) return false;
+      await finish({ message: held?.message || 'Agenten ble ikke ferdig innen grensen for antall steg, men dette ble funnet.', proposals: [] });
+      return true;
+    },
+  };
+}

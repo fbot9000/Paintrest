@@ -3,13 +3,12 @@ import { extract } from './fetch-page.ts';
 import type { PageResult } from './fetch-page.ts';
 import { isPrivateAddress } from './net-guard.ts';
 import { isRefusal, parseAction } from './agent/actions.ts';
-import { researchInstructions } from './agent/instructions.ts';
 import { runResearch } from './agent/loop.ts';
 import { GAME_SOURCE_STEPS, mergeSurvey } from './agent/missions/game-survey.ts';
 import { GUIDE_STEPS, IDENTIFY_STEPS, MAX_IMAGE_STEPS, mergeHeld } from './agent/missions/images.ts';
 import { knowledgeInstructions } from './agent/missions/knowledge.ts';
 import { normUrl, verifyProposals } from './agent/verify.ts';
-import type { ResearchEvent, RunHint } from '../shared/agent.ts';
+import type { AnyFocus, ResearchEvent, RunHint } from '../shared/agent.ts';
 import { HostedToolError, hostedSearchOf, parseResponse } from './provider.ts';
 import type { ResponsesProvider } from './provider.ts';
 import { parseBrave, parseTavily } from './search.ts';
@@ -738,29 +737,41 @@ describe('brukerens egne bilder', () => {
   });
 });
 
+/** The instructions the model gets first, without web access, for a focus (or the panel without one). */
+async function instructionsFor(resultTypes: string[], focus?: AnyFocus): Promise<string> {
+  let first = '';
+  const provider = { respond: async (_m: unknown, o: { instructions: string }) => {
+    first ||= o.instructions;
+    return { text: '{"action":"final","message":"slutt","proposals":[]}', model: 'test-model', usage: null };
+  } } as unknown as ResponsesProvider;
+  await runResearch({ provider, search: null, openPage: async () => PAGE },
+    { context: {}, messages: [{ role: 'user', content: 'Lag en plan' }], result_types: resultTypes, focus }, () => {});
+  return first;
+}
+
 describe('«Planen virker ikke» (O-13)', () => {
-  it('ny versjon: problemet står i instruksen, og agenten bes beholde navnene på delene', () => {
+  it('ny versjon: problemet står i instruksen, og agenten bes beholde navnene på delene', async () => {
     const base = { kind: 'plan' as const, subject_ref: 'M1', subject_name: 'Merlin', game: 'Avalon', reference_images: [], revision: true };
-    const plain = researchInstructions({}, ['plan_revision'], 'none', base);
-    const problem = researchInstructions({}, ['plan_revision'], 'none', { ...base, problem: { text: 'Washen blir flekkete', part: 'Kappe' } });
+    const plain = await instructionsFor(['plan_revision'], base);
+    const problem = await instructionsFor(['plan_revision'], { ...base, problem: { text: 'Washen blir flekkete', part: 'Kappe' } });
     expect(plain).toContain('Behold navnet på delene');
     expect(plain).not.toContain('sier at den ikke virker');
     expect(problem).toContain('sier at den ikke virker for «Kappe»: «Washen blir flekkete»');
     // A first plan has nothing to keep.
-    expect(researchInstructions({}, ['paint_plan'], 'none', { ...base, revision: false })).not.toContain('Behold navnet på delene');
+    expect(await instructionsFor(['paint_plan'], { ...base, revision: false })).not.toContain('Behold navnet på delene');
   });
 });
 
 describe('malingsvalg er brukerens (brukerbeslutning 11.11.2026)', () => {
-  it('ingen instruks har en skjult preferanse for malinger brukeren eier', () => {
-    const general = researchInstructions({}, ['paint_plan'], 'none');
-    const plan = researchInstructions({}, ['paint_plan'], 'none', { kind: 'plan', subject_ref: 'M1', subject_name: 'X', game: 'G', reference_images: [], revision: false });
+  it('ingen instruks har en skjult preferanse for malinger brukeren eier', async () => {
+    const general = await instructionsFor(['paint_plan']);
+    const plan = await instructionsFor(['paint_plan'], { kind: 'plan', subject_ref: 'M1', subject_name: 'X', game: 'G', reference_images: [], revision: false });
     const recipe = knowledgeInstructions({}, ['recipe'], 'none', { kind: 'knowledge', target: 'recipe' });
     for (const text of [general, plan, recipe]) expect(text).not.toContain('Foretrekk malinger');
     expect(general).toContain('La ikke eierstatus');
   });
 
-  it('følger valget: bare det jeg har, beste valg, eller begge som to forslag', () => {
+  it('følger valget: bare det jeg har, beste valg, eller begge som to forslag', async () => {
     const improve = knowledgeInstructions({}, ['recipe'], 'none', { kind: 'knowledge', target: 'recipe', revision: { name: 'Ild', kind: 'recipe' } });
     expect(improve).toContain('OPPDRAG: FORBEDRE OPPSKRIFTEN «Ild»');
     expect(improve).toContain('recipe_to_improve');
@@ -773,7 +784,7 @@ describe('malingsvalg er brukerens (brukerbeslutning 11.11.2026)', () => {
     expect(best).toContain('Eierstatus skal ikke påvirke valget');
     expect(both).toContain('Lag TO oppskrift-forslag');
     expect(both).not.toContain('Lag ETT forslag av typen');
-    const plan = researchInstructions({}, ['paint_plan'], 'none', { kind: 'plan', subject_ref: 'M1', subject_name: 'X', game: 'G', reference_images: [], revision: false, paints: 'owned' });
+    const plan = await instructionsFor(['paint_plan'], { kind: 'plan', subject_ref: 'M1', subject_name: 'X', game: 'G', reference_images: [], revision: false, paints: 'owned' });
     expect(plan).toContain('BARE MALINGER BRUKEREN HAR');
   });
 
@@ -1311,5 +1322,67 @@ describe('produktbilde av en maling (O-15)', () => {
     expect(seen[1]).toContain('Du har verken åpnet en side eller gjort et bildesøk');
     const final = events.at(-1) as Extract<ResearchEvent, { type: 'final' }>;
     expect(final.paint_images!.images).toEqual([]);
+  });
+});
+
+describe('oppdragene i løkka (R-5 steg 5)', () => {
+  /** A model that only searches: the run ends when the rounds run out. */
+  function searcher(first: string[] = []): ResponsesProvider {
+    let i = 0;
+    return { respond: async () => ({ text: first[i++] ?? '{"action":"search","query":"mer"}', model: 'm', usage: null, searches: [], citations: [] }) } as unknown as ResponsesProvider;
+  }
+  async function runWith(provider: ResponsesProvider, input: Partial<Parameters<typeof runResearch>[1]>) {
+    const events: ResearchEvent[] = [];
+    await runResearch({ provider, search: fakeSearch, openPage: async () => PAGE },
+      { context: {}, messages: [{ role: 'user', content: 'Finn' }], result_types: ['reference_selection'], ...input }, (e) => events.push(e));
+    return events.at(-1) as Extract<ResearchEvent, { type: 'final' }>;
+  }
+  const finalWith = (sources: string[]) => JSON.stringify({ action: 'final', message: 'ferdig', proposals: [{ type: 'paint_plan', evidence: 'synthesized',
+    payload: { subject: 'M1', sources: sources.map((url) => ({ url, title: url })), elements: [] } }] });
+
+  it('panelet uten oppdrag stopper når rundene er brukt opp', async () => {
+    const final = await runWith(searcher(), {});
+    expect(final.message).toBe('Agenten ble ikke ferdig innen grensen for antall steg.');
+    expect(final.trace.filter((t) => t.action === 'search')).toHaveLength(12);
+  });
+
+  it('bildejakten leverer identifiseringen når rundene er brukt opp', async () => {
+    const final = await runWith(searcher(['{"action":"identify","official_name":"Balor","images":[],"description":"Demon"}']),
+      { focus: { kind: 'images', subject_ref: 'M1', subject_name: 'Balor', game: 'Avalon' } });
+    expect(final.message).toBe('Agenten ble ikke ferdig innen grensen for antall steg, men dette ble funnet.');
+    expect(final.identity).toMatchObject({ official_name: 'Balor' });
+  });
+
+  it('kartleggingen leverer det den har identifisert når rundene er brukt opp', async () => {
+    const final = await runWith(searcher(['{"action":"identify","subject":"M1","official_name":"Merlin the Archmage","images":[]}']),
+      { focus: { kind: 'game', game: 'Avalon', miniatures: [{ ref: 'M1', name: 'Merlin', images: 0 }] } });
+    expect(final.message).toBe('Agenten ble ikke ferdig innen grensen for antall steg, men dette ble funnet.');
+    expect(final.identities).toEqual([{ subject_ref: 'M1', identity: expect.objectContaining({ official_name: 'Merlin the Archmage' }) }]);
+  });
+
+  it('endringer fra panelet tas i bruk med en gang bare uten oppdrag', async () => {
+    const seen: string[] = [];
+    const provider = { respond: async (_m: unknown, o: { instructions: string }) => {
+      seen.push(o.instructions);
+      return { text: '{"action":"final","message":"ok","proposals":[]}', model: 'm', usage: null };
+    } } as unknown as ResponsesProvider;
+    await runWith(provider, { direct_apply: true });
+    await runWith(provider, { direct_apply: true, focus: { kind: 'plan', subject_ref: 'M1', subject_name: 'X', game: 'G', reference_images: [], revision: false } });
+    expect(seen[0]).toContain('tas i bruk MED EN GANG');
+    expect(seen[1]).toContain('godkjennes av brukeren');
+  });
+
+  it('sider fra før regnes som funnet: spillets maleguider i planen og foreslåtte kilder i bildejakten', async () => {
+    const plan = await runWith(searcher([finalWith(['https://guide.example/avalon', 'https://unknown.example/x'])]),
+      { focus: { kind: 'plan', subject_ref: 'M1', subject_name: 'X', game: 'G', reference_images: [], revision: false,
+        game_guides: [{ url: 'https://guide.example/avalon', title: 'Avalon-guide' }] } });
+    const payload = (plan.proposals[0] as { payload: { sources: { url: string }[] } }).payload;
+    expect(payload.sources.map((s) => s.url)).toEqual(['https://guide.example/avalon']);
+
+    const hunt = await runWith(searcher(['{"action":"identify","official_name":"Balor","images":[],"description":"Demon"}', '{"action":"next_phase"}',
+      JSON.stringify({ action: 'final', message: 'ferdig', proposals: [{ type: 'catalog_subject', evidence: 'documented',
+        payload: { name: 'Balor', sources: [{ url: 'https://suggested.example/balor', title: 'Balor' }] } }] })]),
+      { focus: { kind: 'images', subject_ref: 'M1', subject_name: 'Balor', game: 'Avalon', suggested_sources: [{ url: 'https://suggested.example/balor', title: 'Balor' }] } });
+    expect(hunt.warnings.join(' ')).not.toContain('suggested.example');
   });
 });

@@ -2,6 +2,8 @@
 import type { KnowledgeFocus } from '../../../shared/agent.ts';
 import { paintRule } from '../common.ts';
 import type { WebMode } from '../common.ts';
+import { finishProposals } from '../mission.ts';
+import type { MissionRun, Run } from '../mission.ts';
 
 export const MAX_KNOWLEDGE_STEPS = 16;
 /** Game lookup: a handful of searches and pages is enough for year, publisher, website and the box. */
@@ -126,3 +128,31 @@ ${JSON.stringify(context)}`;
 }
 
 /** The name of a paint as one line: «Vallejo Model Air Black (71.057)». */
+
+/** Library research: no looking at images, and the agent must read something before it answers (once). */
+export function knowledgeResearch(run: Run, focus: KnowledgeFocus): MissionRun {
+  // «Fra bilde» research carries the user's pictures with the message.
+  const pictures = (focus.reference_images ?? []).slice(0, 4);
+  let readNudged = false;
+  return {
+    maxSteps: MAX_KNOWLEDGE_STEPS,
+    pictures,
+    picturesLabel: 'bildene dine',
+    look: false,
+    instructions: (o) => knowledgeInstructions(o.context, o.resultTypes, o.mode, focus, o.imageSearch && o.mode !== 'none', o.imagesAttached ? pictures.length : 0),
+    status: () => (focus.revision ? `Forbedring av ${focus.revision.name}`
+      : focus.target === 'image' ? `Research fra bilde${run.imagesAttached ? ` · ${pictures.length} ${pictures.length === 1 ? 'bilde' : 'bilder'}` : ''}`
+        : focus.target === 'technique' ? 'Research: teknikk' : 'Research: oppskrift'),
+    onAction: async (action) => {
+      if (action.action !== 'final' || !action.proposals.length || run.mode === 'none' || readNudged
+        || run.opened.size || run.hostedOpened.size || run.steps >= run.maxSteps) return false;
+      readNudged = true;
+      run.say('Du har ikke åpnet noen sider ennå. Åpne minst to relevante sider med {"action": "open", …}'
+        + (run.imageSearch ? ', og gjerne et bildesøk med {"action": "image_search", …} for eksempelbilder,' : '')
+        + ' før du svarer med final. Bruk kildene du faktisk leser.');
+      return true;
+    },
+    finish: async (a) => finishProposals(run, a.message || '', a.proposals,
+      run.mode === 'none' ? 'Uten nettsøk: utkastet bygger bare på det modellen vet fra før. Slå på nettsøk under «AI og nettsøk».' : undefined),
+  };
+}
