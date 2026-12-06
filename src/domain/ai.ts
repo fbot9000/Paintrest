@@ -13,7 +13,7 @@ export type {
   PaintChangeWire, PaintDiscussResult, PaintInterpretRequest, PaintQuestionWire, PaintReadResult, PaintWire,
 } from '../../shared/paint-import.ts';
 
-/** What the browser sends to start one agent turn (server/research-agent.ts ResearchInput). */
+/** What the browser sends to start one agent turn (shared/agent.ts ResearchInput). */
 export type AgentTurnInput = ResearchInput;
 
 /**

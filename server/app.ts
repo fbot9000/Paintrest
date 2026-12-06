@@ -9,10 +9,10 @@ import type { PageResult, VideoInfo } from './fetch-page.ts';
 import type { DataStore } from './data-store.ts';
 import { hostedSearchOf } from './provider.ts';
 import type { ResponsesProvider } from './provider.ts';
-import { runResearch } from './research-agent.ts';
+import { runResearch } from './agent/index.ts';
 import { interpretPaints, parseInterpretRequest } from './paint-import.ts';
 import { lookAtImages } from './vision.ts';
-import type { AnyFocus, KnownIdentity, ResearchEvent, ResearchInput, RunHint, TaggedSource } from './research-agent.ts';
+import type { AnyFocus, KnownIdentity, ResearchEvent, ResearchInput, RunHint, TaggedSource } from '../shared/agent.ts';
 import { SEARCH_PROVIDERS } from './search.ts';
 import type { SearchProviderId, WebSearch } from './search.ts';
 

@@ -47,7 +47,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 - **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026). Steg 1 og 2 er ferdige, og steg 3 er i gang
 - **Avhenger av:** R-1. Steg 1 (felles typer for klienten og serveren, og døde rester) kan starte straks
 - **Berører:** `server/`, `src/`
-- **I dag:** agenten er spredt over mange filer, og noen ting kan opprettes flere steder (revisjonen 2.7). Etter steg 1 står meldingene mellom klienten og serveren for agenten og malingsimporten i `shared/`, og `hostOf`, `record` og `must` finnes ett sted. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`), og agenten og importen kjenner igjen malinger med samme regel. Typene for innstillingene (AI-nøkkelen og søket) er ikke flyttet ennå, fordi serveren lagrer en annen form enn den sender.
+- **I dag:** agenten er spredt over mange filer, og noen ting kan opprettes flere steder (revisjonen 2.7). Etter steg 1 står meldingene mellom klienten og serveren for agenten og malingsimporten i `shared/`, og `hostOf`, `record` og `must` finnes ett sted. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`). Serverdelen av steg 3 er ferdig: agenten står i `server/agent/`, med ett oppdrag per fil i `missions/`. Klientdelen (`src/agent/`) gjenstår. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`), og agenten og importen kjenner igjen malinger med samme regel. Typene for innstillingene (AI-nøkkelen og søket) er ikke flyttet ennå, fordi serveren lagrer en annen form enn den sender.
 - **Ferdig når:** kriteriene for koden i planen er oppfylt, uten endring i hva brukeren ser.
 
 ### R-6 Datamodellen
@@ -168,7 +168,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 - **Status:** ferdig (24. november 2026, da392c2)
 - **Avhenger av:** –
-- **Berører:** `src/features/library/`, `src/data/research-commands.ts`, `server/research-agent.ts`
+- **Berører:** `src/features/library/`, `src/data/research-commands.ts`, `server/agent/`
 - **I dag:** bare teknikker kan forbedres (7.6).
 
 ### O-7 Knytt en erfaring til en miniatyr
@@ -250,14 +250,14 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 - **Status:** ferdig (24. november 2026, 4043274). Nye valgfrie felt på `paint_product`, ingen ny skjemaversjon
 - **Avhenger av:** O-5 (samme filer)
-- **Berører:** `src/features/paints/`, `server/research-agent.ts`, `src/domain/types.ts` (felt for bildet)
+- **Berører:** `src/features/paints/`, `server/agent/`, `src/domain/types.ts` (felt for bildet)
 - **Ferdig når:** fra en maling kan du be agenten finne et produktbilde hos produsenten eller en butikk. Du velger før noe lagres. Bildet vises i samlingen og der malingen brukes, og kilden lagres med lenke ([beslutningen](beslutninger/2026-11-24-produktbilder-agenten-finner-du-velger.md)).
 
 ### O-16 Malekjeder som oppskrifter
 
 - **Status:** ferdig (24. november 2026, 40684a2)
 - **Avhenger av:** O-5 (typene brukes i forslagene)
-- **Berører:** `src/features/paints/`, `src/features/library/`, `src/data/research-commands.ts`, `server/research-agent.ts`
+- **Berører:** `src/features/paints/`, `src/features/library/`, `src/data/research-commands.ts`, `server/agent/`
 - **I dag:** oppskrifter i biblioteket er fargerekker med roller. Research til biblioteket kan lage dem, men ikke med utgangspunkt i én maling (C7 i [kilder/VURDERING.md](kilder/VURDERING.md)).
 - **Ferdig når** ([beslutningen](beslutninger/2026-11-24-malekjeder-er-oppskrifter.md)):
   - Fra en maling i samlingen kan du be agenten om en malekjede (shade, base, layer, highlight).

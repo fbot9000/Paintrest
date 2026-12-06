@@ -79,7 +79,7 @@ export interface SourceRead {
   original_excerpt: string | null;
 }
 
-/** A painting guide found in phase 3 of an image hunt (server/research-agent.ts GuideFound). */
+/** A painting guide found in phase 3 of an image hunt (server/agent/missions/images.ts GuideFound). */
 export interface GuideRef {
   url: string;
   title: string;

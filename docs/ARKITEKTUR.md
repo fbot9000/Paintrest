@@ -21,6 +21,8 @@ src/app/runs.ts          agentkjøringene, som fortsetter når du bytter fane el
 src/features/*           skjermene
 src/ui/*                 komponenter og stil
 server/                  Paintrest-serveren: datamappen, nøklene, modellkall, nettsøk, sidehenting og agenten
+server/agent/            agenten på serveren (R-5): loop.ts kjører ett oppdrag steg for steg, actions.ts leser JSON-handlingene, verify.ts sjekker kilder og bilder, instructions.ts setter sammen instruksen
+server/agent/missions/   ett oppdrag per fil: images, plan, knowledge, game-survey, game-info og paint-image (instruks, budsjett og egne kontroller)
 shared/agent.ts          meldingene mellom nettleseren og serveren for agenten (ResearchInput, ResearchEvent og fokusene)
 shared/paint-import.ts   meldingene for malingsimporten
 shared/paints.ts         malingstypene (PAINT_KINDS)
@@ -40,6 +42,10 @@ Hver kommando kjører som én transaksjon og skriver `change_record` med `initia
 **Én regel for å kjenne igjen en maling.** `findProduct` i `src/domain/paints.ts` avgjør om to malinger er den samme: koden, produsenten med andre navn og skrivemåter, navnet og serien. `matchProduct` bruker den for planer, oppskrifter og agentens utkast, og importen bruker den direkte.
 
 Avvik fra dokumentene og antakelser står i [AVVIK.md](AVVIK.md).
+
+## Agenten på serveren
+
+`server/agent/index.ts` er det eneste resten av serveren bruker (`runResearch`). Et oppdrag har sin egen fil i `server/agent/missions/`, med instruksen, budsjettet (`MAX_…_STEPS`) og det som bare gjelder det oppdraget, for eksempel fasene i bildejakten og kartleggingen. `instructions.ts` velger oppdragets instruks ut fra fokuset, og `loop.ts` velger budsjett og kontroll. Et nytt, enkelt oppdrag (som `paint-image.ts`) krever i dag en ny fil i `missions/`, én linje i `instructions.ts`, budsjett og kontroll i `loop.ts`, og fokuset i `shared/agent.ts`. Klienten starter og bruker resultatet på egen hånd (R-5 steg 3, klientdelen).
 
 ## Maleplan: nye versjoner
 

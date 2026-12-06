@@ -2,8 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { extract } from './fetch-page.ts';
 import type { PageResult } from './fetch-page.ts';
 import { isPrivateAddress } from './net-guard.ts';
-import { GAME_SOURCE_STEPS, GUIDE_STEPS, IDENTIFY_STEPS, MAX_IMAGE_STEPS, isRefusal, knowledgeInstructions, mergeHeld, mergeSurvey, normUrl, parseAction, researchInstructions, runResearch, verifyProposals } from './research-agent.ts';
-import type { ResearchEvent, RunHint } from './research-agent.ts';
+import { isRefusal, parseAction } from './agent/actions.ts';
+import { researchInstructions } from './agent/instructions.ts';
+import { runResearch } from './agent/loop.ts';
+import { GAME_SOURCE_STEPS, mergeSurvey } from './agent/missions/game-survey.ts';
+import { GUIDE_STEPS, IDENTIFY_STEPS, MAX_IMAGE_STEPS, mergeHeld } from './agent/missions/images.ts';
+import { knowledgeInstructions } from './agent/missions/knowledge.ts';
+import { normUrl, verifyProposals } from './agent/verify.ts';
+import type { ResearchEvent, RunHint } from '../shared/agent.ts';
 import { HostedToolError, hostedSearchOf, parseResponse } from './provider.ts';
 import type { ResponsesProvider } from './provider.ts';
 import { parseBrave, parseTavily } from './search.ts';
@@ -1176,7 +1182,7 @@ describe('fakta og illustrasjon for spillet (brukerønske 11.11.2026)', () => {
   });
 
   it('skiller mellom sjekket, fra kilde og fra modellens egen kunnskap', async () => {
-    const { verifyGameInfo } = await import('./research-agent.ts');
+    const { verifyGameInfo } = await import('./agent/missions/game-info.ts');
     const opened = new Map([[normUrl(PUB.url), PUB]]);
     const searched = new Map([[normUrl('https://en.wikipedia.org/wiki/Zombicide'), { title: 'Zombicide - Wikipedia', url: 'https://en.wikipedia.org/wiki/Zombicide', snippet: 'cooperative game' }]]);
     const hosted = new Set([normUrl('https://uib.example/read')]);
