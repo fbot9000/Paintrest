@@ -11,10 +11,8 @@ import { useSyncExternalStore } from 'react';
 import { runs } from '../../agent/runs';
 import type { AiGateway } from '../../domain/ai';
 import { newId } from '../../domain/ids';
-import {
-  addReadResult, applyDiscussResult, chunkRequest, discussMessage, editRow, newDraft, splitChunk, tableForAi, unusedLinesForAi,
-} from '../../domain/paints';
-import type { ImportChunk, ImportDraft, ImportRow } from '../../domain/paints';
+import { addReadResult, applyDiscussResult, chunkRequest, discussMessage, editRow, newDraft, splitChunk, tableForAi, unusedLinesForAi } from '../../domain/paint-import';
+import type { ImportChunk, ImportDraft, ImportRow } from '../../domain/paint-import';
 
 const KEY = 'paintrest.paint-import.v1';
 const PARALLEL = 2;

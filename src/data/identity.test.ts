@@ -3,14 +3,15 @@
  * miniature, the user confirms or rejects it, and pages can be tagged «Viser figuren».
  */
 import { describe, expect, it } from 'vitest';
-import { buildAgentContext } from '../domain/agent';
+import { buildAgentContext } from '../domain/agent-context';
 import type { AgentTurnInput, AiGateway, ResearchEvent } from '../domain/ai';
 import type { SubjectIdentity } from '../domain/types';
 import { linkedSources } from '../domain/views';
 import { runAgentTurn } from '../agent/runner';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
-import { createAgentCommands, createResearchCommands } from './research-commands';
+import { createResearchCommands } from './research-commands';
+import { createAgentCommands } from './agent-commands';
 import { buildSampleData } from './seed';
 import { Store } from './store';
 

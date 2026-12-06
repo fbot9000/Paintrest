@@ -186,7 +186,54 @@ export interface ShoppingCommands {
   markPurchased(product_ids: Id[]): Promise<void>;
 }
 
-export interface Commands extends KnowledgeCommands, ShoppingCommands {
+/** Katalog og malingssamling (local: data/paint-commands.ts). */
+export interface PaintCommands {
+  createProduct(input?: ProductInput): Promise<Id>;
+  updateProduct(product_id: Id, patch: ProductPatch): Promise<void>;
+  /** Hides the paint from the catalogue. Plans, recipes and palettes that use it keep it. */
+  deleteProduct(product_id: Id): Promise<void>;
+  restoreProduct(product_id: Id): Promise<void>;
+  setOwnership(product_id: Id, ownership: Ownership): Promise<void>;
+  /**
+   * Sets the paint's product picture (O-15), with where it came from; null removes it.
+   * The old file is marked deleted (the data folder keeps it in files/trash).
+   */
+  setProductImage(product_id: Id, file: Blob | null, source?: GameCoverSource | null): Promise<void>;
+  /** Saves a checked import list in one transaction (matching existing and hidden paints). */
+  importProducts(paints: ImportPaintInput[], opts?: { source?: 'manual' | 'import' }): Promise<ImportSummary>;
+  /** Hides the paints from the old sample data and clears their ownership. Returns how many. */
+  removeSampleProducts(): Promise<number>;
+  /**
+   * Deletes hidden paints for good, and removes them from plan steps, mixes, open
+   * deviations, recipes and palettes (the steps and recipes stay). Takes a backup of the
+   * data folder first. Refuses paints that are not hidden. Returns how many were deleted.
+   */
+  purgeProducts(product_ids: Id[]): Promise<number>;
+}
+
+/** Plan og malevisning (local: data/plan-commands.ts). */
+export interface PlanCommands {
+  createEmptyPlan(subject_id: Id): Promise<Id>;
+  /**
+   * O-1: saves the user's own edit of the plan as a new version, under arbeid unless `ready`
+   * (maleklar). The current version (base_version_id; null for the first plan) becomes superseded
+   * and is not changed. Refused if a newer version was saved meanwhile. Open deviations in `baked_deviation_ids` become part
+   * of the plan; the rest follow as deviations. Ticks and group counts follow for parts found in
+   * both versions. Returns the new version id.
+   */
+  savePlanVersion(subject_id: Id, input: { base_version_id: Id | null; payload: PaintPlanPayload; baked_deviation_ids: Id[]; ready?: boolean }): Promise<Id>;
+  /** Marks the current plan version maleklar, or back to under arbeid. The user decides (prinsipp 5). */
+  setPlanReady(subject_id: Id, ready: boolean): Promise<void>;
+  setInProgress(subject_id: Id, in_progress: boolean): Promise<void>;
+  setPartDone(subject_id: Id, element_id: Id, done: boolean): Promise<void>;
+  openPart(subject_id: Id, element_id: Id): Promise<void>;
+  setGroupProgress(subject_id: Id, element_id: Id, count: number): Promise<void>;
+  addDeviation(plan_version_id: Id, input: { element_id: Id | null; step_id: Id | null; kind: DeviationKind; payload: DeviationPayload }): Promise<Id>;
+  deleteDeviation(deviation_id: Id): Promise<void>;
+  markFinished(subject_id: Id, quantity: number): Promise<Id>;
+}
+
+export interface Commands extends KnowledgeCommands, ShoppingCommands, PaintCommands, PlanCommands {
   // Prosjekt
   createProject(input?: { name?: string }): Promise<{ project_id: Id; game_id: Id }>;
   deleteProject(project_id: Id): Promise<void>;
@@ -237,49 +284,6 @@ export interface Commands extends KnowledgeCommands, ShoppingCommands {
   updatePaletteEntry(entry_id: Id, patch: { role_label?: string | null; part?: string | null }): Promise<void>;
   /** Hides the entry (restorable); plans that use the paint are not changed. */
   removePaletteEntry(entry_id: Id): Promise<void>;
-
-  // Katalog og malingssamling
-  createProduct(input?: ProductInput): Promise<Id>;
-  updateProduct(product_id: Id, patch: ProductPatch): Promise<void>;
-  /** Hides the paint from the catalogue. Plans, recipes and palettes that use it keep it. */
-  deleteProduct(product_id: Id): Promise<void>;
-  restoreProduct(product_id: Id): Promise<void>;
-  setOwnership(product_id: Id, ownership: Ownership): Promise<void>;
-  /**
-   * Sets the paint's product picture (O-15), with where it came from; null removes it.
-   * The old file is marked deleted (the data folder keeps it in files/trash).
-   */
-  setProductImage(product_id: Id, file: Blob | null, source?: GameCoverSource | null): Promise<void>;
-  /** Saves a checked import list in one transaction (matching existing and hidden paints). */
-  importProducts(paints: ImportPaintInput[], opts?: { source?: 'manual' | 'import' }): Promise<ImportSummary>;
-  /** Hides the paints from the old sample data and clears their ownership. Returns how many. */
-  removeSampleProducts(): Promise<number>;
-  /**
-   * Deletes hidden paints for good, and removes them from plan steps, mixes, open
-   * deviations, recipes and palettes (the steps and recipes stay). Takes a backup of the
-   * data folder first. Refuses paints that are not hidden. Returns how many were deleted.
-   */
-  purgeProducts(product_ids: Id[]): Promise<number>;
-
-  // Plan og malevisning
-  createEmptyPlan(subject_id: Id): Promise<Id>;
-  /**
-   * O-1: saves the user's own edit of the plan as a new version, under arbeid unless `ready`
-   * (maleklar). The current version (base_version_id; null for the first plan) becomes superseded
-   * and is not changed. Refused if a newer version was saved meanwhile. Open deviations in `baked_deviation_ids` become part
-   * of the plan; the rest follow as deviations. Ticks and group counts follow for parts found in
-   * both versions. Returns the new version id.
-   */
-  savePlanVersion(subject_id: Id, input: { base_version_id: Id | null; payload: PaintPlanPayload; baked_deviation_ids: Id[]; ready?: boolean }): Promise<Id>;
-  /** Marks the current plan version maleklar, or back to under arbeid. The user decides (prinsipp 5). */
-  setPlanReady(subject_id: Id, ready: boolean): Promise<void>;
-  setInProgress(subject_id: Id, in_progress: boolean): Promise<void>;
-  setPartDone(subject_id: Id, element_id: Id, done: boolean): Promise<void>;
-  openPart(subject_id: Id, element_id: Id): Promise<void>;
-  setGroupProgress(subject_id: Id, element_id: Id, count: number): Promise<void>;
-  addDeviation(plan_version_id: Id, input: { element_id: Id | null; step_id: Id | null; kind: DeviationKind; payload: DeviationPayload }): Promise<Id>;
-  deleteDeviation(deviation_id: Id): Promise<void>;
-  markFinished(subject_id: Id, quantity: number): Promise<Id>;
 
   // Filer
   getFileUrl(file_id: Id): Promise<string | null>;

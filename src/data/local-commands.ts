@@ -1,23 +1,20 @@
-import type { BggCandidate, Commands, ImportSummary, LinkBggResult, SubjectPatch } from '../domain/commands';
+import type { BggCandidate, Commands, LinkBggResult, SubjectPatch } from '../domain/commands';
 import { CommandError } from '../domain/commands';
 import { newId, now } from '../domain/ids';
 import { AUTO, isAutoName, nextAutoName } from '../domain/naming';
-import { bySpecificity, findProduct, matchProduct, sampleProducts } from '../domain/paints';
-import type {
-  GameCoverSource, Id, LocalDeviation,
-} from '../domain/types';
-import { currentPlanVersion, liveExpansionsOfGame, ownershipOf } from '../domain/views';
+import { sampleProducts } from '../domain/paints';
+import type { Id } from '../domain/types';
+import { liveExpansionsOfGame } from '../domain/views';
 import type { Store } from './store';
 import { buildSampleData } from './seed';
 import { attachImages, downloadImages, setCover, sourceFor } from './images-tx';
-import { must, record, setOwn } from './tx-helpers';
-import { clean, hex, insertPaletteEntry, insertProduct, insertSubject, normaliseSubject } from './rows';
-import { writePlanVersion } from './plan-version';
-import { planProductRefs, productKey } from '../domain/agent';
-import type { PaintPlanPayload } from '../domain/agent';
-import { cleanPlanPayload } from '../domain/plan-versions';
+import { must, record } from './tx-helpers';
+import { insertPaletteEntry, insertSubject, normaliseSubject } from './rows';
 import { createKnowledgeCommands } from './knowledge-commands';
 import { createShoppingCommands } from './shopping-commands';
+import { createPaintCommands } from './paint-commands';
+import { createPlanCommands } from './plan-commands';
+import { coverSourceOf, storeFile } from './images-tx';
 
 /** An http(s) address for the game's website; «cmon.com/x» gets https://. Empty means none. */
 export function websiteOf(v: string | null | undefined): string | null {
@@ -35,11 +32,6 @@ export function websiteOf(v: string | null | undefined): string | null {
   return u.toString();
 }
 
-function coverSourceOf(s: GameCoverSource): GameCoverSource {
-  const web = (x: unknown) => typeof x === 'string' && /^https?:\/\//i.test(x.trim());
-  if (!web(s.image_url) || !web(s.page_url)) throw new CommandError('Kilden til illustrasjonen må være en nettadresse');
-  return { image_url: s.image_url.trim(), page_url: s.page_url.trim(), page_title: s.page_title?.trim().slice(0, 200) || null };
-}
 
 
 
@@ -48,24 +40,11 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
   const blobs = store.persistence;
   const urlCache = new Map<Id, string>();
 
-  async function storeFile(ws: Id, purpose: 'cover' | 'source_asset' | 'import' | 'product', file: Blob) {
-    const id = newId();
-    await blobs.putBlob(id, file);
-    return {
-      id,
-      workspace_id: ws,
-      purpose,
-      storage_key: id,
-      media_type: file.type || 'application/octet-stream',
-      byte_size: file.size,
-      created_at: now(),
-      deleted_at: null,
-    };
-  }
-
   const commands: Commands = {
     ...createKnowledgeCommands(store),
     ...createShoppingCommands(store),
+    ...createPaintCommands(store),
+    ...createPlanCommands(store),
 
     // ---------- Prosjekt ----------
     async createProject(input) {
@@ -127,7 +106,7 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
       const ws = store.snapshot.workspace_id;
       // Checked before the file is stored, so a bad source leaves nothing behind.
       const from = file && source ? coverSourceOf(source) : null;
-      const sf = file ? await storeFile(ws, 'cover', file) : null;
+      const sf = file ? await storeFile(store, ws, 'cover', file) : null;
       tx((t) => {
         const g = must(t.game[game_id], 'Spillet');
         const old = g.cover_file_id ? t.stored_file[g.cover_file_id] : undefined;
@@ -311,7 +290,7 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
 
     async setSubjectImage(subject_id, file, filename) {
       const ws = store.snapshot.workspace_id;
-      const sf = file ? await storeFile(ws, 'source_asset', file) : null;
+      const sf = file ? await storeFile(store, ws, 'source_asset', file) : null;
       tx((t) => {
         const s = must(t.miniature_subject[subject_id], 'Miniatyren');
         if (!sf) {
@@ -342,7 +321,7 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
       if (!files.length) return;
       const ws = store.snapshot.workspace_id;
       const stored: (typeof files[number] & { sf: Awaited<ReturnType<typeof storeFile>> })[] = [];
-      for (const f of files) stored.push({ ...f, sf: await storeFile(ws, 'source_asset', f.blob) });
+      for (const f of files) stored.push({ ...f, sf: await storeFile(store, ws, 'source_asset', f.blob) });
       tx((t) => {
         const s = must(t.miniature_subject[subject_id], 'Miniatyren');
         if (s.deleted_at) throw new CommandError('Miniatyren er slettet');
@@ -524,388 +503,6 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
       });
     },
 
-    // ---------- Katalog og malingssamling ----------
-    async createProduct(input) {
-      return tx((t, ws) => {
-        const taken = Object.values(t.paint_product).filter((p) => !p.deleted_at).map((p) => p.name);
-        const { id } = insertProduct(t, ws, {
-          manufacturer: input?.manufacturer,
-          range_name: input?.range_name,
-          name: input?.name?.trim() || nextAutoName(AUTO.product, taken),
-          product_kind: input?.product_kind,
-          finish: input?.finish,
-          product_code: input?.product_code,
-          swatch_hex: input?.swatch_hex,
-          swatch_estimated: input?.swatch_estimated,
-          // The user entering maker and name in the collection is the confirmation (spesifikasjon §1: exact identity).
-          confirmed: !!input?.confirmed && !!input.name?.trim(),
-        });
-        const ownership = input?.ownership ?? (input?.owns ? 'owns' : null);
-        if (ownership) setOwn(t, ws, id, ownership, 'manual');
-        return id;
-      });
-    },
-
-    async updateProduct(product_id, patch) {
-      tx((t, ws) => {
-        const p = must(t.paint_product[product_id], 'Malingen');
-        if (patch.name !== undefined) {
-          if (!patch.name.trim()) throw new CommandError('Navnet kan ikke være tomt');
-          p.name = patch.name.trim();
-        }
-        if (patch.manufacturer !== undefined) p.manufacturer = clean(patch.manufacturer);
-        if (patch.range_name !== undefined) p.range_name = clean(patch.range_name);
-        if (patch.product_code !== undefined) p.product_code = clean(patch.product_code);
-        if (patch.finish !== undefined) p.finish = clean(patch.finish);
-        if (patch.product_kind !== undefined) p.product_kind = patch.product_kind;
-        if (patch.swatch_hex !== undefined) {
-          p.swatch_hex = hex(patch.swatch_hex);
-          p.swatch_estimated = !!p.swatch_hex && !!patch.swatch_estimated;
-        }
-        if (patch.identity_status !== undefined) p.identity_status = patch.identity_status;
-        record(t, ws, { target_type: 'paint_product', target_id: product_id, action: 'update' });
-      });
-    },
-
-    async deleteProduct(product_id) {
-      tx((t, ws) => {
-        must(t.paint_product[product_id], 'Malingen').deleted_at = now();
-        record(t, ws, { target_type: 'paint_product', target_id: product_id, action: 'delete' });
-      });
-    },
-
-    async restoreProduct(product_id) {
-      tx((t, ws) => {
-        must(t.paint_product[product_id], 'Malingen').deleted_at = null;
-        record(t, ws, { target_type: 'paint_product', target_id: product_id, action: 'restore' });
-      });
-    },
-
-    async setProductImage(product_id, file, source) {
-      const ws = store.snapshot.workspace_id;
-      const from = file && source ? coverSourceOf(source) : null;
-      if (file && !/^image\//.test(file.type)) throw new CommandError('Velg et bilde');
-      const sf = file ? await storeFile(ws, 'product', file) : null;
-      tx((t) => {
-        const p = must(t.paint_product[product_id], 'Malingen');
-        const old = p.image_file_id ? t.stored_file[p.image_file_id] : undefined;
-        if (old) old.deleted_at = now();
-        if (sf) t.stored_file[sf.id] = sf;
-        p.image_file_id = sf?.id ?? null;
-        p.image_source = from;
-        record(t, ws, { target_type: 'paint_product', target_id: product_id, action: 'update' });
-      });
-    },
-
-    async setOwnership(product_id, ownership) {
-      tx((t, ws) => {
-        must(t.paint_product[product_id], 'Malingen');
-        setOwn(t, ws, product_id, ownership, 'manual');
-        record(t, ws, { target_type: 'inventory_entry', target_id: product_id, action: 'update' });
-      });
-    },
-
-    async importProducts(paints, opts) {
-      const source = opts?.source ?? 'import';
-      return tx((t, ws) => {
-        const sum: ImportSummary = { created: 0, updated: 0, restored: 0, duplicates: 0 };
-        const touched = new Set<Id>();
-        for (const x of bySpecificity(paints)) {
-          const name = x.name.trim();
-          if (!name) continue;
-          const input = { ...x, name, manufacturer: clean(x.manufacturer), range_name: clean(x.range_name), product_code: clean(x.product_code), finish: clean(x.finish) };
-          // Earlier rows in the same import are in t already, so a second copy of a paint matches the first.
-          const m = findProduct(t.paint_product, input);
-          if (m && touched.has(m.id)) { sum.duplicates++; continue; }
-          if (m && !m.deleted_at) {
-            // Known paint: fill in what is missing, never overwrite what is there.
-            m.manufacturer ??= input.manufacturer;
-            m.range_name ??= input.range_name;
-            m.product_code ??= input.product_code;
-            m.finish ??= input.finish;
-            if (m.product_kind === 'other') m.product_kind = input.product_kind;
-            if (!m.swatch_hex && hex(input.swatch_hex)) { m.swatch_hex = hex(input.swatch_hex); m.swatch_estimated = input.swatch_estimated; }
-            if (input.confirmed && m.manufacturer) m.identity_status = 'confirmed';
-            // Owning wins: a wish list does not undo a paint you have.
-            if (input.ownership === 'owns' || (input.ownership === 'not_owned' && ownershipOf(t, m.id) !== 'owns')) setOwn(t, ws, m.id, input.ownership, source);
-            record(t, ws, { target_type: 'paint_product', target_id: m.id, action: 'update' });
-            touched.add(m.id);
-            sum.updated++;
-          } else if (m) {
-            // A hidden paint (for example from the old sample data) comes back as the user's own,
-            // so plans and recipes that use it point to it again.
-            Object.assign(m, {
-              manufacturer: input.manufacturer ?? m.manufacturer, range_name: input.range_name ?? m.range_name, name: input.name,
-              product_code: input.product_code ?? m.product_code ?? null, product_kind: input.product_kind, finish: input.finish ?? m.finish,
-              identity_status: input.confirmed && (input.manufacturer ?? m.manufacturer) ? 'confirmed' : 'unconfirmed',
-              deleted_at: null,
-            });
-            if (hex(input.swatch_hex)) { m.swatch_hex = hex(input.swatch_hex); m.swatch_estimated = input.swatch_estimated; }
-            setOwn(t, ws, m.id, input.ownership, source);
-            record(t, ws, { target_type: 'paint_product', target_id: m.id, action: 'restore' });
-            touched.add(m.id);
-            sum.restored++;
-          } else {
-            const { id } = insertProduct(t, ws, input);
-            if (input.ownership !== 'unknown') setOwn(t, ws, id, input.ownership, source);
-            touched.add(id);
-            sum.created++;
-          }
-        }
-        return sum;
-      });
-    },
-
-    async removeSampleProducts() {
-      return tx((t, ws) => {
-        const ids = new Set(sampleProducts(t).map((p) => p.id));
-        const ts = now();
-        for (const id of ids) {
-          t.paint_product[id]!.deleted_at = ts;
-          record(t, ws, { target_type: 'paint_product', target_id: id, action: 'delete' });
-        }
-        // The sample said «you own this»; that was never true for the user.
-        t.inventory_entry = t.inventory_entry.filter((e) => !ids.has(e.product_id));
-        return ids.size;
-      });
-    },
-
-    async purgeProducts(product_ids) {
-      const ids = new Set(product_ids);
-      if (!ids.size) return 0;
-      const t0 = store.getTables();
-      for (const id of ids) {
-        const p = must(t0.paint_product[id], 'Malingen');
-        if (!p.deleted_at) throw new CommandError(`Skjul «${p.name}» før du sletter den for godt`);
-      }
-      // A permanent delete cannot be undone in the app; the backup in the data folder can.
-      await blobs.backup?.('manual');
-      return tx((t, ws) => {
-        const touchedProjects = new Set<Id>();
-        const projectOfStep = (step_id: Id) => {
-          const el = t.plan_step[step_id] ? t.plan_element[t.plan_step[step_id]!.element_id] : undefined;
-          const pv = el ? t.paint_plan_version[el.plan_version_id] : undefined;
-          return pv ? t.miniature_subject[pv.subject_id]?.project_id : undefined;
-        };
-        const touchStep = (step_id: Id) => { const pid = projectOfStep(step_id); if (pid) touchedProjects.add(pid); };
-        // Plan steps keep their instruction; only the paint goes.
-        for (const m of Object.values(t.step_material)) {
-          if (ids.has(m.product_id)) { touchStep(m.step_id); delete t.step_material[m.id]; }
-        }
-        t.mix_component = t.mix_component.filter((c) => {
-          if (!ids.has(c.product_id)) return true;
-          const g = t.mix_group[c.mix_group_id];
-          if (g) touchStep(g.step_id);
-          return false;
-        });
-        for (const g of Object.values(t.mix_group)) {
-          if (!t.mix_component.some((c) => c.mix_group_id === g.id)) delete t.mix_group[g.id];
-        }
-        // Open swaps to or from the paint mean nothing without it. Sealed ones are history and stay.
-        for (const d of Object.values(t.local_deviation)) {
-          if (d.sealed_at) continue;
-          if (ids.has(d.payload.from_product_id ?? '') || ids.has(d.payload.to_product_id ?? '')) {
-            if (d.step_id) touchStep(d.step_id);
-            delete t.local_deviation[d.id];
-          }
-        }
-        for (const e of Object.values(t.palette_entry)) {
-          if (!ids.has(e.product_id)) continue;
-          touchedProjects.add(e.project_id);
-          t.palette_entry_subject = t.palette_entry_subject.filter((x) => x.palette_entry_id !== e.id);
-          delete t.palette_entry[e.id];
-        }
-        // Recipes keep their steps; the paint leaves the colour sequence and the steps that used it.
-        const ts = now();
-        for (const r of Object.values(t.recipe_paint)) {
-          if (!ids.has(r.product_id)) continue;
-          for (const st of Object.values(t.recipe_step)) {
-            if (st.recipe_id === r.recipe_id && st.paint_ids.includes(r.id)) st.paint_ids = st.paint_ids.filter((x) => x !== r.id);
-          }
-          const recipe = t.recipe[r.recipe_id];
-          if (recipe) {
-            recipe.updated_at = ts;
-            record(t, ws, { target_type: 'recipe', target_id: recipe.id, action: 'update' });
-          }
-          delete t.recipe_paint[r.id];
-        }
-        t.inventory_entry = t.inventory_entry.filter((e) => !ids.has(e.product_id));
-        for (const n of Object.values(t.shopping_need)) {
-          if (!ids.has(n.product_id)) continue;
-          t.shopping_need_project = t.shopping_need_project.filter((l) => l.need_id !== n.id);
-          delete t.shopping_need[n.id];
-        }
-        for (const pid of touchedProjects) { const p = t.project[pid]; if (p) p.content_revision++; }
-        for (const id of ids) {
-          const img = t.paint_product[id]?.image_file_id;
-          if (img && t.stored_file[img]) t.stored_file[img]!.deleted_at = now();
-          delete t.paint_product[id];
-          record(t, ws, { target_type: 'paint_product', target_id: id, action: 'delete' });
-        }
-        return ids.size;
-      });
-    },
-
-    // ---------- Plan og malevisning ----------
-    async createEmptyPlan(subject_id) {
-      return tx((t, ws) => {
-        const s = must(t.miniature_subject[subject_id], 'Miniatyren');
-        if (s.current_plan_version_id) throw new CommandError('Miniatyren har allerede en maleplan');
-        const id = newId();
-        t.paint_plan_version[id] = {
-          id, subject_id, version_number: 1, state: 'approved', origin: 'user',
-          supersedes_id: null, created_at: now(),
-        };
-        s.current_plan_version_id = id;
-        s.plan_state = 'draft';
-        record(t, ws, { target_type: 'paint_plan', target_id: subject_id, action: 'new_version', to_version_id: id });
-        return id;
-      });
-    },
-
-    async savePlanVersion(subject_id, input) {
-      return tx((t, ws) => {
-        const s = must(t.miniature_subject[subject_id], 'Miniatyren');
-        if (s.deleted_at) throw new CommandError('Miniatyren er slettet');
-        // skjema §8 step 4: never on top of a version the user has not seen.
-        if ((s.current_plan_version_id ?? null) !== input.base_version_id) {
-          throw new CommandError('Planen har fått en ny versjon mens du redigerte. Åpne den nye versjonen og rediger på nytt.');
-        }
-        if (input.payload.subject_id !== subject_id) throw new CommandError('Planen hører til en annen miniatyr');
-        let payload: PaintPlanPayload;
-        try { payload = cleanPlanPayload(input.payload); } catch (e) { throw new CommandError((e as Error).message); }
-        // A plan written in Paintrest uses paints from the catalogue (prinsipp A3).
-        const products: Record<string, Id> = {};
-        const missing: string[] = [];
-        for (const ref of planProductRefs(payload)) {
-          const p = matchProduct(t, ref);
-          if (p) products[productKey(ref)] = p.id; else missing.push(ref.name);
-        }
-        if (missing.length) throw new CommandError(`Velg malingen fra katalogen: ${missing.join(', ')}`);
-        return writePlanVersion(t, {
-          subject: s, payload, products, origin: 'user', baked: input.baked_deviation_ids, ready: !!input.ready,
-          record: (target_type, target_id, action, from, to) => record(t, ws, { target_type, target_id, action, from_version_id: from, to_version_id: to }),
-        });
-      });
-    },
-
-    async setPlanReady(subject_id, ready) {
-      tx((t, ws) => {
-        const s = must(t.miniature_subject[subject_id], 'Miniatyren');
-        if (!s.current_plan_version_id) throw new CommandError('Miniatyren har ingen maleplan');
-        s.plan_state = ready ? 'approved' : 'draft';
-        record(t, ws, { target_type: 'paint_plan', target_id: subject_id, action: 'update', to_version_id: s.current_plan_version_id });
-      });
-    },
-
-    async setInProgress(subject_id, in_progress) {
-      tx((t, ws) => {
-        must(t.miniature_subject[subject_id], 'Miniatyren').in_progress = in_progress;
-        record(t, ws, { target_type: 'miniature_subject', target_id: subject_id, action: 'progress' });
-      });
-    },
-
-    async setPartDone(subject_id, element_id, done) {
-      tx((t, ws) => {
-        const p = t.part_progress.find((x) => x.subject_id === subject_id && x.element_id === element_id);
-        if (p) p.done = done;
-        else t.part_progress.push({ subject_id, element_id, done, last_opened_at: null });
-        // Ticking a part is a sign of work; it does not finish the figure.
-        const s = must(t.miniature_subject[subject_id], 'Miniatyren');
-        if (done && s.finished_count < s.physical_count) s.in_progress = true;
-        record(t, ws, { target_type: 'part_progress', target_id: element_id, action: 'progress' });
-      });
-    },
-
-    async openPart(subject_id, element_id) {
-      // UI memory only; not a content change, so no change_record.
-      tx((t) => {
-        const ts = now();
-        const p = t.part_progress.find((x) => x.subject_id === subject_id && x.element_id === element_id);
-        if (p) p.last_opened_at = ts;
-        else t.part_progress.push({ subject_id, element_id, done: false, last_opened_at: ts });
-      });
-    },
-
-    async setGroupProgress(subject_id, element_id, count) {
-      tx((t, ws) => {
-        const s = must(t.miniature_subject[subject_id], 'Miniatyren');
-        if (s.grouping !== 'group') throw new CommandError('Gruppetall gjelder bare malegrupper');
-        const pv = currentPlanVersion(t, subject_id);
-        if (!pv) throw new CommandError('Miniatyren har ingen maleplan');
-        const c = Math.max(0, Math.min(s.physical_count, Math.round(count)));
-        let row = Object.values(t.group_progress).find(
-          (g) => g.subject_id === subject_id && g.plan_version_id === pv.id && g.element_id === element_id,
-        );
-        if (!row) {
-          row = { id: newId(), subject_id, plan_version_id: pv.id, element_id, count: c };
-          t.group_progress[row.id] = row;
-        }
-        row.count = c;
-        if (c > 0 && s.finished_count < s.physical_count) s.in_progress = true;
-        record(t, ws, { target_type: 'group_progress', target_id: row.id, action: 'progress' });
-      });
-    },
-
-    async addDeviation(plan_version_id, input) {
-      return tx((t, ws) => {
-        must(t.paint_plan_version[plan_version_id], 'Planversjonen');
-        if (input.kind === 'swap_product' && !input.payload.to_product_id) {
-          throw new CommandError('Velg malingen som skal brukes i stedet');
-        }
-        if (input.kind !== 'swap_product' && !input.payload.text?.trim()) {
-          throw new CommandError('Skriv hva som er endret');
-        }
-        const id = newId();
-        t.local_deviation[id] = {
-          id, plan_version_id,
-          element_id: input.element_id, step_id: input.step_id,
-          kind: input.kind, payload: { ...input.payload },
-          created_at: now(), sealed_at: null,
-        };
-        record(t, ws, { target_type: 'local_deviation', target_id: id, action: 'deviation' });
-        return id;
-      });
-    },
-
-    async deleteDeviation(deviation_id) {
-      tx((t, ws) => {
-        const d = must(t.local_deviation[deviation_id], 'Notatet');
-        // skjema §6: a sealed deviation is history and cannot change.
-        if (d.sealed_at) throw new CommandError('Notatet er lagret med en ferdigstilling og kan ikke endres');
-        delete t.local_deviation[deviation_id];
-        record(t, ws, { target_type: 'local_deviation', target_id: deviation_id, action: 'delete' });
-      });
-    },
-
-    async markFinished(subject_id, quantity) {
-      return tx((t, ws) => {
-        const s = must(t.miniature_subject[subject_id], 'Miniatyren');
-        const pv = currentPlanVersion(t, subject_id);
-        if (!pv) throw new CommandError('Miniatyren har ingen maleplan å ferdigstille mot');
-        const left = s.physical_count - s.finished_count;
-        const q = Math.round(quantity);
-        if (q < 1 || q > left) throw new CommandError(`Du kan markere mellom 1 og ${left} som ferdig`);
-
-        const ts = now();
-        const open: LocalDeviation[] = Object.values(t.local_deviation).filter(
-          (d) => d.plan_version_id === pv.id && !d.sealed_at,
-        );
-        const id = newId();
-        s.finished_count += q;
-        t.paint_completion[id] = {
-          id, subject_id, plan_version_id: pv.id,
-          deviation_snapshot: structuredClone(open),
-          quantity: q, finished_count_after: s.finished_count, created_at: ts,
-        };
-        // skjema §6: same transaction seals the copied deviations.
-        for (const d of open) t.local_deviation[d.id]!.sealed_at = ts;
-        if (s.finished_count >= s.physical_count) s.in_progress = false;
-        record(t, ws, { target_type: 'paint_completion', target_id: id, action: 'completion', to_version_id: pv.id });
-        return id;
-      });
-    },
-
     // ---------- Filer ----------
     async getFileUrl(file_id) {
       const cached = urlCache.get(file_id);
@@ -921,7 +518,7 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
 
     async storeImage(file) {
       if (!/^image\/(jpeg|png|webp|gif)/.test(file.type)) throw new CommandError('Velg et bilde (JPEG, PNG, WebP eller GIF)');
-      const sf = await storeFile(store.snapshot.workspace_id, 'import', file);
+      const sf = await storeFile(store, store.snapshot.workspace_id, 'import', file);
       tx((t) => { t.stored_file[sf.id] = sf; });
       return sf.id;
     },

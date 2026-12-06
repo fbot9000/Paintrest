@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { NormalisedProposal } from './agent';
-import { createAgentCommands, createResearchCommands } from '../data/research-commands';
+import { createResearchCommands } from '../data/research-commands';
+import { createAgentCommands } from '../data/agent-commands';
 import { memoryPersistence } from '../data/persistence';
 import { buildSampleData } from '../data/seed';
 import { Store } from '../data/store';

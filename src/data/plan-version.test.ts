@@ -5,7 +5,8 @@ import { planNeeds } from '../domain/shopping';
 import { paintingView, stationOf, subjectReferences } from '../domain/views';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
-import { createAgentCommands, createResearchCommands } from './research-commands';
+import { createResearchCommands } from './research-commands';
+import { createAgentCommands } from './agent-commands';
 import { buildSampleData } from './seed';
 import { Store } from './store';
 

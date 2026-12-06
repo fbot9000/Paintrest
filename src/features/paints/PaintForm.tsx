@@ -3,7 +3,7 @@ import { useAiStatus } from '../../app/ai-status';
 import { useApp, useView } from '../../app/context';
 import type { Id, Ownership, PaintProduct, ProductKind } from '../../domain/types';
 import { COMMON_MAKERS, KIND_LABEL, OWNERSHIP_LABEL, PRODUCT_KINDS, findProduct, makersIn, paintLabel, rangesFor } from '../../domain/paints';
-import type { ImportField } from '../../domain/paints';
+import type { ImportField } from '../../domain/paint-import';
 import { ownershipOf } from '../../domain/views';
 import { Badge, Button, ErrorNote, Segmented } from '../../ui/components';
 import { useAgentLayer } from '../../agent/ui/agentLayer';

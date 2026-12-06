@@ -7,7 +7,7 @@
 import type { useApp } from '../app/context';
 import { runs } from './runs';
 import { runAgentTurn } from './runner';
-import { buildAgentContext, knownSources } from '../domain/agent';
+import { buildAgentContext, knownSources } from '../domain/agent-context';
 import type { AiGateway, RunHint } from '../domain/ai';
 import type { Commands } from '../domain/commands';
 import type { AgentCommands, ResearchCommands } from '../domain/research';

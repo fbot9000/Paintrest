@@ -9,7 +9,7 @@
 import { CommandError } from '../domain/commands';
 import { newId, now } from '../domain/ids';
 import type { ReferenceImage, SourceRead } from '../domain/agent';
-import type { Id, Tables } from '../domain/types';
+import type { GameCoverSource, Id, Tables } from '../domain/types';
 import type { Store } from './store';
 
 export type Downloaded = Record<string, { file_id: Id; media_type: string; byte_size: number }>;
@@ -185,4 +185,27 @@ export function sourceBelongsTo(t: Tables, source_id: Id, project_id: Id): boole
   return Object.values(t.source_link).some((l) => !l.deleted_at && l.source_id === source_id && (
     (l.target_type === 'project' && l.target_id === project_id)
     || (l.target_type === 'subject' && t.miniature_subject[l.target_id]?.project_id === project_id)));
+}
+
+/** The page and picture a file came from, checked: both must be web addresses. */
+export function coverSourceOf(s: GameCoverSource): GameCoverSource {
+  const web = (x: unknown) => typeof x === 'string' && /^https?:\/\//i.test(x.trim());
+  if (!web(s.image_url) || !web(s.page_url)) throw new CommandError('Kilden til illustrasjonen må være en nettadresse');
+  return { image_url: s.image_url.trim(), page_url: s.page_url.trim(), page_title: s.page_title?.trim().slice(0, 200) || null };
+}
+
+/** Stores a file in the data folder, as a stored_file row (not yet in the tables). */
+export async function storeFile(store: Store, ws: Id, purpose: 'cover' | 'source_asset' | 'import' | 'product', file: Blob) {
+  const id = newId();
+  await store.persistence.putBlob(id, file);
+  return {
+    id,
+    workspace_id: ws,
+    purpose,
+    storage_key: id,
+    media_type: file.type || 'application/octet-stream',
+    byte_size: file.size,
+    created_at: now(),
+    deleted_at: null,
+  };
 }

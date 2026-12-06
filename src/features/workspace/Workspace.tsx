@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useCommand, useView } from '../../app/context';
 import { useRuns } from '../../agent/runs';
-import { knownSources } from '../../domain/agent';
+import { knownSources } from '../../domain/agent-context';
 import type { Id, Tables } from '../../domain/types';
 import { attachedExpansions, linkedSources, liveSubjects, subjectReferences, suggestedSources } from '../../domain/views';
 import { Button, ErrorNote, FileImage } from '../../ui/components';

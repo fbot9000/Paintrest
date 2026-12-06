@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { buildAgentContext, normaliseProposal, variantsText } from '../domain/agent';
+import { variantsText } from '../domain/agent';
+import { normaliseProposal } from '../domain/agent-normalise';
+import { buildAgentContext } from '../domain/agent-context';
 import { knowledgeImages } from '../domain/library';
 import type { AiGateway, ResearchEvent } from '../domain/ai';
 import { runAgentTurn } from '../agent/runner';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
-import { checkScope, createAgentCommands, createResearchCommands } from './research-commands';
+import { createResearchCommands } from './research-commands';
+import { createAgentCommands } from './agent-commands';
+import { checkScope } from './research-scope';
 import { buildSampleData } from './seed';
 import { Store } from './store';
 

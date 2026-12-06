@@ -11,9 +11,17 @@ src/domain/views.ts      lesefunksjoner (skjema §9)
 src/domain/shopping.ts   handlelisten: hva som står på den, regnet ut fra planene og shopping_need
 src/domain/research.ts   kommandoene for agentens oppgaver og forslag
 src/domain/plan-versions.ts   hvilke deler og steg som er de samme i to planversjoner, og å bake inn et avvik
+src/domain/agent.ts      agentens forslag: formene, malingene de nevner, og hvordan et forslag beskrives
+src/domain/agent-normalise.ts   modellens svar sjekket for form: forslag og identifiseringer
+src/domain/agent-context.ts   det agenten får lese for en oppgave, og kildene som er kjent fra før
+src/domain/paints.ts     malingssamlingen: å kjenne igjen en maling, listene og hvor en maling brukes
+src/domain/paint-import.ts   importen av malinger: utkastet, svarene fra AI og importen uten AI
 src/data/plan-version.ts  skriver en ny planversjon (brukerens og agentens), med avvik og fremdrift
-src/data/local-*.ts      v0-implementasjon av kommandolaget (også knowledge- og shopping-commands.ts)
-src/data/research-commands.ts   sjekker omfanget og godkjenner forslag (kjører i nettleseren)
+src/data/local-*.ts      v0-implementasjon av kommandolaget, satt sammen av paint-, plan-, knowledge- og shopping-commands.ts
+src/data/research-commands.ts   brukerens kommandoer for agentens oppgaver: turer og godkjenning av forslag (kjører i nettleseren)
+src/data/research-scope.ts   hva agenten kan foreslå i en oppgave, og sjekken av omfanget
+src/data/agent-commands.ts   det agenten selv kan skrive: utkast, forslag og oppgavens logg
+src/data/research-library.ts   agentens utkast til biblioteket: teknikker og oppskrifter
 src/data/rows.ts         én skrivevei for miniatyrer, malinger, palettrader, teknikker og oppskrifter, brukt av både brukerens og agentens kommandoer
 src/data/server-persistence.ts  lagring gjennom Paintrest-serveren, med revisjon
 src/data/seed.ts         eksempeldata
@@ -21,7 +29,7 @@ src/agent/runs.ts        agentkjøringene, som fortsetter når du bytter fane el
 src/agent/runner.ts      én tur med agenten: sender til serveren og lagrer forslagene gjennom agentens kommandoer
 src/agent/start.ts       ett sted å starte et oppdrag fra: bildejakt, maleplan, kartlegging, research, spillfakta og produktbilder
 src/agent/apply.ts       resultatet av spillfakta og produktbilder, og det du velger å bruke av dem
-src/agent/ui/            agentkolonnen (AgentPanel, AgentWork), agentens meldinger og fremdrift (messages.tsx, også brukt av sidene) og bryteren «Vis agenten» (agentLayer)
+src/agent/ui/            agentkolonnen (AgentPanel, AgentWork), forslagene og endringene i den (proposals.tsx), agentens meldinger og fremdrift (messages.tsx, også brukt av sidene) og bryteren «Vis agenten» (agentLayer)
 src/app/                 oppsettet, rutene og det flere skjermer deler: konteksten, lagringsstatusen, bilder du har limt inn (pasted.ts), dra og slipp av bilder (dragImages.ts) og det simulerte BGG-søket (bgg-fake.ts)
 src/features/*           skjermene
 src/ui/*                 komponenter og stil som flere områder bruker (også Chip og SearchBox)

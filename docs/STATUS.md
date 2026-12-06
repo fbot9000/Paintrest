@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 6. desember 2026, etter R-7 (kjernen virker helt) og R-5 steg 1–4 (agenten i `server/agent/` og `src/agent/`, og en test for lagene).
+**Sist oppdatert:** 6. desember 2026, etter R-7 (kjernen virker helt) og R-5 (kodegrensene: agenten i `server/agent/` og `src/agent/`, en test for lagene, oppdrag i én fil hver, og ingen fil over 600 linjer).
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 

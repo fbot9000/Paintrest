@@ -3,7 +3,8 @@
  * allowed context, the gateway calls the model, and the agent's reply and
  * drafts are written through the agent's own command set (skjema §7).
  */
-import { buildAgentContext, normaliseIdentity, normaliseProposal } from '../domain/agent';
+import { normaliseIdentity, normaliseProposal } from '../domain/agent-normalise';
+import { buildAgentContext } from '../domain/agent-context';
 import type { SourceRead } from '../domain/agent';
 import type { AgentTurnInput, AiGateway, ResearchEvent } from '../domain/ai';
 import type { AgentCommands, ResearchCommands } from '../domain/research';

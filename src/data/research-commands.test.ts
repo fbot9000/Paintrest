@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildAgentContext, knownSources, normaliseProposal, productKey } from '../domain/agent';
+import { productKey } from '../domain/agent';
+import { normaliseProposal } from '../domain/agent-normalise';
+import { buildAgentContext, knownSources } from '../domain/agent-context';
 import type { NormalisedProposal, PaintPlanPayload } from '../domain/agent';
 import { memoryPersistence } from './persistence';
-import { createAgentCommands, createResearchCommands } from './research-commands';
+import { createResearchCommands } from './research-commands';
+import { createAgentCommands } from './agent-commands';
 import { createLocalCommands } from './local-commands';
 import { buildSampleData } from './seed';
 import { Store, migrate } from './store';
@@ -147,7 +150,7 @@ describe('bildeutvalg fra nettet', () => {
 
   it('lagrer kilde, bilder og lenke til miniatyren, og kan sette miniatyrbilde', async () => {
     const { store, agent, research, task, subject } = await setup();
-    const id = (await import('./research-commands')).IMPLEMENTED_TYPES;
+    const id = (await import('./research-scope')).IMPLEMENTED_TYPES;
     expect(id).toContain('reference_selection');
     const w = agent.writeProposal(task, sel(subject('Druid Mistwalker').id), 'uib', 'm');
     if (!w.ok) throw new Error(w.reason);

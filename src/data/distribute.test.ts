@@ -8,7 +8,8 @@ import type { ReferenceImage } from '../domain/agent';
 import { imagePool, reviewQueue } from '../domain/review';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
-import { createAgentCommands, createResearchCommands } from './research-commands';
+import { createResearchCommands } from './research-commands';
+import { createAgentCommands } from './agent-commands';
 import { buildSampleData } from './seed';
 import { Store } from './store';
 

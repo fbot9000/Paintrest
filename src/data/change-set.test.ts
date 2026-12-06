@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildAgentContext } from '../domain/agent';
+import { buildAgentContext } from '../domain/agent-context';
 import type { AiGateway, ResearchEvent } from '../domain/ai';
 import { runAgentTurn } from '../agent/runner';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
-import { createAgentCommands, createResearchCommands } from './research-commands';
+import { createResearchCommands } from './research-commands';
+import { createAgentCommands } from './agent-commands';
 import { buildSampleData } from './seed';
 import { Store, diffTables, emptyTables, revertPatches } from './store';
 

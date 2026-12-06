@@ -4,10 +4,9 @@ import { useAiStatus } from '../../app/ai-status';
 import { useApp, useCommand, useView } from '../../app/context';
 import { useRuns } from '../../agent/runs';
 import type { ImportSummary } from '../../domain/commands';
-import {
-  FIELD_LABEL, KIND_LABEL, PRODUCT_KINDS, discussMessage, importInputs, paintLabel, planChunks, plannedImport, splitLines, uncoveredLines,
-} from '../../domain/paints';
-import type { ImportDraft, ImportField, ImportRow, PlannedStatus } from '../../domain/paints';
+import { KIND_LABEL, PRODUCT_KINDS, paintLabel } from '../../domain/paints';
+import { FIELD_LABEL, discussMessage, importInputs, planChunks, plannedImport, splitLines, uncoveredLines } from '../../domain/paint-import';
+import type { ImportDraft, ImportField, ImportRow, PlannedStatus } from '../../domain/paint-import';
 import type { ProductKind } from '../../domain/types';
 import { Badge, Button, Chip, ErrorNote, Swatch } from '../../ui/components';
 import { AiStatusNote } from '../library/ResearchPage';

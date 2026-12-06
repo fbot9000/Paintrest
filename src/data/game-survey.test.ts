@@ -3,14 +3,15 @@
  * game with role and which miniatures they show, so later runs build on them instead of searching again.
  */
 import { describe, expect, it } from 'vitest';
-import { buildAgentContext, knownSources } from '../domain/agent';
+import { buildAgentContext, knownSources } from '../domain/agent-context';
 import type { AgentTurnInput, AiGateway, ResearchEvent } from '../domain/ai';
 import { gameTask, panelTask } from '../domain/tasks';
 import { linkedSources, suggestedSources } from '../domain/views';
 import { runAgentTurn } from '../agent/runner';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
-import { createAgentCommands, createResearchCommands } from './research-commands';
+import { createResearchCommands } from './research-commands';
+import { createAgentCommands } from './agent-commands';
 import { buildSampleData } from './seed';
 import { Store } from './store';
 

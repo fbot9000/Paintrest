@@ -6,11 +6,9 @@ import { buildSampleData } from './seed';
 import { Store, emptyTables } from './store';
 import type { ImportPaintInput } from '../domain/commands';
 import type { PaintDiscussResult, PaintReadResult, PaintWire } from '../domain/ai';
-import {
-  addReadResult, applyDiscussResult, chunkRequest, editRow, chainPrompt, findProduct, importInputs, matchProduct, kindsIn, newDraft, recipesWithPaint, paintRows, usageDetail,
-  breakLongLine, planChunks, plannedImport, productUsage, rowsWithoutAi, sampleProducts, splitCells, splitLines, tableForAi, uncoveredLines,
-} from '../domain/paints';
-import type { ImportDraft } from '../domain/paints';
+import { chainPrompt, findProduct, matchProduct, kindsIn, recipesWithPaint, paintRows, usageDetail, productUsage, sampleProducts } from '../domain/paints';
+import { addReadResult, applyDiscussResult, chunkRequest, editRow, importInputs, newDraft, breakLongLine, planChunks, plannedImport, rowsWithoutAi, splitCells, splitLines, tableForAi, uncoveredLines } from '../domain/paint-import';
+import type { ImportDraft } from '../domain/paint-import';
 import type { PaintProduct, Tables } from '../domain/types';
 import { SCHEMA_VERSION } from '../domain/types';
 import { ownershipOf, paintingView } from '../domain/views';
