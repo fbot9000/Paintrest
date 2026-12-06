@@ -201,7 +201,7 @@ describe('agentens nye versjon (O-1)', () => {
     if (!w.ok) throw new Error(w.reason);
     const r = await research.applyAgentChanges(task, [w.id]);
     expect(r.applied).toHaveLength(0);
-    expect(r.kept_as_proposal[0]!.reason).toMatch(/2 åpne avvik/);
+    expect(r.kept_as_proposal[0]!.reason).toMatch(/2 notater fra malepulten/);
     expect(store.getTables().miniature_subject[merlin.id]!.current_plan_version_id).toBe(v1);
 
     await research.approveProposal(w.id, { baked_deviation_ids: [note] });

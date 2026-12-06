@@ -47,6 +47,8 @@ En lagret planversjon endres aldri. En endring blir en ny versjon, og den forrig
 
 Om den gjeldende versjonen er maleklar, står på miniatyren: `plan_state = 'approved'` er maleklar, `'draft'` er under arbeid (navnene er beholdt fra før, så dataene ikke måtte endres). Les det med `isPlanReady` i `src/domain/views.ts`, og endre det med `setPlanReady` eller `ready` i `savePlanVersion`. Brikkene og handlelisten bruker `isPlanReady`.
 
+Notatene ved malepulten er `local_deviation` (R-7: «avvik» heter «notat» i appen, men ikke i koden). Nye notater er `note` eller `swap_product`. `change_instruction` og `extra_step` lages ikke lenger, men vises og bakes inn som før.
+
 Et steg kan vise ett av miniatyrens bilder (`plan_step_asset`, R-7). I planteksten heter det `image_asset_id` på steget, og det følger samme regel som teknikken og oppskriften: utelatt betyr at et steg som finnes i forrige versjon, beholder sitt. `stepImage` i `src/domain/plan-versions.ts` leser det, og `writePlanVersion` skriver det.
 
 - **Samme del i to versjoner:** delen den ble redigert fra (`from_element_id`), ellers samme type og samme navn. **Samme steg:** steget det ble redigert fra (`from_step_id`), ellers samme instruks i samme del. Regelen står i `matchVersion` i `src/domain/plan-versions.ts`.

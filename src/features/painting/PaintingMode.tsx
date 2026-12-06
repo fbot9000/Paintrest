@@ -234,7 +234,7 @@ function Overview({ view, onOpen, onRemoveDeviation }: { view: PaintingView; onO
         <span className="small muted">
           {ev.steps.length} steg
           {isGroup && ` · ${ev.group_count ?? 0}/${view.subject.physical_count}`}
-          {devCount > 0 && ` · ${devCount} avvik`}
+          {devCount > 0 && ` · ${devCount} ${devCount === 1 ? 'notat' : 'notater'}`}
           {view.last_opened_element_id === ev.element.id && ' · sist åpnet'}
         </span>
       </button>
@@ -279,7 +279,7 @@ function Overview({ view, onOpen, onRemoveDeviation }: { view: PaintingView; onO
       )}
       {view.plan_deviations.length > 0 && (
         <section>
-          <h2 className="eyebrow">Avvik for hele planen</h2>
+          <h2 className="eyebrow">Notater for hele planen</h2>
           <p className="small muted">Fra en tidligere versjon, der delen ikke finnes lenger.</p>
           {view.plan_deviations.map((d) => <DeviationNote key={d.id} d={d} onRemove={onRemoveDeviation} text={view.deviation_text[d.id]} />)}
         </section>
@@ -294,7 +294,7 @@ function Overview({ view, onOpen, onRemoveDeviation }: { view: PaintingView; onO
                 <span>{new Date(c.created_at).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
                 <span className="muted small">
                   {c.finished_count_after}/{view.subject.physical_count} etterpå
-                  {c.deviation_snapshot.length > 0 && ` · ${c.deviation_snapshot.length} avvik lagret`}
+                  {c.deviation_snapshot.length > 0 && ` · ${c.deviation_snapshot.length} ${c.deviation_snapshot.length === 1 ? 'notat' : 'notater'} lagret`}
                 </span>
               </li>
             ))}
@@ -360,7 +360,7 @@ function PartDetail({ ev, isGroup, physical, texts, onBack, onPrev, onNext, onDo
                 </div>
               )}
               <StepLinks sv={sv} />
-              <button type="button" className="pm-dev-link" onClick={() => onDeviation(sv)}>Rediger</button>
+              <button type="button" className="pm-dev-link" onClick={() => onDeviation(sv)}>Notat</button>
             </div>
           </li>
         ))}
@@ -375,7 +375,7 @@ function PartDetail({ ev, isGroup, physical, texts, onBack, onPrev, onNext, onDo
       </ol>
 
       <div className="pm-part-foot">
-        <Button onClick={() => onDeviation(null)}>Legg til ekstra steg eller merknad</Button>
+        <Button onClick={() => onDeviation(null)}>Notat for delen</Button>
         {isGroup ? (
           <div className="pm-group">
             <span className="small">Figurer som har fått denne delen</span>
@@ -429,14 +429,15 @@ function StepLinks({ sv }: { sv: StepView }) {
   );
 }
 
+/** Notes from the painting desk (beslutning 6.12.2026: «avvik» is called «notat»). Older kinds keep their label. */
 const DEV_LABEL: Record<DeviationKind, string> = {
-  swap_product: 'Byttet maling', change_instruction: 'Endret instruks', extra_step: 'Ekstra steg', note: 'Merknad',
+  swap_product: 'Annen maling', change_instruction: 'Endret instruks', extra_step: 'Ekstra steg', note: 'Notat',
 };
 
 function DeviationNote({ d, onRemove, compact, hideText, text }: { d: LocalDeviation; onRemove: (id: Id) => void; compact?: boolean; hideText?: boolean; text?: string }) {
   return (
     <div className={`pm-dev ${compact ? 'compact' : ''}`}>
-      <Badge tone="warn">Avvik · {DEV_LABEL[d.kind]}</Badge>
+      <span className="pm-dev-label">{DEV_LABEL[d.kind]}</span>
       {/* hideText: the deviation is already shown in place (the swapped paint, the struck-out instruction). */}
       {!hideText && <span>{text ?? d.payload.text}</span>}
       <button type="button" className="link small" onClick={() => onRemove(d.id)}>Fjern</button>
@@ -495,7 +496,7 @@ function ProductListDialog({ open, onClose, view, currentElement }:
         />
       )}
       <p className="small muted">
-        {rows.length} produkter{missing > 0 ? ` · ${missing} er ikke registrert som eid` : ''}. Byttet maling fra åpne avvik er tatt med.
+        {rows.length} produkter{missing > 0 ? ` · ${missing} er ikke registrert som eid` : ''}. Annen maling fra notatene er tatt med.
       </p>
       {missing > 0 && (
         <div className="pm-shopping">
@@ -549,11 +550,11 @@ function FinishDialog({ open, onClose, view, onConfirm }:
       <p>Plan v{view.plan?.version_number} lagres som det som ble brukt.</p>
       {view.open_deviations.length > 0 ? (
         <p className="pm-warn">
-          {view.open_deviations.length} åpne avvik kopieres inn og låses. De vises ikke lenger i malevisningen for denne planversjonen etterpå
+          {view.open_deviations.length} {view.open_deviations.length === 1 ? 'notat lagres' : 'notater lagres'} med og låses. De vises ikke lenger i malevisningen for denne planversjonen etterpå
           {s.grouping === 'group' && left - q > 0 ? `, heller ikke for de ${left - q} figurene som gjenstår` : ''}.
         </p>
       ) : (
-        <p className="small muted">Ingen avvik er registrert.</p>
+        <p className="small muted">Ingen notater.</p>
       )}
     </Dialog>
   );
@@ -568,24 +569,18 @@ function DeviationDialog({ element, step, products, onClose, onSave, onCreatePro
   onCreateProduct: (name: string, manufacturer: string | null) => Promise<Id | undefined>;
 }) {
   const stepMaterials = step ? step.materials.filter((m) => !m.swapped_to) : [];
-  const kinds: { value: DeviationKind; label: string }[] = step
-    ? [
-        ...(stepMaterials.length ? [{ value: 'swap_product' as const, label: 'Bytt maling' }] : []),
-        { value: 'change_instruction', label: 'Endre instruks' },
-        { value: 'note', label: 'Merknad' },
-      ]
-    : [{ value: 'extra_step', label: 'Ekstra steg' }, { value: 'note', label: 'Merknad' }];
-  const [kind, setKind] = useState<DeviationKind>(kinds[0]!.value);
+  // A note about what you did differently; a different paint is the one kind kept apart, so it can be baked into the plan.
+  const kinds: { value: DeviationKind; label: string }[] = [
+    { value: 'note', label: 'Notat' },
+    ...(stepMaterials.length ? [{ value: 'swap_product' as const, label: 'Annen maling' }] : []),
+  ];
+  const [kind, setKind] = useState<DeviationKind>('note');
   const [from, setFrom] = useState<Id>(stepMaterials[0]?.product.id ?? '');
   const [to, setTo] = useState<Id>('');
-  const [text, setText] = useState(kind === 'change_instruction' ? step?.step.instruction ?? '' : '');
+  const [text, setText] = useState('');
   const [query, setQuery] = useState('');
   const [newName, setNewName] = useState('');
   const [newMaker, setNewMaker] = useState('');
-
-  useEffect(() => {
-    setText(kind === 'change_instruction' ? step?.step.instruction ?? '' : '');
-  }, [kind, step]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -595,7 +590,7 @@ function DeviationDialog({ element, step, products, onClose, onSave, onCreatePro
       .slice(0, 30);
   }, [products, query, from]);
 
-  const title = step ? `Avvik i steg ${step.step.position + 1} · ${element.element.name}` : `Avvik · ${element.element.name}`;
+  const title = step ? `Notat til steg ${step.step.position + 1} · ${element.element.name}` : `Notat · ${element.element.name}`;
 
   return (
     <Dialog
@@ -609,11 +604,11 @@ function DeviationDialog({ element, step, products, onClose, onSave, onCreatePro
           variant="primary"
           disabled={kind === 'swap_product' ? !to : !text.trim()}
           onClick={() => onSave(kind, kind === 'swap_product' ? { from_product_id: from, to_product_id: to } : { text }, step?.step.id ?? null)}
-        >Lagre avvik</Button>
+        >Lagre notatet</Button>
       </>}
     >
-      <p className="small muted">Avviket gjelder bare denne planversjonen for denne miniatyren. Oppskrifter og andre figurer endres ikke.</p>
-      <Segmented label="Type avvik" value={kind} onChange={setKind} options={kinds} />
+      <p className="small muted">Hva gjorde du annerledes, og hva lærte du? Notatet gjelder denne planen for denne miniatyren, og du ser det når neste versjon av planen lages.</p>
+      {kinds.length > 1 && <Segmented label="Type notat" value={kind} onChange={setKind} options={kinds} />}
 
       {kind === 'swap_product' ? (
         <>
@@ -652,7 +647,7 @@ function DeviationDialog({ element, step, products, onClose, onSave, onCreatePro
           </details>
         </>
       ) : (
-        <Field label={kind === 'change_instruction' ? 'Ny instruks' : kind === 'extra_step' ? 'Hva gjorde du?' : 'Merknad'}>
+        <Field label="Notat">
           {(id) => <textarea id={id} value={text} onChange={(e) => setText(e.target.value)} autoFocus />}
         </Field>
       )}

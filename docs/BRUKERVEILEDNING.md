@@ -51,6 +51,18 @@ En plan er *maleklar* når du er trygg på at du kan følge den uten nye vurderi
 - Handlelisten tar bare med malinger fra maleklare planer. Brikken viser prikk (maleklar) først når planen er maleklar.
 - Planer som var godkjent før 6. desember 2026, er maleklare.
 
+## Notater ved malepulten
+
+Ved malepulten (Painting Mode) er valgene tatt. Gjør du noe annerledes enn planen, skriver du et notat i stedet for å endre planen ([prinsipp 5](PRINSIPPER.md)).
+
+- **«Notat»** under hvert steg åpner et notat til steget. Skriv hva du gjorde annerledes, og hva du lærte.
+- Har steget malinger, kan du velge **«Annen maling»** i stedet: velg malingen du byttet ut, og den du brukte. Planen viser da den nye malingen ved steget, med den gamle overstreket.
+- **«Notat for delen»** nederst skriver et notat til hele delen.
+- Notatene står ved steget og på delens flis («2 notater»). «Fjern» sletter et notat.
+- Notatene gjelder bare denne planen for denne miniatyren. Når neste versjon lages, velger du hvilke som skal bli en del av planen (se «Notater fra malepulten» under Maleplan). Agenten ser dem også når den lager en ny versjon.
+- Når du markerer figuren ferdig, lagres notatene med ferdigstillingen og låses.
+- Notater fra før 6. desember 2026 (byttet maling, endret instruks, ekstra steg og merknad) står som før, med sin egen merkelapp.
+
 ## Miniatyrverkstedet
 
 Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for miniatyren, som bruker hele skjermen:
@@ -71,18 +83,18 @@ Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for mini
     - Et forslag har en statuslinje øverst med «Ta i bruk», «Rediger alt» og «Forkast». For en ny versjon står det hva som er endret, nye og endrede steg er markert, og du kan bytte til den gjeldende versjonen.
     - Du redigerer ett steg om gangen med «Rediger» (vises når du holder over steget), eller alt med «Rediger alt». Navn, flytting og sletting av deler ligger i «⋯»-menyen.
     - Paletten fra forslaget legges i Palett-fanen når du tar forslaget i bruk, og redigeres der.
-    - Uten forslag vises den gjeldende planen, med «Maleklar» eller «Under arbeid», versjonsnummer og antall åpne avvik.
+    - Uten forslag vises den gjeldende planen, med «Maleklar» eller «Under arbeid», versjonsnummer og antall notater fra malepulten.
     - **«Rediger planen»** gjør den gjeldende planen om til et utkast du redigerer på samme måte som et forslag. «Lagre under arbeid» og «Lagre som maleklar» lagrer en ny versjon. Den forrige versjonen blir liggende uendret. «Avbryt» lagrer ingenting. Har planen fått en ny versjon mens du redigerte, kan du ikke lagre.
     - **«Skriv planen selv»** står ved siden av «Lag maleplan med AI» når miniatyren ikke har noen plan. Malingene velger du fra katalogen.
-    - **Åpne avvik:** Har du endret noe i Painting Mode (byttet maling, endret instruks, ekstra steg, merknad), ser du avvikene øverst før en ny versjon lagres, både når du redigerer selv og når du tar i bruk et forslag fra agenten. Kryss av for dem som skal bli en del av planen. Et byttet produkt byttes i steget, en endret instruks erstatter teksten, et ekstra steg legges til etter steget, og en merknad skrives på slutten av steget. Du ser det i utkastet og kan rette det. Fjerner du haken før du har endret noe annet, blir utkastet som før. Finner Paintrest ikke steget, står det, og du skriver det inn selv.
-    - Avvikene du ikke krysser av for, følger med til den nye versjonen. Avkrysninger («Delen er ferdig») og gruppetall følger med for delene som finnes i begge versjonene. En del du har gitt nytt navn i «Rediger planen», er fortsatt samme del.
-    - Hører et avvik til en del som ikke finnes i den nye versjonen, står det i Painting Mode under «Avvik for hele planen».
-    - Ferdigstillinger («Marker ferdig») og avvikene som ble lagret med dem, endres aldri.
+    - **Notater fra malepulten:** Har du skrevet notater i Painting Mode, ser du dem øverst før en ny versjon lagres, både når du redigerer selv og når du tar i bruk et forslag fra agenten. Kryss av for dem som skal bli en del av planen. Et byttet produkt byttes i steget, en endret instruks erstatter teksten, et ekstra steg legges til etter steget, og en merknad skrives på slutten av steget. Du ser det i utkastet og kan rette det. Fjerner du haken før du har endret noe annet, blir utkastet som før. Finner Paintrest ikke steget, står det, og du skriver det inn selv.
+    - Notatene du ikke krysser av for, følger med til den nye versjonen. Avkrysninger («Delen er ferdig») og gruppetall følger med for delene som finnes i begge versjonene. En del du har gitt nytt navn i «Rediger planen», er fortsatt samme del.
+    - Hører et notat til en del som ikke finnes i den nye versjonen, står det i Painting Mode under «Notater for hele planen».
+    - Ferdigstillinger («Marker ferdig») og notatene som ble lagret med dem, endres aldri.
     - **Dra og slipp:** Når du redigerer planen, eller et forslag, har hver del og hvert steg et håndtak (⠿). Dra en del eller et steg til der den skal stå. Et steg kan også dras til en annen del. Over planen står malingene fra paletten (eller de planen bruker, hvis paletten er tom). Dra en maling til et steg for å legge den inn. Rollen tas fra paletten når den sier det, for eksempel «skygge». På iPad trykker du på malingen og så «+ Navn» på steget. Steg flyttes med pilene i «Rediger alt» eller med «Flytt opp» og «Flytt ned» når du redigerer steget. En del uten steg tas ikke med når du lagrer.
     - **Bilde per steg:** Når du redigerer et steg, står miniatyrens bilder under «Slik ser det ut». Trykk på ett for å vise hvordan steget ser ut når det er riktig, og trykk igjen for å fjerne det. Et steg har høyst ett bilde. Bildene er de du har valgt på Bilder-fanen, så legg til bildet der først. Planen viser bildet ved steget, og i Painting Mode forstørres det når du trykker. Bildet følger steget til neste versjon. Fjerner du bildet fra miniatyren, står det fortsatt i steget. Er bildet slettet fra appen, faller det bort.
     - **Teknikk og oppskrift i et steg:** Når du redigerer et steg, kan du velge en teknikk og en oppskrift fra biblioteket. Steget viser dem med lenke til biblioteket. I Painting Mode lenker steget til verkstedguiden for teknikken og til oppskriften. ← i verkstedguiden tar deg tilbake til Painting Mode. Lager agenten en ny versjon, beholder steg den ikke skriver om, teknikken og oppskriften sin.
     - **«Planen virker ikke»** står i toppfeltet i Painting Mode. Skriv hva som er galt, og velg hvilken del det gjelder (den delen du har åpen, er valgt). Velg så «Malinger jeg har» eller «Beste valg». Agenten lager et forslag til en ny versjon av akkurat denne planen og bygger på bildene av miniatyren (illustrasjonen først, høyst fire).
-    - Mens agenten jobber, og når forslaget venter, står det øverst i planen i Painting Mode, med en lenke til Maleplan. Du maler videre etter den gjeldende versjonen. Forslaget ser du og tar i bruk i verkstedet, der du også velger hvilke avvik som skal bakes inn. Painting Mode viser ikke selve forslaget.
+    - Mens agenten jobber, og når forslaget venter, står det øverst i planen i Painting Mode, med en lenke til Maleplan. Du maler videre etter den gjeldende versjonen. Forslaget ser du og tar i bruk i verkstedet, der du også velger hvilke notater som skal bakes inn. Painting Mode viser ikke selve forslaget.
   - **Palett:** malingene miniatyren males med, gruppert per del. Du kan legge til malinger, endre rolle og del, og fjerne rader.
 - **Bildekolonnen kan skjules** med ‹ øverst. Da står bare små bilder igjen, og valget huskes. «I planen» vises bare i Maleplan-fanen.
 - **Høyre: agenten.** Den samme kolonnen som i prosjektet (se «Agentkolonnen» under). Bildejakten og maleplanen for miniatyren viser stegene sine der, med «Stopp», og resultatet når de er ferdige. Drar du et bildefunn fra kolonnen inn i verkstedet, legges det på miniatyren.
@@ -114,7 +126,7 @@ Med × skjules kolonnen til en smal stripe. Stripen viser om agenten jobber, og 
 - Agenten leser prosjektet, miniatyrene, maleplanene og malingene dine. Den kan lage nye miniatyrer (`catalog_subject`), endre miniatyrer (`catalog_change`), lage maleplaner (`paint_plan`) og foreslå bilder (`reference_selection`).
 - Agenten kan også foreslå en ny versjon av en godkjent plan (`plan_revision`), uten at du åpner planen for revisjon først (brukerbeslutning 10. november 2026, avvik 27 i [AVVIK.md](AVVIK.md)).
 - Hvert forslag godkjennes for seg i én transaksjon. Maling som ikke finnes i katalogen, må du koble til et produkt eller opprette som ubekreftet før planen kan godkjennes. Er planen endret siden forslaget ble laget, stopper godkjenningen.
-- Inne i prosjektet **endrer agenten direkte** når du skriver i panelet. Den kan lage, endre, dele, slå sammen og slette miniatyrer, og lage maleplaner med malinger som finnes i katalogen. En ny versjon av en plan med åpne avvik venter likevel på deg, slik at du velger hvilke avvik som skal bakes inn. Panelet viser «Agenten endret: …» med **Angre**, som fører hele runden tilbake. Har du endret det samme etterpå, sier angre fra i stedet for å overskrive.
+- Inne i prosjektet **endrer agenten direkte** når du skriver i panelet. Den kan lage, endre, dele, slå sammen og slette miniatyrer, og lage maleplaner med malinger som finnes i katalogen. En ny versjon av en plan med notater fra malepulten venter likevel på deg, slik at du velger hvilke notater som skal bakes inn. Panelet viser «Agenten endret: …» med **Angre**, som fører hele runden tilbake. Har du endret det samme etterpå, sier angre fra i stedet for å overskrive.
 - Bildeutvalg og planer med malinger som ikke finnes i katalogen, venter på deg som forslag. «Godkjenn alle» godkjenner dem som ikke trenger valg.
 - Agenten kan ikke endre noe utenfor prosjektet. Forslag som prøver, avvises før de lagres, og panelet sier hvorfor.
 
@@ -249,7 +261,7 @@ Panelet viser hvert søk og hver side mens agenten jobber, og du kan stoppe den.
 - **Legg til selv:** «Legg til maling». Velg en maling fra samlingen, prioritet og eventuelt et prosjekt. Finnes den ikke i samlingen, legg den inn der først, gjerne som «Har ikke».
 - **Prioritet:** endres på raden, også for malinger fra planene.
 - **Filter per prosjekt:** vises når listen har malinger fra et prosjekt.
-- **Fra Painting Mode:** «Finn fram malingene» viser hvilke malinger du mangler som står på handlelisten. «Legg … på handlelisten» setter resten på listen som «nødvendig» for prosjektet, for eksempel en maling fra et åpent avvik eller til en ferdigmalt miniatyr. «Åpne handlelisten» tar deg dit.
+- **Fra Painting Mode:** «Finn fram malingene» viser hvilke malinger du mangler som står på handlelisten. «Legg … på handlelisten» setter resten på listen som «nødvendig» for prosjektet, for eksempel en annen maling fra et notat eller til en ferdigmalt miniatyr. «Åpne handlelisten» tar deg dit.
 - **«Kjøpt»** setter malingen som din, og tar den av listen. **«Fjern»** finnes bare for malinger du har lagt til selv og som ingen plan trenger.
 
 ## Research til biblioteket

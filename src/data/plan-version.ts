@@ -33,7 +33,7 @@ export function writePlanVersion(t: Tables, { subject: s, payload: plan, product
   const prev = s.current_plan_version_id ? t.paint_plan_version[s.current_plan_version_id] : undefined;
   const open = prev ? openDeviations(t, prev.id) : [];
   const unknown = baked.filter((id) => !open.some((d) => d.id === id));
-  if (unknown.length) throw new CommandError('Et av avvikene du valgte, er ikke åpent på gjeldende versjon lenger');
+  if (unknown.length) throw new CommandError('Et av notatene du valgte, er ikke åpent på gjeldende versjon lenger');
 
   // Matched against the earlier version before anything is written.
   const match = matchVersion(t, prev?.id ?? null, plan);

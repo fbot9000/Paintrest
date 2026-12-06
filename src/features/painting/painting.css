@@ -87,7 +87,8 @@
 .pm-swap { display: grid; gap: 2px; }
 .pm-mix { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-sm); }
 
-.pm-dev { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pm-dev { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--info-soft); border-left: 3px solid var(--fore); border-radius: var(--r-sm); }
+.pm-dev-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--fore); }
 .pm-dev.compact { font-size: 14px; }
 .pm-dev-link { justify-self: start; min-height: 36px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: underline; font-size: 14px; }
 

@@ -35,14 +35,14 @@ export function DeviationChoice({ t, deviations, bakes, onToggle, draft }: {
   if (!deviations.length) return null;
   const n = deviations.length - bakes.length;
   return (
-    <div className="plan-devs" role="region" aria-label="Åpne avvik">
+    <div className="plan-devs" role="region" aria-label="Notater fra malepulten">
       <div className="plan-missing-head">
-        <strong>Åpne avvik fra Painting Mode</strong>
+        <strong>Notater fra malepulten</strong>
         <span className="small muted">
-          {bakes.length ? `${bakes.length} bakt inn` : 'Ingen bakt inn'}{n ? ` · ${n} følger med som avvik` : ''}
+          {bakes.length ? `${bakes.length} bakt inn` : 'Ingen bakt inn'}{n ? ` · ${n} følger med som ${n === 1 ? 'notat' : 'notater'}` : ''}
         </span>
       </div>
-      <p className="small muted">Kryss av for det som skal bli en del av planen. Resten følger med til den nye versjonen som avvik.</p>
+      <p className="small muted">Kryss av for det som skal bli en del av planen. Resten følger med til den nye versjonen som notater.</p>
       <ul>
         {deviations.map((d) => {
           const bake = bakes.find((b) => b.id === d.id);

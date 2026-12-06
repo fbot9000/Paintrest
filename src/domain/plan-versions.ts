@@ -169,13 +169,13 @@ export function bakeDeviation(t: Tables, prev_version_id: Id, payload: PaintPlan
   } else {
     const target = step ?? el.steps[el.steps.length - 1];
     if (!target) return { payload, applied: false };
-    target.instruction = `${target.instruction.trim()}${target.instruction.trim() ? ' ' : ''}Merknad: ${text}`;
+    target.instruction = `${target.instruction.trim()}${target.instruction.trim() ? ' ' : ''}Notat: ${text}`;
   }
   return { payload: next, applied: true };
 }
 
 const KIND_LABEL: Record<LocalDeviation['kind'], string> = {
-  swap_product: 'Byttet maling', change_instruction: 'Endret instruks', extra_step: 'Ekstra steg', note: 'Merknad',
+  swap_product: 'Annen maling', change_instruction: 'Endret instruks', extra_step: 'Ekstra steg', note: 'Notat',
 };
 
 /** What the deviation says, without its kind: «Abaddon Black → Corax White», or the text. */
@@ -188,7 +188,7 @@ export function deviationBody(t: Tables, d: LocalDeviation): string {
   return d.payload.text ?? '';
 }
 
-/** One line for a deviation, e.g. «Byttet maling: Abaddon Black → Corax White». */
+/** One line for a note from the painting desk (a deviation), e.g. «Annen maling: Abaddon Black → Corax White». */
 export function describeDeviation(t: Tables, d: LocalDeviation): string {
   return `${KIND_LABEL[d.kind]}: ${deviationBody(t, d)}`;
 }

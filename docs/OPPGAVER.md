@@ -70,7 +70,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
   3. De valgte bildene som tavle på Bilder-fanen
   4. Maleklar i stedet for godkjent. Ferdig 6. desember. Dataene endres ikke: en godkjent plan er maleklar (se AVVIK.md)
   5. Bilde per steg. Ferdig 6. desember
-  6. Notat ved malepulten i stedet for «Rediger» (endrer data: prøves på en kopi først)
+  6. Notat ved malepulten i stedet for «Rediger». Ferdig 6. desember. Dataene endres ikke: avvikene vises som notater (se AVVIK.md)
   7. Hele kjernen prøvd på Macen med en kopi av dine data
 - **Ferdig når:** du kan lage en plan, avgjøre at den er maleklar og følge den på iPad ved malepulten, og det er prøvd på Macen med ekte data.
 

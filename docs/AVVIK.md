@@ -267,6 +267,11 @@ Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 
     - Et steg har høyst ett bilde, og det velges blant miniatyrens bilder. Du kan ikke laste opp et bilde rett i steget.
     - Agenten velger ikke bilder. Et steg den beholder, får bildet fra forrige versjon, som teknikken og oppskriften.
     - Et bilde som er slettet fra appen, faller bort når en ny versjon lagres. Lagringen stopper ikke.
+- **Notat ved malepulten** (R-7, [beslutningen](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)) lagres i `local_deviation`, som før. Dataene endres ikke, og ingen avvik går tapt: de gamle vises som notater med sin egen merkelapp («Endret instruks», «Ekstra steg»). Antatt av agenten:
+    - Et nytt notat er tekst («Notat») eller «Annen maling». «Endre instruks» og «Ekstra steg» kan ikke velges lenger. Det du ville skrevet der, skrives som et notat.
+    - «Annen maling» er beholdt fordi planen kan vise den nye malingen ved steget, og fordi den kan bakes rett inn i neste versjon.
+    - Et notat som bakes inn, skrives på slutten av steget som «Notat: …» (før «Merknad: …»).
+    - I koden heter det fortsatt «deviation».
 - **Fargene AI-en foreslår er anslag.** De vises med «≈» i samlingen og merkes som gjettet i importen. De er ikke sjekket mot produsentens farger.
 - **Skrift:** DM Serif Display, DM Sans og DM Mono, lastet fra Google Fonts. Valget er gjort ut fra skjermbildene i Figma og ikke kontrollert mot filen.
 

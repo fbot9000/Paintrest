@@ -870,9 +870,9 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
 
     async deleteDeviation(deviation_id) {
       tx((t, ws) => {
-        const d = must(t.local_deviation[deviation_id], 'Avviket');
+        const d = must(t.local_deviation[deviation_id], 'Notatet');
         // skjema §6: a sealed deviation is history and cannot change.
-        if (d.sealed_at) throw new CommandError('Avviket er med i en ferdigstilling og kan ikke endres');
+        if (d.sealed_at) throw new CommandError('Notatet er lagret med en ferdigstilling og kan ikke endres');
         delete t.local_deviation[deviation_id];
         record(t, ws, { target_type: 'local_deviation', target_id: deviation_id, action: 'delete' });
       });

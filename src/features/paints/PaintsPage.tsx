@@ -251,7 +251,7 @@ function PurgeDialog({ ids, onClose }: { ids: Id[]; onClose: () => void }) {
             {info.usage.recipes.length > 0 && <li>{info.usage.recipes.length === 1 ? 'oppskriften' : 'oppskriftene'} {list(info.usage.recipes)}</li>}
             {info.usage.palettes.length > 0 && <li>paletten for {list(info.usage.palettes)}</li>}
           </ul>
-          <p className="small muted">Stegene og oppskriftene blir stående med teksten sin, bare uten {n === 1 ? 'denne malingen' : 'disse malingene'}. Avvik som allerede er lagret som ferdigmalt, blir stående som historikk.</p>
+          <p className="small muted">Stegene og oppskriftene blir stående med teksten sin, bare uten {n === 1 ? 'denne malingen' : 'disse malingene'}. Notater som allerede er lagret med en ferdigmalt figur, blir stående som historikk.</p>
         </div>
       ) : <p>{n === 1 ? 'Malingen' : 'Malingene'} brukes ikke i noen plan, oppskrift eller palett.</p>}
       <p className="small muted">

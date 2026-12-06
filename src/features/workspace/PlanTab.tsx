@@ -298,7 +298,7 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
           <div className="pd-plan-head">
             <span className="pd-ready">
               <span className={`pd-ready-mark ${ready ? 'on' : ''}`}>{ready ? 'Maleklar' : 'Under arbeid'}</span>
-              <span className="small muted">Versjon {current.plan?.version_number}{data.deviations.length ? ` · ${data.deviations.length} ${data.deviations.length === 1 ? 'åpent avvik' : 'åpne avvik'}` : ''}</span>
+              <span className="small muted">Versjon {current.plan?.version_number}{data.deviations.length ? ` · ${data.deviations.length} ${data.deviations.length === 1 ? 'notat' : 'notater'} fra malepulten` : ''}</span>
             </span>
             {ready
               ? <button type="button" className="link small" disabled={!!busy} onClick={() => markReady(false)}>Ikke maleklar likevel</button>
