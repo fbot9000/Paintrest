@@ -77,6 +77,7 @@ Revisjonen, del 4.3–4.5. Ingen steg endrer det brukeren ser. Der testene mangl
 | 2 | Én skrivevei per ting, og én regel for å kjenne igjen en maling. **Ferdig 6. desember:** `src/data/rows.ts` og `matchProduct` bygd på `findProduct` |
 | 3 | Agenten som én modul, med ett oppdrag per fil. **Ferdig 6. desember:** `server/research-agent.ts` er delt i `server/agent/` med `missions/`, og instruksene er uendret. I nettleseren står kjøringene, start, resultat og agentkolonnen i `src/agent/`. Et nytt oppdrag krever fortsatt endringer i flere enn tre filer (se ARKITEKTUR.md) |
 | 4 | Lagdelingen, en test som sjekker importene, og felles komponenter og CSS. **Ferdig 6. desember:** `server/layers.test.ts`, lagene i ARKITEKTUR.md, og Chip, SearchBox og CSS-en for filtre og søk i `src/ui/`. To kriterier for koden er ikke oppfylt: seks filer er over 600 linjer, og et nytt oppdrag krever fem filer |
+| 5 | De to kriteriene for koden som står igjen etter steg 4. Løkka og instruksene på serveren får ingen kode for enkeltoppdrag: hvert oppdrag sier selv hvilke instrukser det har, hvor mange steg det får, hva som sjekkes og hvordan svaret avsluttes. Målet er at et nytt oppdrag krever endringer i høyst tre filer. Deretter deles de seks filene over 600 linjer etter område, uten at koden endres: `research-commands.ts`, `domain/agent.ts`, `local-commands.ts`, `domain/paints.ts`, `PaintingMode.tsx` og `AgentPanel.tsx`. Oppdragene og filene pushes hver for seg. Lagt til 6. desember etter avtale med deg |
 
 ## Avklaringer
 
