@@ -11,7 +11,7 @@
  *   origin `plan`. It only shows while the plans still need the paint.
  */
 import type { Id, Ownership, PaintProduct, ShoppingNeed, ShoppingPriority, Tables } from './types';
-import { ownershipOf, physicalStatus } from './views';
+import { isPlanReady, ownershipOf, physicalStatus } from './views';
 
 export const SHOPPING_PRIORITIES: ShoppingPriority[] = ['necessary', 'recommended', 'wishlist'];
 
@@ -39,13 +39,13 @@ export function projectName(t: Tables, project_id: Id): string {
   return (p && t.game[p.game_id]?.primary_name) || 'Prosjekt uten navn';
 }
 
-/** Paint id → the miniatures whose current, approved plan uses it (not painted, not hidden). */
+/** Paint id → the miniatures whose current plan is maleklar and uses it (not painted, not hidden). */
 export function planNeeds(t: Tables): Map<Id, ShoppingRow['plans']> {
   const versionOf = new Map<Id, { subject_id: Id; name: string; project_id: Id }>();
   for (const s of Object.values(t.miniature_subject)) {
     if (s.deleted_at || !s.current_plan_version_id) continue;
     const v = t.paint_plan_version[s.current_plan_version_id];
-    if (!v || v.state !== 'approved') continue;
+    if (!v || !isPlanReady(s)) continue;
     const p = t.project[s.project_id];
     if (!p || p.deleted_at) continue;
     if (physicalStatus(t, s) === 'finished') continue;

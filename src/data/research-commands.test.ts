@@ -100,7 +100,8 @@ describe('godkjenning (skjema §8)', () => {
     await research.approveProposal(w.id);
     const t = store.getTables();
     const s = subject('The Ancient One');
-    expect(s.plan_state).toBe('approved');
+    // Under arbeid until the user marks it maleklar (beslutning 6.12.2026).
+    expect(s.plan_state).toBe('draft');
     expect(t.paint_plan_version[s.current_plan_version_id!]!.origin).toBe('proposal');
     expect(Object.values(t.change_record).some((r) => r.initiated_by === 'agent' && r.proposal_id === w.id)).toBe(true);
     expect(t.research_proposal[w.id]!.decision).toBe('approved');

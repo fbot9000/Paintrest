@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 5. desember 2026, etter O-22 (samlemappe for koden og dataene).
+**Sist oppdatert:** 6. desember 2026, etter R-7 steg 4 (maleklar).
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 
@@ -10,7 +10,7 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 
 | Sjekk | Resultat |
 |---|---|
-| `npm test` | 260 tester i 22 filer går gjennom |
+| `npm test` | 268 tester i 23 filer går gjennom |
 | `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 417 kB (124 kB gzip), og sidene lastes når de åpnes (O-10) |
 | Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Antakelser» i [AVVIK.md](AVVIK.md) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |
@@ -25,8 +25,8 @@ Bitene kommer fra byggeplanen den første økta laget 9. november (README i «Pr
 | 1 Prosjekter og spill | Nytt prosjekt med en gang («Nytt spill N»), endring av navn, år, utgiver, nettside og illustrasjon, «Finn bilde og fakta med AI», utvidelser med kobling og løsning, simulert BGG-kobling, sletting og gjenoppretting | Ekte BGG-oppslag |
 | 2 Miniatyrer (delvis) | Galleri med brikker for hvor hver figur står (R-7), filtre (blant annet grunnspill og «Under maling»), legge til, redigere og slette | Byggeplanen fra 9. november sier ikke hva som gjenstår |
 | 3 Palett (delvis) | Palett-fanen i verkstedet: malingene per miniatyr, gruppert per del, med rolle | Siden «Palett og prosess» for prosjektet er en plassholder |
-| 4 Redigering av maleplanen | «Rediger planen» og «Skriv planen selv» i Maleplan-fanen lagrer en ny versjon. Den forrige blir `superseded` og endres ikke. Før en ny versjon lagres, fra deg eller fra agenten, velger du hvilke åpne avvik som bakes inn. Resten følger med som avvik. Avkrysninger og gruppetall følger med for delene som finnes i begge versjonene (O-1). Prøvd i nettleseren. Deler og steg dras til ny plass, og malinger fra paletten dras inn i et steg, eller trykkes inn på iPad (O-19) | – |
-| 5 Painting Mode | iPad liggende: referanser på 1/3 og plan på 2/3. Felles operasjoner og deler, steg, materialer med eierstatus, blandinger, «Finn fram malingene», avvik, delen ferdig, gruppeteller, «Marker ferdig» og historikk. Avvik fra en del som er fjernet i en ny versjon, står under «Avvik for hele planen». «Planen virker ikke» ber agenten om en ny versjon, som du godkjenner i verkstedet (O-13). Prøvd i nettleseren mot en simulert modell | – |
+| 4 Redigering av maleplanen | «Rediger planen» og «Skriv planen selv» i Maleplan-fanen lagrer en ny versjon, under arbeid eller maleklar. «Merk som maleklar» og «Ikke maleklar likevel» på den gjeldende planen (R-7). Planer som var godkjent, er maleklare uten at dataene er endret. Den forrige blir `superseded` og endres ikke. Før en ny versjon lagres, fra deg eller fra agenten, velger du hvilke åpne avvik som bakes inn. Resten følger med som avvik. Avkrysninger og gruppetall følger med for delene som finnes i begge versjonene (O-1). Prøvd i nettleseren. Deler og steg dras til ny plass, og malinger fra paletten dras inn i et steg, eller trykkes inn på iPad (O-19) | – |
+| 5 Painting Mode | iPad liggende: referanser på 1/3 og plan på 2/3. Felles operasjoner og deler, steg, materialer med eierstatus, blandinger, «Finn fram malingene», avvik, delen ferdig, gruppeteller, «Marker ferdig» og historikk. Avvik fra en del som er fjernet i en ny versjon, står under «Avvik for hele planen». «Planen virker ikke» ber agenten om en ny versjon, som du tar i bruk i verkstedet (O-13). En plan under arbeid kan males etter, men Painting Mode sier fra (R-7). Prøvd i nettleseren mot en simulert modell | – |
 | 6 Kilder og bilder (delvis) | «Fordel bilder» i prosjektmenyen, og kildelisten i verkstedet | En egen side for kildene |
 | 7.0–7.7 Bibliotek | Teknikker og oppskrifter, søk og merkelapper, teknikken som artikkel, verkstedguide for iPad, erfaring, erfaring knyttet til en miniatyr (O-7), research med agenten og forbedring av teknikker og oppskrifter. Et plansteg kan bruke en teknikk og en oppskrift, og Painting Mode lenker til verkstedguiden (7.7, O-2). Se [BIT7-KUNNSKAP.md](BIT7-KUNNSKAP.md) | «Bruk i prosjekt» fra biblioteket (7.7 er bygget fra maleplanen) |
 | 8 Simulert agent | Trolig overtatt. Den var planlagt 9. november, før det fantes AI i appen. Nå finnes en ekte agent (raden «Agent og verksted») | – |

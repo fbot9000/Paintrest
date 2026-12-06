@@ -1,6 +1,7 @@
 /**
- * Writes a new approved plan version, from the user's edit or from an agent proposal
- * (O-1, beslutning 24.11.2026). The earlier version becomes superseded; its parts,
+ * Writes a new plan version, from the user's edit or from an agent proposal
+ * (O-1, beslutning 24.11.2026). The new version is under arbeid unless `ready`
+ * says the user marked it maleklar (beslutning 6.12.2026). The earlier version becomes superseded; its parts,
  * steps and paints are not changed. Open deviations are either baked into the new
  * version (closed as «baked») or copied to it (closed as «carried» on the earlier
  * version). Ticks and group counts follow for the parts found in both versions.
@@ -23,10 +24,12 @@ export interface WritePlanInput {
   origin: VersionOrigin;
   /** Open deviations on the current version that the user made part of the new one. */
   baked: Id[];
+  /** The user saved it as maleklar. */
+  ready: boolean;
   record: RecordFn;
 }
 
-export function writePlanVersion(t: Tables, { subject: s, payload: plan, products, origin, baked, record }: WritePlanInput): Id {
+export function writePlanVersion(t: Tables, { subject: s, payload: plan, products, origin, baked, ready, record }: WritePlanInput): Id {
   const prev = s.current_plan_version_id ? t.paint_plan_version[s.current_plan_version_id] : undefined;
   const open = prev ? openDeviations(t, prev.id) : [];
   const unknown = baked.filter((id) => !open.some((d) => d.id === id));
@@ -114,7 +117,7 @@ export function writePlanVersion(t: Tables, { subject: s, payload: plan, product
     prev.state = 'superseded';
   }
   s.current_plan_version_id = pv;
-  s.plan_state = 'approved';
+  s.plan_state = ready ? 'approved' : 'draft';
   record('paint_plan', s.id, 'new_version', prev?.id ?? null, pv);
   return pv;
 }

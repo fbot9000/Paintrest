@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { useCommand, useView } from '../../app/context';
 import type { DeviationKind, Id, LocalDeviation, PaintProduct, Tables } from '../../domain/types';
-import { ownershipOf, paintingView, piecesOf, productList } from '../../domain/views';
+import { isPlanReady, ownershipOf, paintingView, piecesOf, productList } from '../../domain/views';
 import { PieceRow } from '../../ui/Pieces';
 import { shoppingList } from '../../domain/shopping';
 import type { ElementView, MaterialView, PaintingView, StepView } from '../../domain/views';
@@ -95,6 +95,11 @@ export function PaintingMode() {
 
         <section className="pm-plan" aria-label="Maleplan">
           <PlanProblemStatus view={view} />
+          {view.plan && view.elements.length > 0 && !isPlanReady(s) && (
+            <p className="pm-agent" role="status">
+              Planen er under arbeid, ikke maleklar. Du kan male etter den, men valgene er ikke tatt ennå. <Link to={`/p/${view.project.id}/m/${s.id}/maleplan`}>Åpne Maleplan</Link>
+            </p>
+          )}
           {!view.plan || view.elements.length === 0 ? (
             <div className="pm-empty">
               <h2>Planen er tom</h2>

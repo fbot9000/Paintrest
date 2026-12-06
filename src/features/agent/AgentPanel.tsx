@@ -420,7 +420,7 @@ function ReviewDialog({ proposalId, onClose, onDone }: { proposalId: Id; onClose
         <Button variant="ghost" className="push-left" onClick={async () => { await app.research.rejectProposal(p.id); onDone(); }}>Avvis</Button>
         <Button onClick={onClose}>Lukk</Button>
         <Button variant="primary" disabled={busy || unresolved.length > 0 || (!!refsPayload && !picked.length)} onClick={approve}>
-          {busy ? (refsPayload ? 'Henter bilder …' : 'Godkjenner …') : p.result_type === 'plan_revision' ? 'Godkjenn ny versjon' : refsPayload ? `Lagre ${picked.length} bilde${picked.length === 1 ? '' : 'r'}` : 'Godkjenn'}
+          {busy ? (refsPayload ? 'Henter bilder …' : 'Godkjenner …') : p.result_type === 'plan_revision' ? 'Ta i bruk som ny versjon' : refsPayload ? `Lagre ${picked.length} bilde${picked.length === 1 ? '' : 'r'}` : 'Godkjenn'}
         </Button>
       </>}
     >
@@ -492,7 +492,7 @@ function ReviewDialog({ proposalId, onClose, onDone }: { proposalId: Id; onClose
           <SourceList sources={plan.sources ?? []} />
           <div className="review-products">
             <span className="eyebrow">Malinger i planen</span>
-            <p className="small muted">Malinger som ikke finnes i katalogen, må kobles til et produkt eller opprettes som ubekreftet før planen kan godkjennes.</p>
+            <p className="small muted">Malinger som ikke finnes i katalogen, må kobles til et produkt eller opprettes som ubekreftet før planen kan tas i bruk.</p>
             <ul>
               {refs.map((r) => {
                 const key = productKey(r);

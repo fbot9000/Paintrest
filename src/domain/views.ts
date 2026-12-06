@@ -49,11 +49,16 @@ export const STATION_LABEL: Record<Station, string> = { idea: 'Ikke startet', re
 /** The order of the stations along the board. */
 export const STATIONS: readonly Station[] = ['idea', 'ready', 'painting', 'done'];
 
+/** The current plan is maleklar: the user has said so (prinsipp 5). */
+export function isPlanReady(s: MiniatureSubject): boolean {
+  return !!s.current_plan_version_id && s.plan_state === 'approved';
+}
+
 export function stationOf(t: Tables, s: MiniatureSubject): Station {
   const p = physicalStatus(t, s);
   if (p === 'finished') return 'done';
   if (p === 'in_progress') return 'painting';
-  if (s.plan_state === 'approved') return 'ready';
+  if (isPlanReady(s)) return 'ready';
   return 'idea';
 }
 
@@ -90,7 +95,7 @@ export function projectSummary(t: Tables, project_id: Id): ProjectSummary | unde
     subject_count: subjects.length,
     physical_total: subjects.reduce((n, s) => n + s.physical_count, 0),
     physical_finished: subjects.reduce((n, s) => n + s.finished_count, 0),
-    plans_ready: subjects.filter((s) => s.plan_state === 'approved').length,
+    plans_ready: subjects.filter(isPlanReady).length,
     pieces: subjects.flatMap((s) => piecesOf(t, s)),
     in_progress: subjects.filter((s) => physicalStatus(t, s) === 'in_progress').length,
     cover_file_id: game.cover_file_id,

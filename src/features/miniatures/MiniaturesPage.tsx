@@ -5,7 +5,7 @@ import { useApp, useCommand, useView } from '../../app/context';
 import type { SubjectPatch } from '../../domain/commands';
 import type { Expansion, Grouping, Id, MiniatureSubject, Tables } from '../../domain/types';
 import type { ReferenceSelectionPayload } from '../../domain/agent';
-import { STATION_LABEL, assetFileId, attachedExpansions, deletedSubjects, liveSubjects, physicalStatus, piecesOf, stationOf } from '../../domain/views';
+import { STATION_LABEL, assetFileId, isPlanReady, attachedExpansions, deletedSubjects, liveSubjects, physicalStatus, piecesOf, stationOf } from '../../domain/views';
 import type { PhysicalStatus, Station } from '../../domain/views';
 import { Button, Dialog, ErrorNote, Field, FileImage, ImagePicker, Segmented, Stepper } from '../../ui/components';
 import { useRuns } from '../../app/runs';
@@ -140,7 +140,7 @@ export function MiniaturesPage() {
               onReview={() => startReview(s.id)}
               onAgent={() => navigate(`/p/${projectId}/m/${s.id}/maleplan`)}
               // Without a plan there is nothing to paint yet: the plan is made in the workshop.
-              onPaint={() => navigate(s.current_plan_version_id ? `/male/${s.id}` : `/p/${projectId}/m/${s.id}/maleplan`)}
+              onPaint={() => navigate(isPlanReady(s) ? `/male/${s.id}` : `/p/${projectId}/m/${s.id}/maleplan`)}
             />
           ))}
         </div>
@@ -222,7 +222,7 @@ function MiniCard({ s, status, station, pieces, fileId, expansion, onEdit, onPai
           <span className="small">{STATION_LABEL[station]}</span>
         </div>
         <div className="mini-actions">
-          <Button variant="primary" onClick={onPaint}>{s.current_plan_version_id ? 'Mal' : 'Lag maleplan'}</Button>
+          <Button variant="primary" onClick={onPaint}>{isPlanReady(s) ? 'Mal' : s.current_plan_version_id ? 'Fortsett planen' : 'Lag maleplan'}</Button>
           <Button onClick={onEdit}>Rediger</Button>
         </div>
         <AgentOnly><button type="button" className="mini-agent" onClick={onAgent}>

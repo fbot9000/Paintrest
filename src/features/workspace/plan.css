@@ -125,7 +125,10 @@
 .wsp-help p { margin-top: 6px; max-width: 80ch; }
 
 /* Mindre småtekst */
-.pd-plan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pd-plan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pd-ready { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.pd-ready-mark { font-weight: 600; font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--muted); color: var(--muted); }
+.pd-ready-mark.on { border-style: solid; border-color: var(--fore); background: var(--moss); color: var(--ink); }
 .pd-summary-row { display: flex; gap: 10px; align-items: flex-start; }
 .pd-hover { opacity: 0; transition: opacity .1s; flex-shrink: 0; }
 .pd-summary-row:hover .pd-hover, .pd-hover:focus { opacity: 1; }

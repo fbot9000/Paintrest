@@ -1,9 +1,10 @@
 /**
- * Maleplan: the agent's proposal, the approved plan, or the user's own edit of it,
+ * Maleplan: the agent's proposal, the current plan, or the user's own edit of it,
  * read as text. A proposal or an edit has a status line on top (what it changes,
  * save, discard); steps open for editing one at a time, or all with «Rediger alt».
  * Before a new version is saved, the open deviations from Painting Mode are shown,
  * and the user chooses which become part of the plan (O-1, beslutning 24.11.2026).
+ * A saved plan is under arbeid until the user says it is maleklar (beslutning 6.12.2026).
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -14,7 +15,7 @@ import { matchProduct } from '../../domain/paints';
 import type { PaintPlanPayload } from '../../domain/agent';
 import { inheritLinks, openDeviations, payloadFromVersion, pendingPlanProposal } from '../../domain/plan-versions';
 import type { Id, LocalDeviation, MiniatureSubject, Tables } from '../../domain/types';
-import { paintingView, subjectPalette } from '../../domain/views';
+import { isPlanReady, paintingView, subjectPalette } from '../../domain/views';
 import { Button, ErrorNote } from '../../ui/components';
 import { startPlan } from './agentRuns';
 import { DeviationChoice, toggleBake } from './DeviationChoice';
@@ -60,7 +61,7 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
   const [draft, setDraft] = useState<PaintPlanPayload | null>(null);
   const [bakes, setBakes] = useState<Bake[]>([]);
   const [choices, setChoices] = useState<Record<string, Id | 'create'>>({});
-  const [busy, setBusy] = useState<null | 'save' | 'approve'>(null);
+  const [busy, setBusy] = useState<null | 'save' | 'approve' | 'ready'>(null);
   const [error, setError] = useState<string | null>(null);
   const [editAll, setEditAll] = useState(false);
   const [editSummary, setEditSummary] = useState(false);
@@ -77,6 +78,17 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
   }, [proposalId, stamp, edit]);
 
   const running = run?.status === 'running';
+  const ready = isPlanReady(s);
+  const markReady = async (on: boolean) => {
+    setBusy('ready'); setError(null);
+    try {
+      await app.cmd.setPlanReady(s.id, on);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(null);
+    }
+  };
   const current = data.current;
   const hasPlan = !!current?.elements.length;
   const currentDoc = useMemo(() => (current && hasPlan ? docFromView(current) : []), [current, hasPlan]);
@@ -137,11 +149,11 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
     }
   };
 
-  const saveEdit = async () => {
+  const saveEdit = async (ready: boolean) => {
     if (!edit || !draft) return;
-    setBusy('approve'); setError(null);
+    setBusy(ready ? 'ready' : 'save'); setError(null);
     try {
-      await app.cmd.savePlanVersion(s.id, { base_version_id: edit.base, payload: draft, baked_deviation_ids: baked });
+      await app.cmd.savePlanVersion(s.id, { base_version_id: edit.base, payload: draft, baked_deviation_ids: baked, ready });
       setEdit(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -203,9 +215,13 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
               {edit ? (
                 <>
                   <Button variant="ghost" disabled={!!busy} onClick={() => setEdit(null)}>Avbryt</Button>
-                  <Button variant="primary" disabled={!!busy || stale || unresolved.length > 0} onClick={saveEdit}
-                    title={stale ? 'Planen har fått en ny versjon mens du redigerte' : undefined}>
-                    {busy ? 'Lagrer …' : hasPlan ? `Lagre som versjon ${nextVersion}` : 'Lagre planen'}
+                  <Button disabled={!!busy || stale || unresolved.length > 0} onClick={() => saveEdit(false)}
+                    title={stale ? 'Planen har fått en ny versjon mens du redigerte' : 'Lagres under arbeid. Du merker den maleklar når du er trygg på den.'}>
+                    {busy === 'save' ? 'Lagrer …' : 'Lagre under arbeid'}
+                  </Button>
+                  <Button variant="primary" disabled={!!busy || stale || unresolved.length > 0} onClick={() => saveEdit(true)}
+                    title={stale ? 'Planen har fått en ny versjon mens du redigerte' : 'Du er trygg på at du kan følge planen uten nye vurderinger.'}>
+                    {busy === 'ready' ? 'Lagrer …' : 'Lagre som maleklar'}
                   </Button>
                 </>
               ) : (
@@ -213,8 +229,8 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
                   {startButtons('Lag på nytt:', 'ghost', !!busy || running)}
                   <Button variant="ghost" disabled={!!busy} onClick={() => app.research.rejectProposal(proposal!.id)}>Forkast</Button>
                   <Button variant="primary" disabled={!!busy || unresolved.length > 0} onClick={() => act('approve')}
-                    title={unresolved.length ? 'Velg produkt for de ukjente malingene først' : undefined}>
-                    {busy === 'approve' ? 'Godkjenner …' : 'Godkjenn'}
+                    title={unresolved.length ? 'Velg produkt for de ukjente malingene først' : 'Planen lagres under arbeid. Du merker den maleklar når du er trygg på den.'}>
+                    {busy === 'approve' ? 'Tar i bruk …' : 'Ta i bruk'}
                   </Button>
                 </>
               )}
@@ -279,7 +295,14 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
       ) : hasPlan && current ? (
         <>
           <div className="pd-plan-head">
-            <span className="small muted">Versjon {current.plan?.version_number}{data.deviations.length ? ` · ${data.deviations.length} ${data.deviations.length === 1 ? 'åpent avvik' : 'åpne avvik'}` : ''}</span>
+            <span className="pd-ready">
+              <span className={`pd-ready-mark ${ready ? 'on' : ''}`}>{ready ? 'Maleklar' : 'Under arbeid'}</span>
+              <span className="small muted">Versjon {current.plan?.version_number}{data.deviations.length ? ` · ${data.deviations.length} ${data.deviations.length === 1 ? 'åpent avvik' : 'åpne avvik'}` : ''}</span>
+            </span>
+            {ready
+              ? <button type="button" className="link small" disabled={!!busy} onClick={() => markReady(false)}>Ikke maleklar likevel</button>
+              : <Button variant="primary" disabled={!!busy || running} onClick={() => markReady(true)}
+                  title="Du er trygg på at du kan følge planen uten nye vurderinger. Det kreves ikke at alt er fylt ut.">Merk som maleklar</Button>}
             <Button variant="secondary" onClick={startEdit} disabled={running}>Rediger planen</Button>
             {running ? <span className="small muted">Agenten jobber …</span> : startButtons('Ny versjon med AI:', 'secondary', false)}
           </div>

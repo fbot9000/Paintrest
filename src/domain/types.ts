@@ -171,6 +171,11 @@ export interface ProjectExpansion {
 }
 
 export type Grouping = 'single' | 'group';
+/**
+ * Where the miniature's current plan version stands (beslutning 6. desember 2026).
+ * 'draft': under arbeid. 'approved': maleklar, which the user decides
+ * (prinsipp 5). The stored value keeps its old name.
+ */
 export type PlanState = 'none' | 'draft' | 'approved';
 export type Basis = 'documented' | 'inferred' | null;
 
@@ -230,6 +235,7 @@ export interface PaletteEntrySubject {
 
 // ---------- Maleplan ----------
 
+/** 'approved' is the current version; maleklar is on the miniature (PlanState). */
 export type VersionState = 'approved' | 'superseded';
 export type VersionOrigin = 'user' | 'proposal';
 

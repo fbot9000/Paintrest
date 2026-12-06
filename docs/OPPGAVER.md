@@ -68,7 +68,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
   1. Én bryter for agentlaget (agentkolonnen, AI-knappene og «Fordel bilder»), og bare «Lagret» i toppen
   2. Brikker i stedet for tellere, fremdriftsstolper og statusmerker
   3. De valgte bildene som tavle på Bilder-fanen
-  4. Maleklar i stedet for godkjent (endrer data: prøves på en kopi først)
+  4. Maleklar i stedet for godkjent. Ferdig 6. desember. Dataene endres ikke: en godkjent plan er maleklar (se AVVIK.md)
   5. Bilde per steg
   6. Notat ved malepulten i stedet for «Rediger» (endrer data: prøves på en kopi først)
   7. Hele kjernen prøvd på Macen med en kopi av dine data

@@ -160,7 +160,7 @@ export function WaitingForYou({ projectId }: { projectId: Id }) {
         <div key={x.subject_id} className="aw-item">
           <div className="aw-line">
             <span><strong>{x.revision ? 'Ny versjon av maleplanen' : 'Maleplan'}</strong> for {x.name}</span>
-            <Link className="aw-act" to={`/p/${projectId}/m/${x.subject_id}/maleplan`}>Se og godkjenn</Link>
+            <Link className="aw-act" to={`/p/${projectId}/m/${x.subject_id}/maleplan`}>Se forslaget</Link>
           </div>
         </div>
       ))}

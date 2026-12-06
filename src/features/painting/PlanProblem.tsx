@@ -24,14 +24,14 @@ export function PlanProblemStatus({ view }: { view: PaintingView }) {
   if (run?.status === 'running') {
     return (
       <p className="pm-agent" role="status">
-        Agenten lager et forslag til en ny versjon. Du maler videre etter versjon {version} til du har godkjent det.
+        Agenten lager et forslag til en ny versjon. Du maler videre etter versjon {version} til du har tatt det i bruk.
       </p>
     );
   }
   if (proposal) {
     return (
       <p className="pm-agent" role="status">
-        {version ? `Et forslag til versjon ${version + 1} venter.` : 'Et forslag til maleplan venter.'} Du ser det og godkjenner det i verkstedet. <Link to={href}>Åpne Maleplan</Link>
+        {version ? `Et forslag til versjon ${version + 1} venter.` : 'Et forslag til maleplan venter.'} Du ser på det i verkstedet. <Link to={href}>Åpne Maleplan</Link>
       </p>
     );
   }
@@ -69,7 +69,7 @@ export function PlanProblemDialog({ view, part, onClose }: { view: PaintingView;
       </>}
     >
       <p className="small muted">
-        Agenten lager et forslag til en ny versjon av denne planen. Du maler videre etter versjon {view.plan?.version_number} til du har sett forslaget og godkjent det i verkstedet. Da velger du også hvilke av avvikene dine som skal bli en del av planen. Det du har krysset av, følger med.
+        Agenten lager et forslag til en ny versjon av denne planen. Du maler videre etter versjon {view.plan?.version_number} til du har sett forslaget og tatt det i bruk i verkstedet. Da velger du også hvilke av avvikene dine som skal bli en del av planen. Det du har krysset av, følger med.
       </p>
       <Field label="Hva er galt?">
         {(id) => <textarea id={id} value={text} rows={4} autoFocus placeholder="For eksempel: Washen blir flekkete på kappen, og høylyset forsvinner." onChange={(e) => setText(e.target.value)} />}

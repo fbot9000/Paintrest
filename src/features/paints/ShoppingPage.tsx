@@ -46,7 +46,7 @@ export function ShoppingPage() {
           <span className="eyebrow"><Link to="/malinger">Malinger</Link></span>
           <h1>Handleliste</h1>
           <p className="muted">
-            Malinger du ikke har, og som godkjente maleplaner bruker, kommer på listen av seg selv. Du kan også legge til selv.
+            Malinger du ikke har, og som maleklare planer bruker, kommer på listen av seg selv. Du kan også legge til selv.
             «Kjøpt» setter malingen som din.
           </p>
         </div>
@@ -68,7 +68,7 @@ export function ShoppingPage() {
 
       {data.all.length === 0 ? (
         <div className="empty">
-          <p>Handlelisten er tom. Ingen godkjent maleplan bruker en maling du ikke har, og du har ikke lagt til noe selv.</p>
+          <p>Handlelisten er tom. Ingen maleklar plan bruker en maling du ikke har, og du har ikke lagt til noe selv.</p>
         </div>
       ) : (
         <>

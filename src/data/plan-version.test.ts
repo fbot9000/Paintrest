@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { NormalisedProposal, PaintPlanPayload } from '../domain/agent';
 import { bakeDeviation, inheritLinks, matchVersion, openDeviations, payloadFromVersion, versionElements } from '../domain/plan-versions';
-import { paintingView } from '../domain/views';
+import { planNeeds } from '../domain/shopping';
+import { paintingView, stationOf } from '../domain/views';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
 import { createAgentCommands, createResearchCommands } from './research-commands';
@@ -140,6 +141,47 @@ describe('rediger en godkjent maleplan (O-1)', () => {
     const t = store.getTables();
     expect(t.paint_plan_version[v1]).toMatchObject({ version_number: 1, origin: 'user', state: 'approved' });
     expect(versionElements(t, v1).map((e) => e.name)).toEqual(['Kropp']);
+  });
+});
+
+describe('maleklar (R-7, beslutning 6.12.2026)', () => {
+  it('en lagret plan ligger under arbeid til du sier at den er maleklar', async () => {
+    const { store, cmd, subject } = await setup();
+    const merlin = subject('Merlin');
+    const v1 = merlin.current_plan_version_id!;
+    expect(stationOf(store.getTables(), merlin)).toBe('ready');
+    const payload = payloadFromVersion(store.getTables(), v1);
+    await cmd.savePlanVersion(merlin.id, { base_version_id: v1, payload, baked_deviation_ids: [] });
+    let s = store.getTables().miniature_subject[merlin.id]!;
+    expect(s.plan_state).toBe('draft');
+    expect(stationOf(store.getTables(), s)).toBe('idea');
+    await cmd.setPlanReady(merlin.id, true);
+    s = store.getTables().miniature_subject[merlin.id]!;
+    expect(stationOf(store.getTables(), s)).toBe('ready');
+    expect(Object.values(store.getTables().change_record).some((r) => r.target_type === 'paint_plan' && r.action === 'update' && r.to_version_id === s.current_plan_version_id)).toBe(true);
+  });
+
+  it('kan lagres som maleklar med en gang, og merkes tilbake til under arbeid', async () => {
+    const { store, cmd, merlin, v1 } = await merlinWithWork();
+    await cmd.savePlanVersion(merlin.id, { base_version_id: v1, payload: payloadFromVersion(store.getTables(), v1), baked_deviation_ids: [], ready: true });
+    expect(store.getTables().miniature_subject[merlin.id]!.plan_state).toBe('approved');
+    await cmd.setPlanReady(merlin.id, false);
+    expect(store.getTables().miniature_subject[merlin.id]!.plan_state).toBe('draft');
+  });
+
+  it('handlelisten tar bare med maleklare planer', async () => {
+    const { store, cmd, subject } = await setup();
+    const merlin = subject('Merlin');
+    const uses = () => [...planNeeds(store.getTables()).values()].some((l) => l.some((x) => x.subject_id === merlin.id));
+    expect(uses()).toBe(true);
+    await cmd.setPlanReady(merlin.id, false);
+    expect(uses()).toBe(false);
+  });
+
+  it('en miniatyr uten plan kan ikke merkes maleklar', async () => {
+    const { store, cmd } = await setup();
+    const none = Object.values(store.getTables().miniature_subject).find((x) => !x.current_plan_version_id)!;
+    await expect(cmd.setPlanReady(none.id, true)).rejects.toThrow(/ingen maleplan/);
   });
 });
 

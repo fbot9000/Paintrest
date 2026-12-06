@@ -40,11 +40,11 @@ export function PaletteTab({ subject: s }: { subject: MiniatureSubject }) {
       <div className="ws-toolbar">
         <div>
           <h2>Palett</h2>
-          <p className="small muted">Malingene {s.name} males med, gruppert per del. Maleplanen fyller paletten når den godkjennes; her kan du justere den selv.</p>
+          <p className="small muted">Malingene {s.name} males med, gruppert per del. Når du tar i bruk et forslag fra agenten, fyller det paletten; her kan du justere den selv.</p>
         </div>
       </div>
       <ErrorNote error={error} onClose={clearError} />
-      {data.pendingPalette > 0 && <p className="ws-note">Forslaget i Maleplan-fanen har {data.pendingPalette} malinger. De legges i paletten når du godkjenner planen.</p>}
+      {data.pendingPalette > 0 && <p className="ws-note">Forslaget i Maleplan-fanen har {data.pendingPalette} malinger. De legges i paletten når du tar forslaget i bruk.</p>}
 
       {data.own.length === 0 ? (
         <div className="ws-empty"><p>Paletten er tom.</p><p className="small muted">Legg til malinger fra samlingen nedenfor, eller lag maleplanen først.</p></div>

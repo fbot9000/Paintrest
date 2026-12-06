@@ -264,13 +264,15 @@ export interface Commands extends KnowledgeCommands, ShoppingCommands {
   // Plan og malevisning
   createEmptyPlan(subject_id: Id): Promise<Id>;
   /**
-   * O-1: saves the user's own edit of the plan as a new approved version. The current version
-   * (base_version_id; null for the first plan) becomes superseded and is not changed. Refused if
-   * a newer version was approved meanwhile. Open deviations in `baked_deviation_ids` become part
+   * O-1: saves the user's own edit of the plan as a new version, under arbeid unless `ready`
+   * (maleklar). The current version (base_version_id; null for the first plan) becomes superseded
+   * and is not changed. Refused if a newer version was saved meanwhile. Open deviations in `baked_deviation_ids` become part
    * of the plan; the rest follow as deviations. Ticks and group counts follow for parts found in
    * both versions. Returns the new version id.
    */
-  savePlanVersion(subject_id: Id, input: { base_version_id: Id | null; payload: PaintPlanPayload; baked_deviation_ids: Id[] }): Promise<Id>;
+  savePlanVersion(subject_id: Id, input: { base_version_id: Id | null; payload: PaintPlanPayload; baked_deviation_ids: Id[]; ready?: boolean }): Promise<Id>;
+  /** Marks the current plan version maleklar, or back to under arbeid. The user decides (prinsipp 5). */
+  setPlanReady(subject_id: Id, ready: boolean): Promise<void>;
   setInProgress(subject_id: Id, in_progress: boolean): Promise<void>;
   setPartDone(subject_id: Id, element_id: Id, done: boolean): Promise<void>;
   openPart(subject_id: Id, element_id: Id): Promise<void>;

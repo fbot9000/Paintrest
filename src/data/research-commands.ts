@@ -127,7 +127,7 @@ export function checkScope(t: Tables, task_id: Id, p: { result_type: ProposalKin
   }
   // An approved plan exists: a new version, based on the version current now.
   // Inside the work project no opened target is needed (user decision, docs/AVVIK.md).
-  if (!types.has('plan_revision')) throw new CommandError(`«${subject.name}» har en godkjent maleplan, og oppgaven tillater ikke nye versjoner`);
+  if (!types.has('plan_revision')) throw new CommandError(`«${subject.name}» har en maleplan, og oppgaven tillater ikke nye versjoner`);
   const target = Object.values(t.task_revision_target).find(
     (r) => r.task_id === task_id && r.target_type === 'paint_plan' && r.target_id === subject.id,
   );
@@ -736,12 +736,12 @@ function approve(t: Tables, ws: Id, proposal_id: Id, opts: ApproveOptions, files
     const s = t.miniature_subject[plan.subject_id]!;
     // Stale base: a newer version was approved meanwhile; it stays (skjema §8 step 4).
     if (scope.result_type === 'plan_revision' && s.current_plan_version_id !== p.base_version_id) {
-      throw new CommandError('En nyere versjon av planen er godkjent etter at forslaget ble laget. Be agenten om et nytt forslag.');
+      throw new CommandError('En nyere versjon av planen er lagret etter at forslaget ble laget. Be agenten om et nytt forslag.');
     }
     const products = resolveProducts(t, ws, planProductRefs(plan), opts.product_choices ?? {}, who);
     // Ticks, group counts and the deviations the user did not bake in follow (beslutning 24.11.2026).
     writePlanVersion(t, {
-      subject: s, payload: plan, products, origin: 'proposal', baked: opts.baked_deviation_ids ?? [],
+      subject: s, payload: plan, products, origin: 'proposal', baked: opts.baked_deviation_ids ?? [], ready: false,
       record: (tt, id, a, from, to) => recordBy(t, ws, tt, id, a, tt === 'local_deviation' ? { ...who, initiated_by: 'user' } : who, from, to),
     });
     addPalette(t, ws, project_id, s.id, plan.palette ?? [], products, who);

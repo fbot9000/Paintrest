@@ -757,7 +757,7 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
           supersedes_id: null, created_at: now(),
         };
         s.current_plan_version_id = id;
-        s.plan_state = 'approved';
+        s.plan_state = 'draft';
         record(t, ws, { target_type: 'paint_plan', target_id: subject_id, action: 'new_version', to_version_id: id });
         return id;
       });
@@ -783,9 +783,18 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
         }
         if (missing.length) throw new CommandError(`Velg malingen fra katalogen: ${missing.join(', ')}`);
         return writePlanVersion(t, {
-          subject: s, payload, products, origin: 'user', baked: input.baked_deviation_ids,
+          subject: s, payload, products, origin: 'user', baked: input.baked_deviation_ids, ready: !!input.ready,
           record: (target_type, target_id, action, from, to) => record(t, ws, { target_type, target_id, action, from_version_id: from, to_version_id: to }),
         });
+      });
+    },
+
+    async setPlanReady(subject_id, ready) {
+      tx((t, ws) => {
+        const s = must(t.miniature_subject[subject_id], 'Miniatyren');
+        if (!s.current_plan_version_id) throw new CommandError('Miniatyren har ingen maleplan');
+        s.plan_state = ready ? 'approved' : 'draft';
+        record(t, ws, { target_type: 'paint_plan', target_id: subject_id, action: 'update', to_version_id: s.current_plan_version_id });
       });
     },
 
