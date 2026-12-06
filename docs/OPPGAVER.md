@@ -60,10 +60,18 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-7 Kjernen virker helt
 
-- **Status:** ledig
+- **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026)
 - **Avhenger av:** R-2
 - **Berører:** `src/features/workspace/`, `src/features/painting/`, `src/features/miniatures/`, `src/features/projects/`, `src/features/images/`, `src/features/agent/`, innstillingene og toppen i `src/app/App.tsx`, datamodellen for planer og avvik
 - **I dag:** mye virker nesten, men ingen flyt er prøvd fra start til slutt med ekte data. Innholdet er bestemt 6. desember ([beslutningen](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)): maleklar i stedet for godkjent, bilde per steg, notat ved malepulten, brikker i stedet for tellere, og agentkolonnen bak en innstilling. Del 2 av R-2 la til samme dag ([beslutningen](beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)): de valgte bildene som tavle på Bilder-fanen, én bryter som også skjuler AI-knappene og «Fordel bilder», og bare «Lagret» i toppen.
+- **Steg**, i denne rekkefølgen. Hvert steg pushes for seg:
+  1. Én bryter for agentlaget (agentkolonnen, AI-knappene og «Fordel bilder»), og bare «Lagret» i toppen
+  2. Brikker i stedet for tellere, fremdriftsstolper og statusmerker
+  3. De valgte bildene som tavle på Bilder-fanen
+  4. Maleklar i stedet for godkjent (endrer data: prøves på en kopi først)
+  5. Bilde per steg
+  6. Notat ved malepulten i stedet for «Rediger» (endrer data: prøves på en kopi først)
+  7. Hele kjernen prøvd på Macen med en kopi av dine data
 - **Ferdig når:** du kan lage en plan, avgjøre at den er maleklar og følge den på iPad ved malepulten, og det er prøvd på Macen med ekte data.
 
 ### R-8 Testversjon 2
