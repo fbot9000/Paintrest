@@ -7,7 +7,7 @@ import type { Run } from '../../agent/runs';
 import type { PaintImage } from '../../domain/ai';
 import type { Id, PaintProduct } from '../../domain/types';
 import { Badge, Button, ErrorNote, FileImage, ImagePicker } from '../../ui/components';
-import { LiveSteps } from '../../agent/ui/AgentPanel';
+import { LiveSteps } from '../../agent/ui/messages';
 import { applyProductImage, productImageResult } from '../../agent/apply';
 import { startProductImageSearch } from '../../agent/start';
 import '../game/game.css';

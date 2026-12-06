@@ -1,8 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { useCommand } from '../app/context';
 import type { Id, Ownership, PaintProduct } from '../domain/types';
 import './components.css';
+
+/** Where FileImage gets the address of a stored file. The app provides it (app/context.tsx). */
+const FileUrlCtx = createContext<((file_id: Id) => Promise<string | null>) | null>(null);
+export const FileUrlProvider = FileUrlCtx.Provider;
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'moss' | 'danger';
 
@@ -106,14 +109,15 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 /** Loads a stored file as an object URL. Shows `fallback` when there is no file. */
 export function FileImage({ fileId, alt, className = '', fallback }:
   { fileId: Id | null | undefined; alt: string; className?: string; fallback?: ReactNode }) {
-  const { cmd } = useCommand();
+  const getFileUrl = useContext(FileUrlCtx);
+  if (!getFileUrl) throw new Error('FileUrlProvider mangler');
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
     setUrl(null);
-    if (fileId) cmd.getFileUrl(fileId).then((u) => { if (live) setUrl(u); });
+    if (fileId) getFileUrl(fileId).then((u) => { if (live) setUrl(u); });
     return () => { live = false; };
-  }, [fileId, cmd]);
+  }, [fileId, getFileUrl]);
   if (!fileId || !url) return <div className={`img-fallback ${className}`} role="img" aria-label={alt}>{fallback}</div>;
   return <img src={url} alt={alt} className={className} draggable={false} />;
 }
@@ -210,5 +214,22 @@ export function InlineText({ value, onSave, label, as: Tag = 'span', className =
         if (e.key === 'Escape') { setDraft(value); setEditing(false); }
       }}
     />
+  );
+}
+
+/** A filter button that is on or off (R-5: moved from features/library/parts.tsx). */
+export function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
+  return <button type="button" className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={onClick}>{children}</button>;
+}
+
+export function SearchBox({ value, onChange, label, placeholder }:
+  { value: string; onChange: (v: string) => void; label: string; placeholder: string }) {
+  const id = useId();
+  return (
+    <div className="search-box">
+      <label htmlFor={id} className="sr-only">{label}</label>
+      <span aria-hidden>⌕</span>
+      <input id={id} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+    </div>
   );
 }

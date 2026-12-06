@@ -9,9 +9,9 @@ import type { GameFact, GameInfo, GameInfoImage } from '../../domain/ai';
 import type { BggCandidate } from '../../domain/commands';
 import { attachedExpansions, liveExpansionsOfGame, projectSummary } from '../../domain/views';
 import type { Expansion, Game } from '../../domain/types';
-import { searchBgg } from '../../data/bgg-fake';
+import { searchBgg } from '../../app/bgg-fake';
 import { Badge, Button, Card, Dialog, ErrorNote, Field, FileImage, ImagePicker, InlineText } from '../../ui/components';
-import { LiveSteps } from '../../agent/ui/AgentPanel';
+import { LiveSteps } from '../../agent/ui/messages';
 import { applyGameInfo, defaultChoice, differs, lookupResult } from '../../agent/apply';
 import { startGameLookup } from '../../agent/start';
 import type { GameInfoChoice } from '../../agent/apply';
@@ -154,7 +154,7 @@ export function GamePage() {
           </ul>
         )}
         {data.deletedEx.length > 0 && (
-          <p className="small muted restore-line">
+          <p className="small muted restore-line restore-line-spaced">
             Slettet:{' '}
             {data.deletedEx.map((e) => (
               <button key={e.id} type="button" className="link" onClick={() => run((c) => c.restoreExpansion(e.id))}>

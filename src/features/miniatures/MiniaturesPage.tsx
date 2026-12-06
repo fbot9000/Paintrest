@@ -9,7 +9,7 @@ import { STATION_LABEL, assetFileId, isPlanReady, attachedExpansions, deletedSub
 import type { PhysicalStatus, Station } from '../../domain/views';
 import { Button, Dialog, ErrorNote, Field, FileImage, ImagePicker, Segmented, Stepper } from '../../ui/components';
 import { useRuns } from '../../agent/runs';
-import { useImageDrop } from '../images/dragImages';
+import { useImageDrop } from '../../app/dragImages';
 import type { DragEvent } from 'react';
 import { startGameSurvey, surveyRefs } from '../../agent/start';
 import { openImages, pendingImageProposals, reviewQueue, savedImageUrls } from '../../domain/review';

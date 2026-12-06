@@ -5,8 +5,7 @@ import { KIND_LABEL, OWNERSHIP_LABEL, liveProducts, paintLabel } from '../../dom
 import { PRIORITY_LABEL, SHOPPING_PRIORITIES, projectName, shoppingList, shoppingProjects } from '../../domain/shopping';
 import type { ShoppingRow } from '../../domain/shopping';
 import type { Id, ShoppingPriority } from '../../domain/types';
-import { Badge, Button, ErrorNote, PaintThumb, Swatch } from '../../ui/components';
-import { Chip } from '../library/parts';
+import { Badge, Button, Chip, ErrorNote, PaintThumb, Swatch } from '../../ui/components';
 import './paints.css';
 
 /**

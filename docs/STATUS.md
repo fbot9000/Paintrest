@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 6. desember 2026, etter R-7 (kjernen virker helt) og R-5 steg 3 (agenten i `server/agent/` og `src/agent/`).
+**Sist oppdatert:** 6. desember 2026, etter R-7 (kjernen virker helt) og R-5 steg 1–4 (agenten i `server/agent/` og `src/agent/`, og en test for lagene).
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 
@@ -10,8 +10,8 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 
 | Sjekk | Resultat |
 |---|---|
-| `npm test` | 270 tester i 23 filer går gjennom |
-| `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 417 kB (124 kB gzip), og sidene lastes når de åpnes (O-10) |
+| `npm test` | 272 tester i 24 filer går gjennom. Én av dem sjekker lagene i koden (R-5) |
+| `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 387 kB (116 kB gzip), og sidene lastes når de åpnes (O-10) |
 | Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Antakelser» i [AVVIK.md](AVVIK.md) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |
 | Kjernen med ekte data | Prøvd på Macen 6. desember med en kopi av dataene: plan → maleklar → Painting Mode i iPad-størrelse → ferdig (R-7). Ikke prøvd på en ekte iPad |

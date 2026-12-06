@@ -6,14 +6,21 @@
  * they are based on. If another tab or device saved in between, the server
  * refuses and the app says so instead of overwriting.
  */
-import { setSaveStatus } from '../app/saveStatus';
 import type { DbState, Persistence } from './store';
+
+/** What a save reports: the top bar shows it (app/saveStatus.ts). */
+export interface SaveReport {
+  where?: 'server';
+  state?: 'saved' | 'saving' | 'error' | 'conflict';
+  saved_at?: string | null;
+  message?: string | null;
+}
 
 export interface ServerPersistence extends Persistence {
   readonly revision: () => number;
 }
 
-export function serverPersistence(): ServerPersistence {
+export function serverPersistence(setSaveStatus: (r: SaveReport) => void): ServerPersistence {
   let revision = 0;
   let pending: DbState | null = null;
   let running: Promise<void> | null = null;

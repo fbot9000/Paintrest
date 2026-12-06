@@ -21,9 +21,10 @@ src/agent/runs.ts        agentkjøringene, som fortsetter når du bytter fane el
 src/agent/runner.ts      én tur med agenten: sender til serveren og lagrer forslagene gjennom agentens kommandoer
 src/agent/start.ts       ett sted å starte et oppdrag fra: bildejakt, maleplan, kartlegging, research, spillfakta og produktbilder
 src/agent/apply.ts       resultatet av spillfakta og produktbilder, og det du velger å bruke av dem
-src/agent/ui/            agentkolonnen (AgentPanel, AgentWork) og bryteren «Vis agenten» (agentLayer)
+src/agent/ui/            agentkolonnen (AgentPanel, AgentWork), agentens meldinger og fremdrift (messages.tsx, også brukt av sidene) og bryteren «Vis agenten» (agentLayer)
+src/app/                 oppsettet, rutene og det flere skjermer deler: konteksten, lagringsstatusen, bilder du har limt inn (pasted.ts), dra og slipp av bilder (dragImages.ts) og det simulerte BGG-søket (bgg-fake.ts)
 src/features/*           skjermene
-src/ui/*                 komponenter og stil
+src/ui/*                 komponenter og stil som flere områder bruker (også Chip og SearchBox)
 server/                  Paintrest-serveren: datamappen, nøklene, modellkall, nettsøk, sidehenting og agenten
 server/agent/            agenten på serveren (R-5): loop.ts kjører ett oppdrag steg for steg, actions.ts leser JSON-handlingene, verify.ts sjekker kilder og bilder, instructions.ts setter sammen instruksen
 server/agent/missions/   ett oppdrag per fil: images, plan, knowledge, game-survey, game-info og paint-image (instruks, budsjett og egne kontroller)
@@ -32,6 +33,24 @@ shared/paint-import.ts   meldingene for malingsimporten
 shared/paints.ts         malingstypene (PAINT_KINDS)
 shared/url.ts            små hjelpere for adresser (hostOf)
 ```
+
+### Lagene
+
+Hvert lag importerer bare fra seg selv og lagene i tabellen. `server/layers.test.ts` sjekker det og feiler ved et brudd. Testfilene sjekkes ikke, fordi de kan sette opp data fra hvilket som helst lag.
+
+| Lag | Kan importere |
+|---|---|
+| `shared/` | ingenting |
+| `server/` | `shared/` |
+| `src/domain/` | `shared/` |
+| `src/data/` | `domain/`, `shared/` |
+| `src/ui/` | `domain/`, `shared/` |
+| `src/agent/` | `app/`, `data/`, `domain/`, `ui/`, `shared/` |
+| `src/features/` | `agent/`, `app/`, `domain/`, `ui/`, `shared/`. Ikke `data/`: skjermene går gjennom `app/` eller `agent/` |
+| `src/app/` | alt i `src/` |
+| `src/main.tsx` | `app/`, `data/`, `domain/`, `ui/`, `shared/` |
+
+Lagringen melder status gjennom en tilbakekalling (`serverPersistence(setSaveStatus)`), og `FileImage` i `ui/` får adressene til filene fra `FileUrlProvider`, som `app/context.tsx` setter. Derfor trenger ingen av dem `app/`.
 
 `shared/` brukes av både nettleseren og serveren. Typene for det som sendes mellom dem, står bare der, så de to sidene ikke kan skille lag. Filene i `shared/` importerer ikke noe utenfor `shared/`, og de skal virke både i Vite og når Node kjører serveren direkte. Derfor har importene `.ts` på slutten. `src/domain/ai.ts` og `src/domain/types.ts` sender typene videre, så skjermene importerer dem som før.
 

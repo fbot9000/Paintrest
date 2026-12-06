@@ -3,8 +3,8 @@
  * removed. Kept outside the tab so switching tabs does not lose them.
  */
 import { useSyncExternalStore } from 'react';
-import type { ReferenceImage } from '../../domain/agent';
-import type { Id } from '../../domain/types';
+import type { ReferenceImage } from '../domain/agent';
+import type { Id } from '../domain/types';
 
 const bySubject = new Map<Id, ReferenceImage[]>();
 const listeners = new Set<() => void>();

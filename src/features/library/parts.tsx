@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
 import { useCommand } from '../../app/context';
 import type { Commands } from '../../domain/commands';
 import type { Evidence, KnowledgeStatus } from '../../domain/types';
@@ -43,22 +42,6 @@ export function moved<T>(list: T[], i: number, by: -1 | 1): T[] {
   const [item] = out.splice(i, 1);
   out.splice(i + by, 0, item!);
   return out;
-}
-
-export function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
-  return <button type="button" className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={onClick}>{children}</button>;
-}
-
-export function SearchBox({ value, onChange, label, placeholder }:
-  { value: string; onChange: (v: string) => void; label: string; placeholder: string }) {
-  const id = useId();
-  return (
-    <div className="lib-search">
-      <label htmlFor={id} className="sr-only">{label}</label>
-      <span aria-hidden>⌕</span>
-      <input id={id} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-    </div>
-  );
 }
 
 // ---------- De tre egenskapene (skisse 00: «Tre egenskaper, ikke én status») ----------

@@ -113,3 +113,22 @@ input.inline-input.h1 { font: 400 34px/1.1 var(--font-serif); }
 .piece-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .piece-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 .piece-legend > span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* Shared by several areas (R-5): filters, search, field labels and the «Slettet: …» line. */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.filters-sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+.chip { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-weight: 500; }
+.chip.on { background: var(--pine); color: var(--on-dark); border-color: var(--pine); }
+.chip-count { font: 500 11px var(--font-mono); opacity: .7; margin-left: 2px; }
+
+.search-box {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 0 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.search-box:focus-within { border-color: var(--fore); box-shadow: 0 0 0 3px var(--moss-soft); }
+.search-box span { color: var(--muted); }
+.search-box input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; outline: none; }
+
+.field-label { font-weight: 600; font-size: 14px; }
+.restore-line { display: flex; gap: 10px; flex-wrap: wrap; }

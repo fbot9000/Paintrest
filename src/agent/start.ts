@@ -19,7 +19,7 @@ import { paintLabel } from '../domain/paints';
 import { newId } from '../domain/ids';
 import type { Store } from '../data/store';
 import { imageDataUrl } from '../ui/imageData';
-import { getPasted } from '../features/workspace/pasted';
+import { getPasted } from '../app/pasted';
 
 type App = ReturnType<typeof useApp>;
 

@@ -11,8 +11,8 @@ import { runs, useRuns } from '../runs';
 import type { Run } from '../runs';
 import { projectWaiting } from '../../domain/waiting';
 import type { Id, Tables } from '../../domain/types';
-import { dragImages } from '../../features/images/dragImages';
-import { LiveSteps } from './AgentPanel';
+import { dragImages } from '../../app/dragImages';
+import { LiveSteps } from './messages';
 
 const KIND_LABEL: Partial<Record<Run['kind'], string>> = { images: 'Bildejakt', plan: 'Maleplan', game: 'Kartlegging av spillet' };
 

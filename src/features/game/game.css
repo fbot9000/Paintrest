@@ -25,7 +25,7 @@
 .ex-name { flex: 1; display: grid; gap: 2px; }
 .check { display: grid; place-items: center; width: var(--tap); height: var(--tap); cursor: pointer; }
 .check input { width: 22px; height: 22px; accent-color: var(--pine); }
-.restore-line { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+.restore-line-spaced { margin-top: 10px; }
 
 .page-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 

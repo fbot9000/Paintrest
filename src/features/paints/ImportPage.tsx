@@ -9,8 +9,7 @@ import {
 } from '../../domain/paints';
 import type { ImportDraft, ImportField, ImportRow, PlannedStatus } from '../../domain/paints';
 import type { ProductKind } from '../../domain/types';
-import { Badge, Button, ErrorNote, Swatch } from '../../ui/components';
-import { Chip } from '../library/parts';
+import { Badge, Button, Chip, ErrorNote, Swatch } from '../../ui/components';
 import { AiStatusNote } from '../library/ResearchPage';
 import { ACCEPT, fileToText } from './fileText';
 import { importStore, useImport } from './importStore';

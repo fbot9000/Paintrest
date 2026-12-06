@@ -277,6 +277,11 @@ Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 
     - Malingsimporten er ikke et agentoppdrag med verktøy, men en egen kjøring. Den står fortsatt i `src/features/paints/importStore.ts`.
     - `ProposalCard` og en felles gjennomgang av forslag er ikke laget. Det hører til felles komponenter i steg 4.
     - Et nytt oppdrag krever i dag endringer i flere enn tre filer: en fil i `server/agent/missions/`, `instructions.ts`, `loop.ts`, fokuset i `shared/agent.ts` og en start i `src/agent/start.ts`. Revisjonen ber om høyst tre. Budsjett og kontroll står fortsatt i løkka, fordi revisjonen sier at dette er flytting og ikke en ny abstraksjon.
+- **Lagene** (R-5 steg 4, 6. desember 2026). Revisjonen, del 4.4, er fulgt med disse valgene. Antatt av agenten:
+    - `Message` og `LiveSteps` står i `src/agent/ui/messages.tsx`, ikke i `src/ui/` som revisjonen foreslår. De viser agentens meldinger og bruker agentens CSS, og sidene kan importere fra `agent/`.
+    - Bildene du limer inn (`pasted.ts`), dra og slipp av bilder (`dragImages.ts`) og det simulerte BGG-søket (`bgg-fake.ts`) er flyttet til `src/app/`, fordi både skjermene og agenten bruker dem, eller fordi skjermene ikke skal hente fra `data/`.
+    - Testfilene sjekkes ikke av lagtesten.
+    - `.chip` hadde bare stil når siden Miniatyrer eller biblioteket var lastet. Nå står stilen i `ui/components.css`, så filtrene på Malinger og Handleliste ser like ut uansett hvilken side du åpner først. Søkefeltet heter `.search-box` i stedet for `.lib-search`.
 - **Fargene AI-en foreslår er anslag.** De vises med «≈» i samlingen og merkes som gjettet i importen. De er ikke sjekket mot produsentens farger.
 - **Skrift:** DM Serif Display, DM Sans og DM Mono, lastet fra Google Fonts. Valget er gjort ut fra skjermbildene i Figma og ikke kontrollert mot filen.
 

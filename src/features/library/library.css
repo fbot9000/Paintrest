@@ -2,22 +2,6 @@
 .library { grid-template-columns: 240px minmax(0, 1fr); }
 .sidebar-note { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid var(--line); }
 
-/* Filter chips (same look as on Miniatyrer) */
-.library .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.library .filters-sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
-.library .chip { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-weight: 500; }
-.library .chip.on { background: var(--pine); color: var(--on-dark); border-color: var(--pine); }
-.chip-count { font: 500 11px var(--font-mono); opacity: .7; margin-left: 2px; }
-
-.lib-search {
-  display: flex; align-items: center; gap: 10px;
-  min-height: 52px; padding: 0 16px;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
-}
-.lib-search:focus-within { border-color: var(--fore); box-shadow: 0 0 0 3px var(--moss-soft); }
-.lib-search span { color: var(--muted); }
-.lib-search input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; outline: none; }
-
 .tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .tech-card {
   display: grid; gap: 10px; align-content: start;
@@ -27,8 +11,6 @@
 .tech-card:hover { border-color: var(--muted); box-shadow: var(--shadow); }
 .tech-card-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .tech-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-.restore-line { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* Teknikk: redigering */
 .tech-page { max-width: 900px; }
@@ -223,7 +205,6 @@
 
 /* Malingsvalg (brukerbeslutning 11.11.2026) */
 .paint-choice { display: grid; gap: 6px; }
-.field-label { font-weight: 600; font-size: 14px; }
 .research-choice { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--card); }
 
 /* Teknikkartikkel: to kolonner på store skjermer (steg til venstre, resten til høyre). */

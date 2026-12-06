@@ -5,6 +5,7 @@ import type { Commands } from '../domain/commands';
 import type { AgentCommands, ResearchCommands } from '../domain/research';
 import type { Tables } from '../domain/types';
 import type { Store } from '../data/store';
+import { FileUrlProvider } from '../ui/components';
 
 interface AppCtx {
   store: Store;
@@ -18,7 +19,8 @@ const Ctx = createContext<AppCtx | null>(null);
 
 export function AppProvider({ store, cmd, ai, research, agent, children }: AppCtx & { children: ReactNode }) {
   const value = useMemo(() => ({ store, cmd, ai, research, agent }), [store, cmd, ai, research, agent]);
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  const getFileUrl = useCallback((id: string) => cmd.getFileUrl(id), [cmd]);
+  return <Ctx.Provider value={value}><FileUrlProvider value={getFileUrl}>{children}</FileUrlProvider></Ctx.Provider>;
 }
 
 export function useApp(): AppCtx {

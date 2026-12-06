@@ -5,9 +5,9 @@
  */
 import { useState } from 'react';
 import type { DragEvent } from 'react';
-import type { useApp } from '../../app/context';
-import { imagePool } from '../../domain/review';
-import type { Id } from '../../domain/types';
+import type { useApp } from './context';
+import { imagePool } from '../domain/review';
+import type { Id } from '../domain/types';
 
 export const DRAG_TYPE = 'application/x-paintrest-images';
 

@@ -14,7 +14,7 @@ import { attachedExpansions, linkedSources, liveSubjects, subjectReferences, sug
 import { Button, ErrorNote, FileImage } from '../../ui/components';
 import { AgentPanel, AgentPanelProvider, useAgentPanel } from '../../agent/ui/AgentPanel';
 import { useAgentLayer } from '../../agent/ui/agentLayer';
-import { useImageDrop } from '../images/dragImages';
+import { useImageDrop } from '../../app/dragImages';
 import { ImagesTab, TagButton, tagState } from './ImagesTab';
 import { reviewQueue } from '../../domain/review';
 import type { ReviewItem } from '../../domain/review';

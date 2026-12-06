@@ -25,7 +25,7 @@ async function boot() {
   const server = await serverAvailable();
 
   if (server) {
-    const remote = serverPersistence();
+    const remote = serverPersistence(setSaveStatus);
     setSaveStatus({ where: 'server', data_dir: server.data_dir });
     const loaded = migrate(await remote.load());
     if (loaded) return start(root, loaded, remote);

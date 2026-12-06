@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router';
 import { useCommand, useView } from '../../app/context';
 import { deletedRecipes, libraryRecipes, libraryTags } from '../../domain/library';
 import type { RecipeCard } from '../../domain/library';
-import { Button, ErrorNote, Swatch } from '../../ui/components';
-import { Chip, EvidenceBadge, SearchBox, StatusBadge } from './parts';
+import { Button, Chip, ErrorNote, SearchBox, Swatch } from '../../ui/components';
+import { EvidenceBadge, StatusBadge } from './parts';
 import { AgentOnly } from '../../agent/ui/agentLayer';
 
 type Filter = { kind: 'all' } | { kind: 'method' } | { kind: 'tag'; tag: string };

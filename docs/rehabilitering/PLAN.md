@@ -76,7 +76,7 @@ Revisjonen, del 4.3–4.5. Ingen steg endrer det brukeren ser. Der testene mangl
 | 1 | Felles typer for klienten og serveren, felles små hjelpere. Døde rester fjernes, med D12 for det som er data. **Ferdig 6. desember:** `shared/` finnes, og `images.css`, `isCurrentSchema` og `IMAGE_KIND_LABEL` er fjernet. Plassholderrutene venter på D7 |
 | 2 | Én skrivevei per ting, og én regel for å kjenne igjen en maling. **Ferdig 6. desember:** `src/data/rows.ts` og `matchProduct` bygd på `findProduct` |
 | 3 | Agenten som én modul, med ett oppdrag per fil. **Ferdig 6. desember:** `server/research-agent.ts` er delt i `server/agent/` med `missions/`, og instruksene er uendret. I nettleseren står kjøringene, start, resultat og agentkolonnen i `src/agent/`. Et nytt oppdrag krever fortsatt endringer i flere enn tre filer (se ARKITEKTUR.md) |
-| 4 | Lagdelingen, en test som sjekker importene, og felles komponenter og CSS |
+| 4 | Lagdelingen, en test som sjekker importene, og felles komponenter og CSS. **Ferdig 6. desember:** `server/layers.test.ts`, lagene i ARKITEKTUR.md, og Chip, SearchBox og CSS-en for filtre og søk i `src/ui/`. To kriterier for koden er ikke oppfylt: seks filer er over 600 linjer, og et nytt oppdrag krever fem filer |
 
 ## Avklaringer
 

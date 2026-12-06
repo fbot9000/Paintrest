@@ -11,7 +11,7 @@ import type { Id, MiniatureSubject, SubjectIdentity, Tables } from '../../domain
 import { linkedSources, subjectReferences, suggestedSources } from '../../domain/views';
 import { Badge, Button, ErrorNote, ImagePicker } from '../../ui/components';
 import { startImageHunt, tagPage } from '../../agent/start';
-import { addPasted, removePasted, usePasted } from './pasted';
+import { addPasted, removePasted, usePasted } from '../../app/pasted';
 import { dataUrlToBlob, parsePasted } from './pasteLinks';
 import { hostOf } from '../../../shared/url.ts';
 import { AgentOnly } from '../../agent/ui/agentLayer';
