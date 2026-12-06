@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { createLocalCommands } from '../../data/local-commands';
-import { memoryPersistence } from '../../data/persistence';
-import { Store, emptyTables } from '../../data/store';
-import type { GameInfo } from '../../domain/ai';
-import { SCHEMA_VERSION } from '../../domain/types';
-import type { Game } from '../../domain/types';
-import { applyGameInfo, defaultChoice, differs } from './gameLookup';
+import { createLocalCommands } from '../data/local-commands';
+import { memoryPersistence } from '../data/persistence';
+import { Store, emptyTables } from '../data/store';
+import type { GameInfo } from '../domain/ai';
+import { SCHEMA_VERSION } from '../domain/types';
+import type { Game } from '../domain/types';
+import { applyGameInfo, defaultChoice, differs } from './apply';
 
 const box = { image_url: 'https://www.cmon.com/img/box.png', thumbnail_url: 'https://imgs.search.brave.com/b1', page_url: 'https://www.cmon.com/zombicide',
   page_title: 'Zombicide', site: 'cmon.com', kind: 'box' as const, caption: null, confidence: 'high' as const };

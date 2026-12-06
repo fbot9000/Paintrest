@@ -44,10 +44,10 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-5 Kodegrensene
 
-- **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026). Steg 1 og 2 er ferdige, og steg 3 er i gang
+- **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026). Steg 1, 2 og 3 er ferdige
 - **Avhenger av:** R-1. Steg 1 (felles typer for klienten og serveren, og døde rester) kan starte straks
 - **Berører:** `server/`, `src/`
-- **I dag:** agenten er spredt over mange filer, og noen ting kan opprettes flere steder (revisjonen 2.7). Etter steg 1 står meldingene mellom klienten og serveren for agenten og malingsimporten i `shared/`, og `hostOf`, `record` og `must` finnes ett sted. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`). Serverdelen av steg 3 er ferdig: agenten står i `server/agent/`, med ett oppdrag per fil i `missions/`. Klientdelen (`src/agent/`) gjenstår. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`), og agenten og importen kjenner igjen malinger med samme regel. Typene for innstillingene (AI-nøkkelen og søket) er ikke flyttet ennå, fordi serveren lagrer en annen form enn den sender.
+- **I dag:** agenten er spredt over mange filer, og noen ting kan opprettes flere steder (revisjonen 2.7). Etter steg 1 står meldingene mellom klienten og serveren for agenten og malingsimporten i `shared/`, og `hostOf`, `record` og `must` finnes ett sted. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`). Etter steg 3 står agenten i `server/agent/`, med ett oppdrag per fil i `missions/`, og i nettleseren i `src/agent/` (kjøringene, start, resultat og agentkolonnen). Steg 4 gjenstår. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`), og agenten og importen kjenner igjen malinger med samme regel. Typene for innstillingene (AI-nøkkelen og søket) er ikke flyttet ennå, fordi serveren lagrer en annen form enn den sender.
 - **Ferdig når:** kriteriene for koden i planen er oppfylt, uten endring i hva brukeren ser.
 
 ### R-6 Datamodellen
@@ -192,7 +192,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 - **Status:** ferdig (24. november 2026, 8fa5504), sammen med O-13
 - **Avhenger av:** –
-- **Berører:** `src/features/agent/AgentPanel.tsx`
+- **Berører:** `src/agent/ui/AgentPanel.tsx`
 - **I dag:** `revisePlan` og `suggestPlan` blir aldri kalt. `revisePlan` åpner planen som revisjonsmål og ber agenten om en ny versjon, nesten det O-13 trenger. Fjern det som ikke blir brukt.
 
 ### O-10 Del opp JavaScript-fila
@@ -221,7 +221,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 - **Status:** ferdig (24. november 2026, 8fa5504)
 - **Avhenger av:** O-1 (begge endrer Painting Mode og planversjonene)
-- **Berører:** `src/features/painting/`, `src/features/agent/AgentPanel.tsx`, `src/features/workspace/`
+- **Berører:** `src/features/painting/`, `src/agent/ui/AgentPanel.tsx`, `src/features/workspace/`
 - **I dag:** finnes ikke. Kildedokumentene ønsket det (C2 i [kilder/VURDERING.md](kilder/VURDERING.md), spec §5, datamodell §14).
 - **Ferdig når:** fra en plan i Painting Mode kan du si at planen ikke virker og hva som er galt. Agenten lager et forslag til ny versjon av akkurat den planen. Gjeldende versjon og ferdigstillinger står til du godkjenner. Den nye versjonen følger [beslutningen om avvik og fremdrift](beslutninger/2026-11-24-ny-planversjon-avvik-og-fremdrift.md). `revisePlan` og `suggestPlan` er tatt i bruk eller fjernet (O-9).
 
@@ -269,7 +269,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 - **Status:** ferdig (24. november 2026, 7f4aaf1). Valgene står i avvik 46
 - **Avhenger av:** –
-- **Berører:** `src/features/miniatures/`, `src/features/agent/`, `src/features/workspace/`. Ikke Painting Mode
+- **Berører:** `src/features/miniatures/`, `src/agent/`, `src/features/workspace/`. Ikke Painting Mode
 - **I dag:** agentpanelet ligger til høyre i prosjektet. Kartleggingen viser fremdriften øverst på miniatyrlisten. Verkstedet har sin egen kolonne med agent og kilder. Skissene fra 18. november: [Figma](https://www.figma.com/design/Pyf2kdZuiqWqHIq3bzRDGV?node-id=24-2), fem tavler.
 - **Ferdig når:**
   - Miniatyrsiden og verkstedet har én felles agentkolonne. Den viser hva agenten jobber med nå, og hva som venter på deg ([beslutningen](beslutninger/2026-11-24-agentkolonne-i-verkstedet.md)).

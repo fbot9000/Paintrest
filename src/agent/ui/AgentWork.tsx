@@ -7,11 +7,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useApp, useView } from '../../app/context';
-import { runs, useRuns } from '../../app/runs';
-import type { Run } from '../../app/runs';
+import { runs, useRuns } from '../runs';
+import type { Run } from '../runs';
 import { projectWaiting } from '../../domain/waiting';
 import type { Id, Tables } from '../../domain/types';
-import { dragImages } from '../images/dragImages';
+import { dragImages } from '../../features/images/dragImages';
 import { LiveSteps } from './AgentPanel';
 
 const KIND_LABEL: Partial<Record<Run['kind'], string>> = { images: 'Bildejakt', plan: 'Maleplan', game: 'Kartlegging av spillet' };

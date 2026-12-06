@@ -6,7 +6,7 @@ import { COMMON_MAKERS, KIND_LABEL, OWNERSHIP_LABEL, PRODUCT_KINDS, findProduct,
 import type { ImportField } from '../../domain/paints';
 import { ownershipOf } from '../../domain/views';
 import { Badge, Button, ErrorNote, Segmented } from '../../ui/components';
-import { useAgentLayer } from '../../app/agentLayer';
+import { useAgentLayer } from '../../agent/ui/agentLayer';
 
 export interface PaintValue {
   manufacturer: string;

@@ -8,7 +8,7 @@
  * the same time.
  */
 import { useSyncExternalStore } from 'react';
-import { runs } from '../../app/runs';
+import { runs } from '../../agent/runs';
 import type { AiGateway } from '../../domain/ai';
 import { newId } from '../../domain/ids';
 import {

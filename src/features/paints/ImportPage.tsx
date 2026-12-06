@@ -2,7 +2,7 @@ import { memo, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useAiStatus } from '../../app/ai-status';
 import { useApp, useCommand, useView } from '../../app/context';
-import { useRuns } from '../../app/runs';
+import { useRuns } from '../../agent/runs';
 import type { ImportSummary } from '../../domain/commands';
 import {
   FIELD_LABEL, KIND_LABEL, PRODUCT_KINDS, discussMessage, importInputs, paintLabel, planChunks, plannedImport, splitLines, uncoveredLines,
@@ -15,7 +15,7 @@ import { AiStatusNote } from '../library/ResearchPage';
 import { ACCEPT, fileToText } from './fileText';
 import { importStore, useImport } from './importStore';
 import './paints.css';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 /**
  * Import of a paint list: paste or upload, the AI reads it part by part, asks

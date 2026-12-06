@@ -5,16 +5,16 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { useApp, useCommand, useView } from '../../app/context';
-import type { Run } from '../../app/runs';
+import type { Run } from '../../agent/runs';
 import type { GuideRef, ReferenceImage, ReferenceSelectionPayload, VideoRef } from '../../domain/agent';
 import type { Id, MiniatureSubject, SubjectIdentity, Tables } from '../../domain/types';
 import { linkedSources, subjectReferences, suggestedSources } from '../../domain/views';
 import { Badge, Button, ErrorNote, ImagePicker } from '../../ui/components';
-import { startImageHunt, tagPage } from './agentRuns';
+import { startImageHunt, tagPage } from '../../agent/start';
 import { addPasted, removePasted, usePasted } from './pasted';
 import { dataUrlToBlob, parsePasted } from './pasteLinks';
 import { hostOf } from '../../../shared/url.ts';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 interface Candidate extends ReferenceImage {
   proposal_id: Id | null;

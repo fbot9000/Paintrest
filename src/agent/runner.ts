@@ -8,7 +8,7 @@ import type { SourceRead } from '../domain/agent';
 import type { AgentTurnInput, AiGateway, ResearchEvent } from '../domain/ai';
 import type { AgentCommands, ResearchCommands } from '../domain/research';
 import type { Id } from '../domain/types';
-import type { Store } from './store';
+import type { Store } from '../data/store';
 
 export interface TurnSummary {
   created: string[];

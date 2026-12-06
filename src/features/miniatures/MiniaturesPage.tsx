@@ -8,14 +8,14 @@ import type { ReferenceSelectionPayload } from '../../domain/agent';
 import { STATION_LABEL, assetFileId, isPlanReady, attachedExpansions, deletedSubjects, liveSubjects, physicalStatus, piecesOf, stationOf } from '../../domain/views';
 import type { PhysicalStatus, Station } from '../../domain/views';
 import { Button, Dialog, ErrorNote, Field, FileImage, ImagePicker, Segmented, Stepper } from '../../ui/components';
-import { useRuns } from '../../app/runs';
+import { useRuns } from '../../agent/runs';
 import { useImageDrop } from '../images/dragImages';
 import type { DragEvent } from 'react';
-import { startGameSurvey, surveyRefs } from '../workspace/agentRuns';
+import { startGameSurvey, surveyRefs } from '../../agent/start';
 import { openImages, pendingImageProposals, reviewQueue, savedImageUrls } from '../../domain/review';
 import type { ReviewItem } from '../../domain/review';
 import './miniatures.css';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 import { PieceLegend, PieceRow } from '../../ui/Pieces';
 
 /** Pictures still open in image proposals (not yet on a miniature, not set aside), per miniature. */

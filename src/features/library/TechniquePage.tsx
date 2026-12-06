@@ -7,8 +7,8 @@ import { Badge, Button, Card, ErrorNote } from '../../ui/components';
 import { ExperienceDialog } from './ExperienceDialog';
 import { EvidenceBadge, ExperienceBadge, KnowledgeGallery, StatusBadge, useAutosave } from './parts';
 import { useAiStatus } from './ResearchPage';
-import { startImprovement } from './research-runs';
-import { AgentOnly } from '../../app/agentLayer';
+import { startImprovement } from '../../agent/start';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 /**
  * Skisse 05 «Global teknikkartikkel»: the technique as one readable guide.

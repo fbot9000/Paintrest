@@ -5,7 +5,7 @@ import { deletedTechniques, libraryTags, libraryTechniques } from '../../domain/
 import type { TechniqueCard } from '../../domain/library';
 import { Button, ErrorNote } from '../../ui/components';
 import { Chip, EvidenceBadge, ExperienceBadge, SearchBox, StatusBadge } from './parts';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 type Filter = { kind: 'all' } | { kind: 'tried' } | { kind: 'tag'; tag: string };
 

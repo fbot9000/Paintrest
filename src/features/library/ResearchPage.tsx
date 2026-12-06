@@ -7,7 +7,7 @@ import { knowledgeTasks } from '../../domain/library';
 import type { KnowledgeTarget } from '../../domain/research';
 import type { PaintChoice } from '../../domain/types';
 import { Badge, Button, ErrorNote, Field, Segmented } from '../../ui/components';
-import { startRun } from './research-runs';
+import { startRun } from '../../agent/start';
 
 export type { AiStatus };
 export { useAiStatus };

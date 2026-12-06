@@ -1,19 +1,29 @@
 /**
- * Starts the workspace's agent runs in the shared run registry, so they keep
- * going when the user switches tab or leaves the page.
+ * Every agent mission is started from here (R-5): the image hunt, the paint plan and the game survey
+ * from the workspace, library research, the game lookup and product pictures. Each run lives in the
+ * shared run registry (runs.ts), so it keeps going when the user switches tab or leaves the page.
+ * What a finished run gives, and how the user's choice is stored, is in apply.ts.
  */
-import type { useApp } from '../../app/context';
-import { runs } from '../../app/runs';
-import { buildAgentContext } from '../../domain/agent';
-import type { Id, MiniatureSubject, SubjectFocus } from '../../domain/types';
-import { gameTask, subjectTask } from '../../domain/tasks';
-import { runAgentTurn } from '../../data/agent-runner';
-import { imageDataUrl } from '../../ui/imageData';
-import { linkedSources, liveSubjects, subjectReferences, suggestedSources } from '../../domain/views';
-import { knownSources } from '../../domain/agent';
-import type { RunHint } from '../../domain/ai';
-import { newId } from '../../domain/ids';
-import { getPasted } from './pasted';
+import type { useApp } from '../app/context';
+import { runs } from './runs';
+import { runAgentTurn } from './runner';
+import { buildAgentContext, knownSources } from '../domain/agent';
+import type { AiGateway, RunHint } from '../domain/ai';
+import type { Commands } from '../domain/commands';
+import type { AgentCommands, ResearchCommands } from '../domain/research';
+import type { Game, Id, MiniatureSubject, PaintProduct, SubjectFocus, Tables } from '../domain/types';
+import { gameTask, subjectTask } from '../domain/tasks';
+import { attachedExpansions, linkedSources, liveSubjects, subjectReferences, suggestedSources } from '../domain/views';
+import { knowledgeTaskView } from '../domain/library';
+import { paintLabel } from '../domain/paints';
+import { newId } from '../domain/ids';
+import type { Store } from '../data/store';
+import { imageDataUrl } from '../ui/imageData';
+import { getPasted } from '../features/workspace/pasted';
+
+type App = ReturnType<typeof useApp>;
+
+// The workspace: image hunt, paint plan and game survey.
 
 /** Pictures the user already found (saved with a web address, or pasted): the agent starts from them. */
 function userImages(app: App, s: MiniatureSubject) {
@@ -23,8 +33,6 @@ function userImages(app: App, s: MiniatureSubject) {
   const seen = new Set<string>();
   return [...pasted, ...saved].filter((i) => !seen.has(i.image_url) && !!seen.add(i.image_url)).slice(0, 12);
 }
-
-type App = ReturnType<typeof useApp>;
 
 /**
  * Pages linked to the miniature, with the agent's Norwegian summary when there is one:
@@ -146,4 +154,99 @@ export function startGameSurvey(app: App, project_id: Id, game: string) {
     await runAgentTurn({ store: app.store, research: app.research, agent: app.agent, ai: app.ai }, task, prompt, onEvent, signal,
       { kind: 'game', game, miniatures });
   }, { label: `Kartlegging av ${game}`, href: `/p/${project_id}/miniatyrer` });
+}
+
+// Library research.
+/**
+ * Library research turns, kind 'knowledge', id = research task id: a turn keeps going and its
+ * progress stays visible when the user moves between pages. Holds no state.
+ */
+type Deps = { store: Store; research: ResearchCommands; agent: AgentCommands; ai: AiGateway; cmd?: Commands };
+
+export function startRun(deps: Deps, task_id: Id, text: string): void {
+  const msg = text.trim();
+  if (!msg) return;
+  // The task's title comes from its first message, which is not saved yet on the first turn.
+  const view = knowledgeTaskView(deps.store.getTables(), task_id);
+  const title = view?.revision_of || view?.messages.length ? view.title : msg.split('\n')[0]!.slice(0, 80);
+  runs.start(task_id, 'knowledge', async (onEvent, signal) => {
+    // «Fra bilde»: the pictures go with every turn, scaled down for the model.
+    const ids = deps.store.getTables().task_scope[task_id]?.image_file_ids ?? [];
+    const pictures = deps.cmd && ids.length
+      ? (await Promise.all(ids.map((id) => imageDataUrl(deps.store.getTables(), deps.cmd!, id, 1024)))).filter((x): x is string => !!x)
+      : [];
+    await runAgentTurn(deps, task_id, msg, onEvent, signal,
+      pictures.length ? { kind: 'knowledge', target: 'image', reference_images: pictures } : null);
+  },
+    { label: `Research: ${title}`, href: `/bibliotek/research/${task_id}` });
+}
+
+/** Bit 7.6: opens an improvement task for a technique and starts the first turn. Returns the task id. */
+export async function startImprovement(deps: Deps, technique_id: Id, text: string): Promise<Id> {
+  const task = await deps.research.startTechniqueRevision(technique_id);
+  startRun(deps, task, text);
+  return task;
+}
+
+/** O-6: opens an improvement task for a recipe and starts the first turn. Returns the task id. */
+export async function startRecipeImprovement(deps: Deps, recipe_id: Id, text: string): Promise<Id> {
+  const task = await deps.research.startRecipeRevision(recipe_id);
+  startRun(deps, task, text);
+  return task;
+}
+
+// The game page.
+
+/**
+ * «Finn med AI» on the game page (brukerønske 11.11.2026): the agent looks up the game's year,
+ * publisher and official website, and suggests pictures for its illustration. The run lives in the
+ * shared registry, so it keeps going when the user leaves the page. Nothing is stored before the
+ * user chooses what to use (applyGameInfo).
+ */
+
+/** Official pages a game survey already found for the project: the agent opens them first. */
+function officialPages(t: Tables, project_id: Id) {
+  return knownSources(t, project_id)
+    .filter((k) => k.source.role === 'official' && !!k.source.url)
+    .slice(0, 8)
+    .map((k) => ({ url: k.source.url!, title: k.source.title, ...(k.summary ? { summary: k.summary.slice(0, 300) } : {}) }));
+}
+
+export function startGameLookup(app: App, project_id: Id, game: Game) {
+  runs.start(game.id, 'gameinfo', async (onEvent, signal) => {
+    const t = app.store.getTables();
+    const g = t.game[game.id] ?? game;
+    const prompt = `Finn fakta om brettspillet «${g.primary_name}»: utgivelsesår, utgiver og offisiell nettside. `
+      + 'Foreslå også bilder til spillets illustrasjon: forsiden av esken eller hovedillustrasjonen. '
+      + 'Oppgi kilden for hver opplysning; jeg velger selv hva som tas i bruk.';
+    await app.ai.runAgent({
+      context: {},
+      messages: [{ role: 'user', content: prompt }],
+      result_types: [],
+      focus: {
+        kind: 'game_info', game: g.primary_name, year: g.year_published, publishers: g.publishers, website: g.website_url ?? null,
+        expansions: attachedExpansions(t, project_id).map((e) => e.name), known_pages: officialPages(t, project_id),
+      },
+    }, onEvent, signal);
+  }, { label: `Fakta og illustrasjon for ${game.primary_name}`, href: `/p/${project_id}/spill` });
+}
+
+// The paint collection.
+
+/**
+ * Product pictures (O-15, brukerbeslutning 24.11.2026): the agent finds pictures of a paint at
+ * the maker or a shop, and the user picks one. The run lives in the shared registry; nothing is
+ * stored before the user presses «Bruk bildet» (applyProductImage).
+ */
+export function startProductImageSearch(app: App, p: PaintProduct) {
+  runs.start(p.id, 'paintimage', async (onEvent, signal) => {
+    const prompt = `Finn et produktbilde av malingen «${paintLabel(p)}»${p.product_code ? ` (${p.product_code})` : ''}, `
+      + 'hos produsenten eller en nettbutikk. Jeg velger selv hvilket bilde som lagres.';
+    await app.ai.runAgent({
+      context: {},
+      messages: [{ role: 'user', content: prompt }],
+      result_types: [],
+      focus: { kind: 'paint_image', maker: p.manufacturer, range: p.range_name, name: p.name, code: p.product_code ?? null, paint_kind: p.product_kind },
+    }, onEvent, signal);
+  }, { label: `Produktbilde av ${p.name}`, href: '/malinger' });
 }

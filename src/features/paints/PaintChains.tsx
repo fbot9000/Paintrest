@@ -5,8 +5,8 @@ import { useAiStatus } from '../../app/ai-status';
 import { chainPrompt, recipesWithPaint } from '../../domain/paints';
 import type { Id, MaterialRole } from '../../domain/types';
 import { Button, ErrorNote, Segmented } from '../../ui/components';
-import { startRun } from '../library/research-runs';
-import { AgentOnly } from '../../app/agentLayer';
+import { startRun } from '../../agent/start';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 const ROLE_LABEL: Record<MaterialRole, string> = {
   base: 'base', shade: 'shade', layer: 'lag', highlight: 'høylys', wash: 'wash', glaze: 'glasur', mix: 'blanding', other: 'annet',

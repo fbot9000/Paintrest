@@ -7,7 +7,7 @@ import { buildAgentContext } from '../domain/agent';
 import type { AgentTurnInput, AiGateway, ResearchEvent } from '../domain/ai';
 import type { SubjectIdentity } from '../domain/types';
 import { linkedSources } from '../domain/views';
-import { runAgentTurn } from './agent-runner';
+import { runAgentTurn } from '../agent/runner';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
 import { createAgentCommands, createResearchCommands } from './research-commands';

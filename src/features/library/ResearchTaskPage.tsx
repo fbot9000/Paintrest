@@ -9,11 +9,11 @@ import { catalogProducts, knowledgeTaskView, recipeDetail, techniqueDetail } fro
 import { ownershipOf } from '../../domain/views';
 import type { Id, ResearchMessage, ResearchProposal } from '../../domain/types';
 import { Badge, Button, ErrorNote, FileImage, OwnershipFlag } from '../../ui/components';
-import { LiveSteps, Message } from '../agent/AgentPanel';
+import { LiveSteps, Message } from '../../agent/ui/AgentPanel';
 import { EvidenceBadge } from './parts';
 import { AiStatusNote, PaintChoicePicker, useAiStatus } from './ResearchPage';
-import { runs, useRuns } from '../../app/runs';
-import { startRun } from './research-runs';
+import { runs, useRuns } from '../../agent/runs';
+import { startRun } from '../../agent/start';
 import { hostOf } from '../../../shared/url.ts';
 
 /**

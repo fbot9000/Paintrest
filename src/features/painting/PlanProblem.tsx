@@ -7,12 +7,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useApp, useView } from '../../app/context';
-import { useRuns } from '../../app/runs';
+import { useRuns } from '../../agent/runs';
 import { pendingPlanProposal } from '../../domain/plan-versions';
 import { subjectReferences } from '../../domain/views';
 import type { PaintingView } from '../../domain/views';
 import { Button, Dialog, Field } from '../../ui/components';
-import { startPlan } from '../workspace/agentRuns';
+import { startPlan } from '../../agent/start';
 
 /** Where the agent's work on the plan stands: running, failed, or a proposal waiting in the workspace. */
 export function PlanProblemStatus({ view }: { view: PaintingView }) {

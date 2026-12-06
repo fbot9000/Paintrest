@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildAgentContext } from '../domain/agent';
 import type { AiGateway, ResearchEvent } from '../domain/ai';
-import { runAgentTurn } from './agent-runner';
+import { runAgentTurn } from '../agent/runner';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
 import { createAgentCommands, createResearchCommands } from './research-commands';

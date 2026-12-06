@@ -4,8 +4,8 @@ import { useView } from '../../app/context';
 import { projectSummary } from '../../domain/views';
 import { imagePool } from '../../domain/review';
 import { Badge } from '../../ui/components';
-import { AgentPanel, AgentPanelProvider, useAgentPanel } from '../agent/AgentPanel';
-import { useAgentLayer } from '../../app/agentLayer';
+import { AgentPanel, AgentPanelProvider, useAgentPanel } from '../../agent/ui/AgentPanel';
+import { useAgentLayer } from '../../agent/ui/agentLayer';
 
 export function ProjectLayout() {
   const { projectId = '' } = useParams();

@@ -3,20 +3,21 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useApp, useCommand, useView } from '../../app/context';
 import { useAiStatus } from '../../app/ai-status';
 import type { AiStatus } from '../../app/ai-status';
-import { runs, useRuns } from '../../app/runs';
-import type { Run } from '../../app/runs';
+import { runs, useRuns } from '../../agent/runs';
+import type { Run } from '../../agent/runs';
 import type { GameFact, GameInfo, GameInfoImage } from '../../domain/ai';
 import type { BggCandidate } from '../../domain/commands';
 import { attachedExpansions, liveExpansionsOfGame, projectSummary } from '../../domain/views';
 import type { Expansion, Game } from '../../domain/types';
 import { searchBgg } from '../../data/bgg-fake';
 import { Badge, Button, Card, Dialog, ErrorNote, Field, FileImage, ImagePicker, InlineText } from '../../ui/components';
-import { LiveSteps } from '../agent/AgentPanel';
-import { applyGameInfo, defaultChoice, differs, lookupResult, startGameLookup } from './gameLookup';
-import type { GameInfoChoice } from './gameLookup';
+import { LiveSteps } from '../../agent/ui/AgentPanel';
+import { applyGameInfo, defaultChoice, differs, lookupResult } from '../../agent/apply';
+import { startGameLookup } from '../../agent/start';
+import type { GameInfoChoice } from '../../agent/apply';
 import './game.css';
 import { hostOf } from '../../../shared/url.ts';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 export function GamePage() {
   const { projectId = '' } = useParams();

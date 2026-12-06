@@ -8,7 +8,7 @@ import { forgetAiStatus } from '../../app/ai-status';
 import type { AiCredentialView, AiTestResult, HostedSearchSetting, HostedSearchTest, SearchCredentialView } from '../../domain/ai';
 import { Badge, Button, Card, Dialog, ErrorNote, Field, Segmented } from '../../ui/components';
 import './settings.css';
-import { setAgentLayer, useAgentLayer } from '../../app/agentLayer';
+import { setAgentLayer, useAgentLayer } from '../../agent/ui/agentLayer';
 
 /** UiB's Responses API (oppgitt av brukeren 9. november 2026). */
 export const UIB_BASE_URL = 'https://models.api.uib.no/v1';

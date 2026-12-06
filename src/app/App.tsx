@@ -8,7 +8,7 @@ import { LibraryLayout } from '../features/library/LibraryLayout';
 import { Button, Dialog } from '../ui/components';
 import { useCommand } from './context';
 import { useSaveStatus } from './saveStatus';
-import { useRuns } from './runs';
+import { useRuns } from '../agent/runs';
 import { Logo } from '../ui/Logo';
 import './shell.css';
 

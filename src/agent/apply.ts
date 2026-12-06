@@ -1,46 +1,16 @@
 /**
- * «Finn med AI» on the game page (brukerønske 11.11.2026): the agent looks up the game's year,
- * publisher and official website, and suggests pictures for its illustration. The run lives in the
- * shared registry, so it keeps going when the user leaves the page. Nothing is stored before the
- * user chooses what to use (applyGameInfo).
+ * What a finished run gives, and how the user's choice becomes data (R-5): the game lookup and
+ * product pictures. Nothing is stored before the user chooses. The runs are started in start.ts.
  */
-import type { useApp } from '../../app/context';
-import { runs } from '../../app/runs';
-import type { Run } from '../../app/runs';
-import { knownSources } from '../../domain/agent';
-import type { GameInfo, GameInfoImage } from '../../domain/ai';
-import type { GamePatch } from '../../domain/commands';
-import type { Game, Id, Tables } from '../../domain/types';
-import { attachedExpansions } from '../../domain/views';
+import type { useApp } from '../app/context';
+import type { Run } from './runs';
+import type { GameInfo, GameInfoImage, PaintImage } from '../domain/ai';
+import type { GamePatch } from '../domain/commands';
+import type { Game, PaintProduct } from '../domain/types';
 
 type App = ReturnType<typeof useApp>;
 
-/** Official pages a game survey already found for the project: the agent opens them first. */
-function officialPages(t: Tables, project_id: Id) {
-  return knownSources(t, project_id)
-    .filter((k) => k.source.role === 'official' && !!k.source.url)
-    .slice(0, 8)
-    .map((k) => ({ url: k.source.url!, title: k.source.title, ...(k.summary ? { summary: k.summary.slice(0, 300) } : {}) }));
-}
-
-export function startGameLookup(app: App, project_id: Id, game: Game) {
-  runs.start(game.id, 'gameinfo', async (onEvent, signal) => {
-    const t = app.store.getTables();
-    const g = t.game[game.id] ?? game;
-    const prompt = `Finn fakta om brettspillet «${g.primary_name}»: utgivelsesår, utgiver og offisiell nettside. `
-      + 'Foreslå også bilder til spillets illustrasjon: forsiden av esken eller hovedillustrasjonen. '
-      + 'Oppgi kilden for hver opplysning; jeg velger selv hva som tas i bruk.';
-    await app.ai.runAgent({
-      context: {},
-      messages: [{ role: 'user', content: prompt }],
-      result_types: [],
-      focus: {
-        kind: 'game_info', game: g.primary_name, year: g.year_published, publishers: g.publishers, website: g.website_url ?? null,
-        expansions: attachedExpansions(t, project_id).map((e) => e.name), known_pages: officialPages(t, project_id),
-      },
-    }, onEvent, signal);
-  }, { label: `Fakta og illustrasjon for ${game.primary_name}`, href: `/p/${project_id}/spill` });
-}
+// The game page.
 
 /** The checked answer of a finished lookup, if it gave one. */
 export function lookupResult(run: Run | null): { message: string; info: GameInfo | null; warnings: string[]; model: string } | null {
@@ -129,4 +99,28 @@ function capital(s: string): string {
 function fileName(url: string, type: string): string {
   const last = (() => { try { return new URL(url).pathname.split('/').filter(Boolean).at(-1) ?? ''; } catch { return ''; } })();
   return /\.[a-z0-9]{2,5}$/i.test(last) ? last.slice(-80) : `illustrasjon.${type.split('/')[1]?.replace(/[^a-z0-9]/g, '') || 'jpg'}`;
+}
+
+// The paint collection.
+
+/** The checked answer of a finished search, if it gave one. */
+export function productImageResult(run: Run | null): { message: string; images: PaintImage[]; uncertainty: string | null; warnings: string[]; model: string } | null {
+  const final = run ? [...run.events].reverse().find((e) => e.type === 'final') : undefined;
+  if (!final || final.type !== 'final') return null;
+  return { message: final.message, images: final.paint_images?.images ?? [], uncertainty: final.paint_images?.uncertainty ?? null, warnings: final.warnings, model: final.model };
+}
+
+/** Fetches the chosen picture through the server (the search's small copy if the site refuses) and stores it with its source. */
+export async function applyProductImage(app: App, p: PaintProduct, img: PaintImage): Promise<void> {
+  let blob: Blob;
+  try {
+    blob = await app.ai.fetchImage(img.image_url).catch((err) => {
+      if (img.thumbnail_url) return app.ai.fetchImage(img.thumbnail_url);
+      throw err;
+    });
+  } catch (e) {
+    throw new Error(`Bildet kunne ikke hentes (${e instanceof Error ? e.message : String(e)}). Velg et annet bilde, eller last det opp selv.`);
+  }
+  if (!blob.type.startsWith('image/')) throw new Error('Adressen ga ikke et bilde. Velg et annet bilde.');
+  await app.cmd.setProductImage(p.id, blob, { image_url: img.image_url, page_url: img.page_url, page_title: img.page_title });
 }

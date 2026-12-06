@@ -2,14 +2,14 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useApp, useView } from '../../app/context';
 import { useAiStatus } from '../../app/ai-status';
-import { startRecipeImprovement } from './research-runs';
+import { startRecipeImprovement } from '../../agent/start';
 import type { RecipePatch, RecipePaintInput, RecipeStepInput } from '../../domain/commands';
 import { catalogProducts, knowledgeImages, libraryTags, libraryTechniques, recipeDetail } from '../../domain/library';
 import type { RecipePaintView } from '../../domain/library';
 import type { Id, MaterialRole, PaintProduct } from '../../domain/types';
 import { Button, Card, ErrorNote, InlineText, OwnershipFlag, ProductName, Swatch } from '../../ui/components';
 import { AutoField, ChipListEditor, EvidenceBadge, KnowledgeGallery, RowTools, SaveState, StatusBadge, moved, useAutosave } from './parts';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 const ROLES: MaterialRole[] = ['base', 'shade', 'layer', 'highlight', 'wash', 'glaze', 'mix', 'other'];
 const ROLE_LABEL: Record<MaterialRole, string> = {

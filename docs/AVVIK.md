@@ -272,6 +272,11 @@ Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 
     - «Annen maling» er beholdt fordi planen kan vise den nye malingen ved steget, og fordi den kan bakes rett inn i neste versjon.
     - Et notat som bakes inn, skrives på slutten av steget som «Notat: …» (før «Merknad: …»).
     - I koden heter det fortsatt «deviation».
+- **Agenten som én modul** (R-5 steg 3, 6. desember 2026). Revisjonen, del 4.3, er fulgt med disse valgene. Antatt av agenten:
+    - `src/data/research-commands.ts`, som sjekker omfanget og godkjenner forslag, står fortsatt i `src/data/`. Det er agentens kommandolag, ved siden av brukerens. `src/agent/apply.ts` har bare spillfakta og produktbilder, der du velger rett fra resultatet.
+    - Malingsimporten er ikke et agentoppdrag med verktøy, men en egen kjøring. Den står fortsatt i `src/features/paints/importStore.ts`.
+    - `ProposalCard` og en felles gjennomgang av forslag er ikke laget. Det hører til felles komponenter i steg 4.
+    - Et nytt oppdrag krever i dag endringer i flere enn tre filer: en fil i `server/agent/missions/`, `instructions.ts`, `loop.ts`, fokuset i `shared/agent.ts` og en start i `src/agent/start.ts`. Revisjonen ber om høyst tre. Budsjett og kontroll står fortsatt i løkka, fordi revisjonen sier at dette er flytting og ikke en ny abstraksjon.
 - **Fargene AI-en foreslår er anslag.** De vises med «≈» i samlingen og merkes som gjettet i importen. De er ikke sjekket mot produsentens farger.
 - **Skrift:** DM Serif Display, DM Sans og DM Mono, lastet fra Google Fonts. Valget er gjort ut fra skjermbildene i Figma og ikke kontrollert mot filen.
 

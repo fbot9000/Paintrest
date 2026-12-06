@@ -6,7 +6,7 @@ import type { ExperienceOutcome, Id } from '../../domain/types';
 import { Button, Dialog, ErrorNote, Field, Segmented } from '../../ui/components';
 import { useAutosave } from './parts';
 import { useAiStatus } from './ResearchPage';
-import { startImprovement } from './research-runs';
+import { startImprovement } from '../../agent/start';
 
 /**
  * Skisse 07 «Enkel erfaring»: optional feedback after trying a technique.

@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useApp, useView } from '../../app/context';
-import type { Run } from '../../app/runs';
+import type { Run } from '../../agent/runs';
 import { planProductRefs, productKey } from '../../domain/agent';
 import { matchProduct } from '../../domain/paints';
 import type { PaintPlanPayload } from '../../domain/agent';
@@ -17,7 +17,7 @@ import { inheritLinks, openDeviations, payloadFromVersion, pendingPlanProposal }
 import type { Id, LocalDeviation, MiniatureSubject, Tables } from '../../domain/types';
 import { isPlanReady, paintingView, subjectPalette, subjectReferences } from '../../domain/views';
 import { Button, ErrorNote } from '../../ui/components';
-import { startPlan } from './agentRuns';
+import { startPlan } from '../../agent/start';
 import { DeviationChoice, toggleBake } from './DeviationChoice';
 import type { Bake } from './DeviationChoice';
 import { ElementBlock, MissingPaints } from './PlanEditor';
@@ -25,7 +25,7 @@ import { PaintTray, usePlanDnd } from './PlanDnd';
 import type { Drag } from './PlanDnd';
 import { addPaint, moveElement, moveStep } from './planMoves';
 import { Outline, PaletteStrip, PlanRead, docFromPayload, docFromView, markChanges } from './PlanDoc';
-import { useAgentLayer } from '../../app/agentLayer';
+import { useAgentLayer } from '../../agent/ui/agentLayer';
 
 function view(t: Tables, s: MiniatureSubject) {
   const proposal = pendingPlanProposal(t, s);

@@ -2,7 +2,7 @@ import { NavLink, Outlet } from 'react-router';
 import { useView } from '../../app/context';
 import { knowledgeTasks, libraryRecipes, libraryTechniques } from '../../domain/library';
 import './library.css';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 /** The global library (bit 7): its own section beside the projects (skisse 01). */
 export function LibraryLayout() {

@@ -5,7 +5,7 @@ import { deletedRecipes, libraryRecipes, libraryTags } from '../../domain/librar
 import type { RecipeCard } from '../../domain/library';
 import { Button, ErrorNote, Swatch } from '../../ui/components';
 import { Chip, EvidenceBadge, SearchBox, StatusBadge } from './parts';
-import { AgentOnly } from '../../app/agentLayer';
+import { AgentOnly } from '../../agent/ui/agentLayer';
 
 type Filter = { kind: 'all' } | { kind: 'method' } | { kind: 'tag'; tag: string };
 

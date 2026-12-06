@@ -11,11 +11,11 @@ import { describeOps, planProductRefs, productKey, proposalTitle } from '../../d
 import { matchProduct } from '../../domain/paints';
 import type { CatalogChangePayload, CatalogSubjectPayload, PaintPlanPayload, ReferenceSelectionPayload, SourceRef } from '../../domain/agent';
 import type { ResearchEvent } from '../../domain/ai';
-import { runs, useRuns } from '../../app/runs';
+import { runs, useRuns } from '../runs';
 import type { AgentChangeSet, Id, ResearchMessage, ResearchProposal, Tables } from '../../domain/types';
 import { ownershipOf, projectSummary } from '../../domain/views';
 import { panelTask } from '../../domain/tasks';
-import { runAgentTurn } from '../../data/agent-runner';
+import { runAgentTurn } from '../runner';
 import { Badge, Button, Dialog, ErrorNote, Field, OwnershipFlag, ProductName, Segmented, Stepper, Swatch } from '../../ui/components';
 import './agent.css';
 import { WaitingForYou, WorkingNow } from './AgentWork';
