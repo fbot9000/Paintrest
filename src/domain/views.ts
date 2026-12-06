@@ -38,6 +38,32 @@ export function physicalStatus(t: Tables, s: MiniatureSubject): PhysicalStatus {
   return 'not_started';
 }
 
+/**
+ * Where a figure stands, shown as a piece on the board (beslutning 6. desember 2026: brikker i stedet for tellere).
+ * The furthest of plan and painting; the data keeps them apart (prinsipp 6).
+ */
+export type Station = 'idea' | 'ready' | 'painting' | 'done';
+
+export const STATION_LABEL: Record<Station, string> = { idea: 'Ikke startet', ready: 'Maleklar', painting: 'Under maling', done: 'Ferdig' };
+
+/** The order of the stations along the board. */
+export const STATIONS: readonly Station[] = ['idea', 'ready', 'painting', 'done'];
+
+export function stationOf(t: Tables, s: MiniatureSubject): Station {
+  const p = physicalStatus(t, s);
+  if (p === 'finished') return 'done';
+  if (p === 'in_progress') return 'painting';
+  if (s.plan_state === 'approved') return 'ready';
+  return 'idea';
+}
+
+/** One piece per physical figure: the finished ones are done, the rest stand where the miniature stands. */
+export function piecesOf(t: Tables, s: MiniatureSubject): Station[] {
+  const at = stationOf(t, s);
+  const done = Math.min(s.finished_count, s.physical_count);
+  return [...Array<Station>(done).fill('done'), ...Array<Station>(s.physical_count - done).fill(at)];
+}
+
 export interface ProjectSummary {
   project: Project;
   game: Game;
@@ -48,6 +74,8 @@ export interface ProjectSummary {
   plans_ready: number;
   in_progress: number;
   cover_file_id: Id | null;
+  /** One piece per physical figure in the project. */
+  pieces: Station[];
 }
 
 export function projectSummary(t: Tables, project_id: Id): ProjectSummary | undefined {
@@ -63,6 +91,7 @@ export function projectSummary(t: Tables, project_id: Id): ProjectSummary | unde
     physical_total: subjects.reduce((n, s) => n + s.physical_count, 0),
     physical_finished: subjects.reduce((n, s) => n + s.finished_count, 0),
     plans_ready: subjects.filter((s) => s.plan_state === 'approved').length,
+    pieces: subjects.flatMap((s) => piecesOf(t, s)),
     in_progress: subjects.filter((s) => physicalStatus(t, s) === 'in_progress').length,
     cover_file_id: game.cover_file_id,
   };

@@ -12,7 +12,6 @@
 .pm-title .eyebrow { color: var(--soft-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-title h1 { font-size: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-bar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
-.pm-count { font-size: 18px; padding: 0 6px; color: var(--moss); }
 .pm-bar .btn-primary { background: var(--on-dark); color: var(--pine); }
 .pm-bar .btn-primary:hover:not(:disabled) { background: #fff; }
 
@@ -143,3 +142,4 @@
 /* Handlelisten fra «Finn fram malingene» (O-18) */
 .pm-shopping { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 4px 0 12px; }
 .pm-shopping a { color: var(--fore); }
+

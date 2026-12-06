@@ -10,13 +10,6 @@
 .mini-img-wrap:hover .mini-img-hint, .mini-img-wrap:focus-visible .mini-img-hint { opacity: 1; }
 @media (hover: none) { .mini-img-hint { opacity: 1; } }
 .mini-img, .mini-img-wrap .img-fallback { width: 100%; height: 100%; object-fit: cover; }
-.mini-status {
-  position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-radius: 4px;
-  font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .04em;
-  background: rgb(247 245 237 / .92); color: var(--ink);
-}
-.status-in_progress .mini-status { background: var(--moss); color: var(--pine); }
-.status-finished .mini-status { background: var(--pine); color: var(--on-dark); }
 .mini-body { flex: 1; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
 .mini-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
 .mini-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
@@ -46,3 +39,6 @@
 /* O-17: a found picture dragged over a miniature card, and the note after a drop. */
 .mini-card.drop-over { outline: 3px solid var(--moss); outline-offset: 2px; }
 .drop-note { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: var(--r-md); background: var(--panel); margin: 0 0 12px; }
+
+/* The figures as pieces (R-7), with what they mean. */
+.minis-pieces { margin: 4px 0 8px; }

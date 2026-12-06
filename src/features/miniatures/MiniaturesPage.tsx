@@ -5,9 +5,9 @@ import { useApp, useCommand, useView } from '../../app/context';
 import type { SubjectPatch } from '../../domain/commands';
 import type { Expansion, Grouping, Id, MiniatureSubject, Tables } from '../../domain/types';
 import type { ReferenceSelectionPayload } from '../../domain/agent';
-import { assetFileId, attachedExpansions, deletedSubjects, liveSubjects, physicalStatus } from '../../domain/views';
-import type { PhysicalStatus } from '../../domain/views';
-import { Badge, Button, Dialog, ErrorNote, Field, FileImage, ImagePicker, Segmented, Stepper } from '../../ui/components';
+import { STATION_LABEL, assetFileId, attachedExpansions, deletedSubjects, liveSubjects, physicalStatus, piecesOf, stationOf } from '../../domain/views';
+import type { PhysicalStatus, Station } from '../../domain/views';
+import { Button, Dialog, ErrorNote, Field, FileImage, ImagePicker, Segmented, Stepper } from '../../ui/components';
 import { useRuns } from '../../app/runs';
 import { useImageDrop } from '../images/dragImages';
 import type { DragEvent } from 'react';
@@ -16,6 +16,7 @@ import { openImages, pendingImageProposals, reviewQueue, savedImageUrls } from '
 import type { ReviewItem } from '../../domain/review';
 import './miniatures.css';
 import { AgentOnly } from '../../app/agentLayer';
+import { PieceLegend, PieceRow } from '../../ui/Pieces';
 
 /** Pictures still open in image proposals (not yet on a miniature, not set aside), per miniature. */
 function pendingImages(t: Tables, project_id: Id): Map<Id, number> {
@@ -33,7 +34,7 @@ type Filter = 'all' | 'base' | string;
 export function MiniaturesPage() {
   const { projectId = '' } = useParams();
   const data = useView((t) => ({
-    subjects: liveSubjects(t, projectId).map((s) => ({ s, status: physicalStatus(t, s), file: assetFileId(t, s.official_asset_id) })),
+    subjects: liveSubjects(t, projectId).map((s) => ({ s, status: physicalStatus(t, s), station: stationOf(t, s), pieces: piecesOf(t, s), file: assetFileId(t, s.official_asset_id) })),
     expansions: attachedExpansions(t, projectId),
     deleted: deletedSubjects(t, projectId),
     game: t.game[t.project[projectId]?.game_id ?? '']?.primary_name ?? '',
@@ -66,9 +67,6 @@ export function MiniaturesPage() {
     if (filter === 'base') return !s.expansion_id;
     return s.expansion_id === filter;
   });
-  const total = data.subjects.reduce((n, x) => n + x.s.physical_count, 0);
-  const done = data.subjects.reduce((n, x) => n + x.s.finished_count, 0);
-  const ready = data.subjects.filter((x) => x.s.plan_state === 'approved').length;
 
   return (
     <main className="page page-wide">
@@ -78,7 +76,7 @@ export function MiniaturesPage() {
           <p className="muted">
             {data.subjects.length === 0
               ? 'Registrer figurer med bare et navn. Bilde, antall og maleplan kan fylles ut senere.'
-              : <><strong className="mono">{done}/{total}</strong> figurer ferdigmalt · {ready} av {data.subjects.length} har maleplan</>}
+              : <><PieceRow pieces={data.subjects.flatMap((x) => x.pieces)} className="minis-pieces" /><PieceLegend /></>}
           </p>
         </div>
         <div className="page-head-actions">
@@ -108,7 +106,7 @@ export function MiniaturesPage() {
             <FilterChip key={e.id} on={filter === e.id} onClick={() => setFilter(e.id)}>{e.name}</FilterChip>
           ))}
           <span className="filters-sep" />
-          <FilterChip on={onlyActive} onClick={() => setOnlyActive((v) => !v)}>Under arbeid</FilterChip>
+          <FilterChip on={onlyActive} onClick={() => setOnlyActive((v) => !v)}>Under maling</FilterChip>
         </div>
       )}
 
@@ -121,13 +119,15 @@ export function MiniaturesPage() {
         <p className="muted">Ingen miniatyrer passer filteret.</p>
       ) : (
         <div className="mini-grid">
-          {shown.map(({ s, status, file }) => (
+          {shown.map(({ s, status, station, pieces, file }) => (
             <MiniCard
               key={s.id}
               drop={drop.dropOn(s.id)}
               over={drop.over === s.id}
               s={s}
               status={status}
+              station={station}
+              pieces={pieces}
               fileId={file}
               expansion={data.expansions.find((e) => e.id === s.expansion_id)}
               onEdit={() => setEditing(s)}
@@ -139,10 +139,8 @@ export function MiniaturesPage() {
               previewUrl={(u) => app.ai.imageProxyUrl(u)}
               onReview={() => startReview(s.id)}
               onAgent={() => navigate(`/p/${projectId}/m/${s.id}/maleplan`)}
-              onPaint={async () => {
-                if (!s.current_plan_version_id) await run((c) => c.createEmptyPlan(s.id));
-                navigate(`/male/${s.id}`);
-              }}
+              // Without a plan there is nothing to paint yet: the plan is made in the workshop.
+              onPaint={() => navigate(s.current_plan_version_id ? `/male/${s.id}` : `/p/${projectId}/m/${s.id}/maleplan`)}
             />
           ))}
         </div>
@@ -184,11 +182,10 @@ function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => voi
   return <button type="button" className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={onClick}>{children}</button>;
 }
 
-const STATUS_LABEL: Record<PhysicalStatus, string> = { not_started: 'Ikke startet', in_progress: 'Under arbeid', finished: 'Ferdig' };
 
-function MiniCard({ s, status, fileId, expansion, onEdit, onPaint, onAgent, onImages, working, pending, review, identifiedNow, previewUrl, onReview, drop, over }: {
+function MiniCard({ s, status, station, pieces, fileId, expansion, onEdit, onPaint, onAgent, onImages, working, pending, review, identifiedNow, previewUrl, onReview, drop, over }: {
   drop: { onDragOver: (e: DragEvent) => void; onDragLeave: () => void; onDrop: (e: DragEvent) => void }; over: boolean;
-  s: MiniatureSubject; status: PhysicalStatus; fileId: string | null; expansion?: Expansion; onEdit: () => void; onPaint: () => void; onAgent: () => void; onImages: () => void; working: boolean;
+  s: MiniatureSubject; status: PhysicalStatus; station: Station; pieces: Station[]; fileId: string | null; expansion?: Expansion; onEdit: () => void; onPaint: () => void; onAgent: () => void; onImages: () => void; working: boolean;
   pending: number; review: ReviewItem | null; identifiedNow: boolean; previewUrl: (u: string) => string; onReview: () => void;
 }) {
   // No picture of its own yet, but the agent has found one: shown as a suggestion, so the list fills up after a survey.
@@ -202,7 +199,6 @@ function MiniCard({ s, status, fileId, expansion, onEdit, onPaint, onAgent, onIm
         <span className="mini-img-hint">{review ? 'Gå gjennom' : 'Åpne verkstedet'}</span>
         {working && <span className="mini-working">Agenten jobber …</span>}
         {identifiedNow && !working && <span className="mini-working">Identifisert</span>}
-        <span className={`mini-status`}>{STATUS_LABEL[status]}</span>
       </button>
       <div className="mini-body">
         <h3><button type="button" className="mini-name" onClick={onImages}>{s.name}</button></h3>
@@ -222,10 +218,8 @@ function MiniCard({ s, status, fileId, expansion, onEdit, onPaint, onAgent, onIm
           </p>
         )}
         <div className="mini-meta">
-          {s.plan_state === 'approved'
-            ? <Badge tone="moss">Maleplan</Badge>
-            : <Badge>Ingen maleplan</Badge>}
-          <span className="mono small">{s.finished_count}/{s.physical_count} ferdig</span>
+          <PieceRow pieces={pieces} />
+          <span className="small">{STATION_LABEL[station]}</span>
         </div>
         <div className="mini-actions">
           <Button variant="primary" onClick={onPaint}>{s.current_plan_version_id ? 'Mal' : 'Lag maleplan'}</Button>

@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { useCommand, useView } from '../../app/context';
 import { projectList } from '../../domain/views';
 import type { ProjectSummary } from '../../domain/views';
-import { Badge, Button, ErrorNote, FileImage } from '../../ui/components';
+import { Button, ErrorNote, FileImage } from '../../ui/components';
 import './projects.css';
+import { PieceRow } from '../../ui/Pieces';
 
 export function ProjectsPage() {
   const { live, deleted } = useView(projectList);
@@ -62,7 +63,6 @@ export function ProjectsPage() {
 }
 
 function ProjectCard({ p }: { p: ProjectSummary }) {
-  const pct = p.physical_total ? Math.round((p.physical_finished / p.physical_total) * 100) : 0;
   return (
     <Link to={`/p/${p.project.id}/spill`} className="project-card">
       <FileImage fileId={p.cover_file_id} alt="" className="project-cover" fallback={<span>Ingen illustrasjon</span>} />
@@ -73,19 +73,7 @@ function ProjectCard({ p }: { p: ProjectSummary }) {
         {p.subject_count === 0 ? (
           <p className="small muted">Ingen miniatyrer ennå</p>
         ) : (
-          <div className="progress-block">
-            <div className="progress-line">
-              <strong>{p.physical_finished} / {p.physical_total}</strong>
-              <span className="small muted">figurer ferdigmalt</span>
-            </div>
-            <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Malefremdrift">
-              <span style={{ width: `${pct}%` }} />
-            </div>
-            <div className="chips">
-              <Badge tone="moss">{p.plans_ready} av {p.subject_count} har maleplan</Badge>
-              {p.in_progress > 0 && <Badge>{p.in_progress} under arbeid</Badge>}
-            </div>
-          </div>
+          <PieceRow pieces={p.pieces} className="project-pieces pieces-on-dark" />
         )}
       </div>
     </Link>

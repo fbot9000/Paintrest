@@ -11,12 +11,9 @@
 .project-card .img-fallback { height: 190px; background: var(--fore); color: var(--soft-dark); }
 .project-card-body { padding: 18px 20px 20px; display: grid; gap: 8px; }
 .project-card .eyebrow, .project-card .muted { color: var(--soft-dark); }
-.progress-block { display: grid; gap: 8px; margin-top: 6px; }
-.progress-line { display: flex; align-items: baseline; gap: 8px; }
-.progress-line strong { font: 500 20px var(--font-mono); }
-.bar { height: 6px; border-radius: 3px; background: var(--fore); overflow: hidden; }
-.bar span { display: block; height: 100%; background: var(--moss); }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .deleted ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
 .deleted li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+
+/* The figures as pieces on the board (R-7). */
+.project-pieces { margin-top: 8px; }

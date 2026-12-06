@@ -99,3 +99,17 @@
 }
 h1.inline-text, h2.inline-text { font-family: var(--font-serif); }
 input.inline-input.h1 { font: 400 34px/1.1 var(--font-serif); }
+
+/* Pieces on the board (R-7): one per figure. Empty = not started, a dot = maleklar, half = being painted, full = finished. */
+.piece { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; border: 1.5px solid var(--fore); background: var(--card); }
+.piece-ready { background: radial-gradient(circle, var(--fore) 35%, var(--card) 40%); }
+.piece-painting { background: linear-gradient(90deg, var(--fore) 50%, var(--card) 50%); }
+.piece-done { background: var(--fore); }
+/* On a dark surface: empty = outline, maleklar = light ring with a dot, half = being painted, full = finished. */
+.pieces-on-dark .piece { border-color: var(--moss); background: transparent; }
+.pieces-on-dark .piece-ready { background: radial-gradient(circle, var(--moss) 35%, transparent 40%); }
+.pieces-on-dark .piece-painting { background: linear-gradient(90deg, var(--moss) 50%, transparent 50%); }
+.pieces-on-dark .piece-done { background: var(--moss); }
+.piece-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.piece-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.piece-legend > span { display: inline-flex; gap: 6px; align-items: center; }

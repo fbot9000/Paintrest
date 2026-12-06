@@ -8,7 +8,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { useCommand, useView } from '../../app/context';
 import type { DeviationKind, Id, LocalDeviation, PaintProduct, Tables } from '../../domain/types';
-import { ownershipOf, paintingView, productList } from '../../domain/views';
+import { ownershipOf, paintingView, piecesOf, productList } from '../../domain/views';
+import { PieceRow } from '../../ui/Pieces';
 import { shoppingList } from '../../domain/shopping';
 import type { ElementView, MaterialView, PaintingView, StepView } from '../../domain/views';
 import { Logo } from '../../ui/Logo';
@@ -25,6 +26,7 @@ const ROLE_LABEL: Record<string, string> = {
 export function PaintingMode() {
   const { subjectId = '' } = useParams();
   const view = useView((t) => paintingView(t, subjectId), [subjectId]);
+  const pieces = useView((t) => (t.miniature_subject[subjectId] ? piecesOf(t, t.miniature_subject[subjectId]!) : []), [subjectId]);
   const products = useView(liveProducts);
   const { run, error, clearError } = useCommand();
   const [openId, setOpenId] = useState<Id | null>(null);
@@ -68,7 +70,7 @@ export function PaintingMode() {
           <h1>{s.name}</h1>
         </div>
         <div className="pm-bar-actions">
-          <span className="pm-count mono" aria-label="Ferdigmalt">{s.finished_count}/{s.physical_count}</span>
+          <PieceRow pieces={pieces} className="pm-pieces pieces-on-dark" />
           {left > 0 && (
             <button
               type="button"

@@ -26,6 +26,17 @@ Bildet hentes gjennom serveren (det lille bildet fra bildesøket hvis originalsi
 
 **Nettsiden** står også under utgiver, og kan skrives inn for hånd («cmon.com/zombicide» får https://). Skriv «—» for å fjerne den. Agentene får nettsiden i prosjektets kontekst. Sider kartleggingen har merket som offisielle, åpner oppslaget først.
 
+## Brikkene: hvor figurene står
+
+Hver figur er en brikke, på forsiden, i miniatyrlisten, på kortene og i Painting Mode. En malegruppe med tre figurer har tre brikker. Brikken viser hvor figuren står:
+
+- **Tom:** ikke startet
+- **Prikk:** maleklar
+- **Halv:** under maling
+- **Full:** ferdig
+
+Det står ingen tall eller fremdriftsstolper. Tallene leses opp for skjermlesere. Har en miniatyr ingen maleplan, åpner «Lag maleplan» på kortet Maleplan-fanen i verkstedet.
+
 ## Miniatyrverkstedet
 
 Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for miniatyren, som bruker hele skjermen:
