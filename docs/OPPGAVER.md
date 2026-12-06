@@ -44,7 +44,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-5 Kodegrensene
 
-- **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026). Steg 1–4 er ferdige. Steg 5, for de to kriteriene for koden som ikke er oppfylt ennå (se «I dag»), er lagt til i planen og ikke startet
+- **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026). Steg 1–4 er ferdige. Steg 5, for de to kriteriene for koden som ikke er oppfylt ennå (se «I dag»), er lagt til i planen og pågår
 - **Avhenger av:** R-1. Steg 1 (felles typer for klienten og serveren, og døde rester) kan starte straks
 - **Berører:** `server/`, `src/`
 - **I dag:** agenten er spredt over mange filer, og noen ting kan opprettes flere steder (revisjonen 2.7). Etter steg 1 står meldingene mellom klienten og serveren for agenten og malingsimporten i `shared/`, og `hostOf`, `record` og `must` finnes ett sted. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`), og agenten og importen kjenner igjen malinger med samme regel. Etter steg 3 står agenten i `server/agent/`, med ett oppdrag per fil i `missions/`, og i nettleseren i `src/agent/` (kjøringene, start, resultat og agentkolonnen). Etter steg 4 sjekker `server/layers.test.ts` lagene, og Chip, SearchBox og CSS-en for filtre og søk står i `src/ui/`. Ikke oppfylt ennå: seks filer er over 600 linjer (`research-commands.ts`, `domain/agent.ts`, `local-commands.ts`, `domain/paints.ts`, `PaintingMode.tsx` og `AgentPanel.tsx`), og et nytt agentoppdrag krever endringer i fem filer, ikke høyst tre. Typene for innstillingene (AI-nøkkelen og søket) er ikke flyttet ennå, fordi serveren lagrer en annen form enn den sender.
