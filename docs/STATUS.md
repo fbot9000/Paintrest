@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 6. desember 2026, etter R-7 steg 6 (notat ved malepulten).
+**Sist oppdatert:** 6. desember 2026, etter R-7 (kjernen virker helt).
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 
@@ -14,6 +14,7 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 | `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 417 kB (124 kB gzip), og sidene lastes når de åpnes (O-10) |
 | Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Antakelser» i [AVVIK.md](AVVIK.md) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |
+| Kjernen med ekte data | Prøvd på Macen 6. desember med en kopi av dataene: plan → maleklar → Painting Mode i iPad-størrelse → ferdig (R-7). Ikke prøvd på en ekte iPad |
 
 ## Bygget
 

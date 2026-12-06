@@ -60,7 +60,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-7 Kjernen virker helt
 
-- **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026)
+- **Status:** ferdig 6. desember 2026 (Claude Code-økt på Macen). En ekte iPad prøves i testversjon 2 (R-8)
 - **Avhenger av:** R-2
 - **Berører:** `src/features/workspace/`, `src/features/painting/`, `src/features/miniatures/`, `src/features/projects/`, `src/features/images/`, `src/features/agent/`, innstillingene og toppen i `src/app/App.tsx`, datamodellen for planer og avvik
 - **I dag:** mye virker nesten, men ingen flyt er prøvd fra start til slutt med ekte data. Innholdet er bestemt 6. desember ([beslutningen](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)): maleklar i stedet for godkjent, bilde per steg, notat ved malepulten, brikker i stedet for tellere, og agentkolonnen bak en innstilling. Del 2 av R-2 la til samme dag ([beslutningen](beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)): de valgte bildene som tavle på Bilder-fanen, én bryter som også skjuler AI-knappene og «Fordel bilder», og bare «Lagret» i toppen.
@@ -71,7 +71,12 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
   4. Maleklar i stedet for godkjent. Ferdig 6. desember. Dataene endres ikke: en godkjent plan er maleklar (se AVVIK.md)
   5. Bilde per steg. Ferdig 6. desember
   6. Notat ved malepulten i stedet for «Rediger». Ferdig 6. desember. Dataene endres ikke: avvikene vises som notater (se AVVIK.md)
-  7. Hele kjernen prøvd på Macen med en kopi av dine data
+  7. Hele kjernen prøvd på Macen med en kopi av dine data. Ferdig 6. desember:
+     - Kopien hadde 53 miniatyrer i 3 prosjekter, 6 godkjente planer og ingen avvik. De 6 planene ble maleklare uten at noe ble flyttet.
+     - På Balor (Avalon) ble en plan skrevet, lagret under arbeid («Fortsett planen» på kortet), merket maleklar og fulgt i Painting Mode i iPad-størrelse (1024 × 768): bilde ved steget, notat, delen ferdig og figuren ferdig. Notatet ble låst med ferdigstillingen, og brikken gikk fra tom til full.
+     - En av de gamle planene (Merlin) åpnet som før i Painting Mode.
+     - Originalen i `data/` ble ikke endret. Kopien er slettet.
+     - Ikke prøvd: en ekte iPad og agentens deler (agenten er av).
 - **Ferdig når:** du kan lage en plan, avgjøre at den er maleklar og følge den på iPad ved malepulten, og det er prøvd på Macen med ekte data.
 
 ### R-8 Testversjon 2

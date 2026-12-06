@@ -28,7 +28,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  │
  ├── R-2  Vurder grensesnittet: hva er verdt å bevare    ferdig 6. des
  │     │
- │     └── R-7  Kjernen virker helt: plan → maleklar → malepulten på iPad
+ │     └── R-7  Kjernen virker helt: plan → maleklar → malepulten på iPad   ferdig 6. des
  │            │
  │            └── R-8  Testversjon 2, med tilbakemelding
  │
@@ -97,7 +97,7 @@ D1–D14 står i revisjonen, del 7. Status 6. desember:
 | D11 | Bildejakten | Delvis: en felles bildeinnboks kommer etter R-7, og agentens funn kan havne der ([6. des](../beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)). Resten er åpent |
 | D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |
 | D13 | Forsøkene i datamodellen (`PROTOTYPE`) | Åpen |
-| D14 | Hvor verifiseringen skjer | Delvis: R-7 prøves på Macen med ekte data |
+| D14 | Hvor verifiseringen skjer | Delvis: R-7 er prøvd på Macen med en kopi av dataene (6. des). En ekte iPad prøves i R-8 |
 
 ## Fra del A av VURDERING til prinsippene
 
