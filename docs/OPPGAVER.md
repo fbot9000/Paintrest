@@ -44,7 +44,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-5 Kodegrensene
 
-- **Status:** ledig. Steg 1 og 2 er ferdige (6. desember 2026), og steg 3 er neste
+- **Status:** pågår (Claude Code-økt på Macen, 6. desember 2026). Steg 1 og 2 er ferdige, og steg 3 er i gang
 - **Avhenger av:** R-1. Steg 1 (felles typer for klienten og serveren, og døde rester) kan starte straks
 - **Berører:** `server/`, `src/`
 - **I dag:** agenten er spredt over mange filer, og noen ting kan opprettes flere steder (revisjonen 2.7). Etter steg 1 står meldingene mellom klienten og serveren for agenten og malingsimporten i `shared/`, og `hostOf`, `record` og `must` finnes ett sted. Etter steg 2 opprettes hver ting ett sted (`src/data/rows.ts`), og agenten og importen kjenner igjen malinger med samme regel. Typene for innstillingene (AI-nøkkelen og søket) er ikke flyttet ennå, fordi serveren lagrer en annen form enn den sender.
