@@ -8,9 +8,9 @@ import { Link } from 'react-router';
 import { matchProduct } from '../../domain/paints';
 import type { PaintPlanPayload } from '../../domain/agent';
 import type { ElementKind, MaterialRole, Tables } from '../../domain/types';
-import type { PaintingView } from '../../domain/views';
-import { ownershipOf } from '../../domain/views';
-import { Swatch } from '../../ui/components';
+import type { PaintingView, ReferenceView } from '../../domain/views';
+import { assetReference, ownershipOf } from '../../domain/views';
+import { FileImage, Swatch } from '../../ui/components';
 
 export const ROLE_LABEL: Record<MaterialRole, string> = {
   base: 'Base', shade: 'Shade', layer: 'Lag', highlight: 'Høylys', wash: 'Wash', glaze: 'Glasur', mix: 'Blanding', other: 'Annet',
@@ -43,7 +43,17 @@ export interface DocStep {
   /** O-2: the step's technique and recipe. Undefined: not stated (an agent's proposal keeps the earlier step's). */
   technique?: DocLink | null;
   recipe?: DocLink | null;
+  /** R-7: how the step looks when it is right. Undefined: not stated (kept from the earlier step). */
+  image?: DocImage | null;
 }
+
+export interface DocImage {
+  id: string;
+  file_id: string | null;
+  label: string;
+}
+
+const image = (r: ReferenceView | null): DocImage | null => (r ? { id: r.asset.id, file_id: r.file_id, label: r.label } : null);
 
 const link = (row: { id: string; name: string } | undefined | null): DocLink | null => (row ? { id: row.id, name: row.name } : null);
 
@@ -63,6 +73,7 @@ export function docFromPayload(t: Tables, p: PaintPlanPayload): DocElement[] {
       instruction: st.instruction, change: null,
       technique: st.technique_id === undefined ? undefined : link(st.technique_id ? t.technique[st.technique_id] : null),
       recipe: st.recipe_id === undefined ? undefined : link(st.recipe_id ? t.recipe[st.recipe_id] : null),
+      image: st.image_asset_id === undefined ? undefined : image(st.image_asset_id ? assetReference(t, st.image_asset_id) : null),
       mix: st.mix ? st.mix.components.map((c) => `${c.parts} ${c.product.name}`).join(' + ') : null,
       materials: st.materials.map((m) => {
         const match = matchProduct(t, m.product);
@@ -81,7 +92,7 @@ export function docFromView(v: PaintingView): DocElement[] {
     name: ev.element.name, key: ev.element.id, kind: ev.element.kind, change: null,
     steps: ev.steps.map((sv) => ({
       instruction: sv.step.instruction, change: null, mix: null,
-      technique: link(sv.technique), recipe: link(sv.recipe),
+      technique: link(sv.technique), recipe: link(sv.recipe), image: image(sv.image),
       materials: sv.materials.map((m) => ({
         name: m.product.name, maker: [m.product.manufacturer, m.product.range_name].filter(Boolean).join(' · ') || null,
         hex: m.product.swatch_hex, role: m.material.role, role_label: m.material.role_label ?? null, status: m.ownership,
@@ -92,8 +103,8 @@ export function docFromView(v: PaintingView): DocElement[] {
 
 const sig = (s: DocStep) => `${s.instruction.trim()}|${s.materials.map((m) => `${m.name}:${m.role}`).sort().join(',')}`;
 /** A link that is not stated (undefined) is kept from the earlier step, so it is not a change. */
-const sameLink = (a: DocLink | null | undefined, b: DocLink | null | undefined) => a === undefined || b === undefined || (a?.id ?? null) === (b?.id ?? null);
-const sameStep = (a: DocStep, b: DocStep) => sig(a) === sig(b) && sameLink(a.technique, b.technique) && sameLink(a.recipe, b.recipe);
+const sameLink = (a: { id: string } | null | undefined, b: { id: string } | null | undefined) => a === undefined || b === undefined || (a?.id ?? null) === (b?.id ?? null);
+const sameStep = (a: DocStep, b: DocStep) => sig(a) === sig(b) && sameLink(a.technique, b.technique) && sameLink(a.recipe, b.recipe) && sameLink(a.image, b.image);
 
 /** Marks new and changed steps compared with the current version (matched by part, then name, and position). */
 export function markChanges(next: DocElement[], current: DocElement[]): { elements: DocElement[]; changed: number; added: number; removed: string[] } {
@@ -172,7 +183,8 @@ export function ChangeBadge({ change }: { change: Change }) {
 /** Read-only step: instruction and paints. */
 export function StepRead({ s, actions }: { s: DocStep; actions?: ReactNode }) {
   return (
-    <div className={`pd-step ${s.change ?? ''}`}>
+    <div className={`pd-step ${s.change ?? ''} ${s.image ? 'has-img' : ''}`}>
+      {s.image && <FileImage fileId={s.image.file_id} alt={`Slik ser steget ut: ${s.image.label}`} className="pd-step-img" />}
       <p>{s.instruction || <em className="muted">Ingen instruks</em>} <ChangeBadge change={s.change} /></p>
       {(s.materials.length > 0 || s.mix) && (
         <div className="pd-paints">

@@ -11,7 +11,7 @@ import type { DeviationKind, Id, LocalDeviation, PaintProduct, Tables } from '..
 import { isPlanReady, ownershipOf, paintingView, piecesOf, productList } from '../../domain/views';
 import { PieceRow } from '../../ui/Pieces';
 import { shoppingList } from '../../domain/shopping';
-import type { ElementView, MaterialView, PaintingView, StepView } from '../../domain/views';
+import type { ElementView, MaterialView, PaintingView, ReferenceView, StepView } from '../../domain/views';
 import { Logo } from '../../ui/Logo';
 import {
   Badge, Button, Dialog, ErrorNote, Field, FileImage, OwnershipFlag, ProductName, Segmented, Stepper, Swatch,
@@ -31,7 +31,8 @@ export function PaintingMode() {
   const { run, error, clearError } = useCommand();
   const [openId, setOpenId] = useState<Id | null>(null);
   const [refIndex, setRefIndex] = useState(0);
-  const [zoom, setZoom] = useState(false);
+  /** The image shown large: a reference, or a step's image. */
+  const [zoom, setZoom] = useState<ReferenceView | null>(null);
   const [listOpen, setListOpen] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
   const [problemOpen, setProblemOpen] = useState(false);
@@ -91,7 +92,7 @@ export function PaintingMode() {
       <ErrorNote error={error} onClose={clearError} />
 
       <div className="pm-body">
-        <References view={view} index={refIndex} onIndex={setRefIndex} onZoom={() => setZoom(true)} />
+        <References view={view} index={refIndex} onIndex={setRefIndex} onZoom={() => setZoom(view.references[refIndex] ?? null)} />
 
         <section className="pm-plan" aria-label="Maleplan">
           <PlanProblemStatus view={view} />
@@ -119,6 +120,7 @@ export function PaintingMode() {
               onGroupCount={(n) => run((c) => c.setGroupProgress(s.id, open.element.id, n))}
               onDeviation={(step) => setDeviationFor({ element: open, step })}
               onRemoveDeviation={(id) => run((c) => c.deleteDeviation(id))}
+              onZoom={setZoom}
             />
           ) : (
             <Overview view={view} onOpen={select} onRemoveDeviation={(id) => run((c) => c.deleteDeviation(id))} />
@@ -126,9 +128,9 @@ export function PaintingMode() {
         </section>
       </div>
 
-      {zoom && view.references[refIndex] && (
-        <div className="pm-zoom" role="dialog" aria-label="Forstørret referanse" onClick={() => setZoom(false)}>
-          <FileImage fileId={view.references[refIndex]!.file_id} alt={view.references[refIndex]!.label} className="pm-zoom-img" />
+      {zoom && (
+        <div className="pm-zoom" role="dialog" aria-label="Forstørret bilde" onClick={() => setZoom(null)}>
+          <FileImage fileId={zoom.file_id} alt={zoom.label} className="pm-zoom-img" />
           <button type="button" className="pm-zoom-close">Lukk</button>
         </div>
       )}
@@ -305,11 +307,12 @@ function Overview({ view, onOpen, onRemoveDeviation }: { view: PaintingView; onO
 
 // ---------- Del ----------
 
-function PartDetail({ ev, isGroup, physical, texts, onBack, onPrev, onNext, onDone, onGroupCount, onDeviation, onRemoveDeviation }: {
+function PartDetail({ ev, isGroup, physical, texts, onBack, onPrev, onNext, onDone, onGroupCount, onDeviation, onRemoveDeviation, onZoom }: {
   ev: ElementView; isGroup: boolean; physical: number; texts: Record<Id, string>;
   onBack: () => void; onPrev?: () => void; onNext?: () => void;
   onDone: (done: boolean) => void; onGroupCount: (n: number) => void;
   onDeviation: (step: StepView | null) => void; onRemoveDeviation: (id: Id) => void;
+  onZoom: (image: ReferenceView) => void;
 }) {
   return (
     <div className="pm-part">
@@ -327,8 +330,13 @@ function PartDetail({ ev, isGroup, physical, texts, onBack, onPrev, onNext, onDo
 
       <ol className="pm-steps">
         {ev.steps.map((sv, i) => (
-          <li key={sv.step.id} className="pm-step">
+          <li key={sv.step.id} className={`pm-step ${sv.image ? 'has-img' : ''}`}>
             <span className="pm-step-n mono">{i + 1}</span>
+            {sv.image && (
+              <button type="button" className="pm-step-img" onClick={() => onZoom(sv.image!)} aria-label={`Forstørr bildet av steg ${i + 1}: ${sv.image.label}`}>
+                <FileImage fileId={sv.image.file_id} alt="" />
+              </button>
+            )}
             <div className="pm-step-body">
               <InstructionWithDeviations sv={sv} onRemove={onRemoveDeviation} texts={texts} />
               {sv.materials.length > 0 && (

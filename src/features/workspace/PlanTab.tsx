@@ -15,7 +15,7 @@ import { matchProduct } from '../../domain/paints';
 import type { PaintPlanPayload } from '../../domain/agent';
 import { inheritLinks, openDeviations, payloadFromVersion, pendingPlanProposal } from '../../domain/plan-versions';
 import type { Id, LocalDeviation, MiniatureSubject, Tables } from '../../domain/types';
-import { isPlanReady, paintingView, subjectPalette } from '../../domain/views';
+import { isPlanReady, paintingView, subjectPalette, subjectReferences } from '../../domain/views';
 import { Button, ErrorNote } from '../../ui/components';
 import { startPlan } from './agentRuns';
 import { DeviationChoice, toggleBake } from './DeviationChoice';
@@ -37,6 +37,7 @@ function view(t: Tables, s: MiniatureSubject) {
     // O-19: the paints to drag into steps: the miniature's own palette, one per paint.
     tray: [...new Map(subjectPalette(t, s).map((p) => [p.product.id, { product: p.product, role_label: p.entry.role_label }])).values()],
     products: Object.values(t.paint_product).filter((p) => !p.deleted_at).sort((a, b) => a.name.localeCompare(b.name, 'nb')),
+    images: subjectReferences(t, s),
     t,
   };
 }
@@ -281,7 +282,7 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
               })).values()]} dnd={dnd} />
               <div className="pd-elements">
                 {draft.elements.map((el, ei) => (
-                  <ElementBlock key={ei} el={el} doc={shown[ei]!} index={ei} products={data.products} t={data.t} editAll={editAll}
+                  <ElementBlock key={ei} el={el} doc={shown[ei]!} index={ei} products={data.products} t={data.t} images={data.images} editAll={editAll}
                     onChange={(fn) => update((d) => fn(d.elements[ei]!))}
                     onRemove={() => update((d) => { d.elements.splice(ei, 1); })}
                     onMove={(dir) => update((d) => { const [x] = d.elements.splice(ei, 1); d.elements.splice(Math.max(0, ei + dir), 0, x!); })}

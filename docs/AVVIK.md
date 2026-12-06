@@ -263,6 +263,10 @@ Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 
     - Et forslag fra agenten tas i bruk med «Ta i bruk» og blir liggende under arbeid. Agentens andre forslag (bilder, malinger, biblioteket) heter fortsatt «Godkjenn».
     - Du kan male etter en plan som er under arbeid. Painting Mode sier fra, men stopper deg ikke.
     - Handlelisten tar bare med maleklare planer. En miniatyr med en plan under arbeid står som «ikke startet» til den er maleklar eller under maling.
+- **Bilde per steg** (R-7, [beslutningen](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)) bruker `plan_step_asset`, som fantes i datamodellen, men ikke var i bruk. Antatt av agenten:
+    - Et steg har høyst ett bilde, og det velges blant miniatyrens bilder. Du kan ikke laste opp et bilde rett i steget.
+    - Agenten velger ikke bilder. Et steg den beholder, får bildet fra forrige versjon, som teknikken og oppskriften.
+    - Et bilde som er slettet fra appen, faller bort når en ny versjon lagres. Lagringen stopper ikke.
 - **Fargene AI-en foreslår er anslag.** De vises med «≈» i samlingen og merkes som gjettet i importen. De er ikke sjekket mot produsentens farger.
 - **Skrift:** DM Serif Display, DM Sans og DM Mono, lastet fra Google Fonts. Valget er gjort ut fra skjermbildene i Figma og ikke kontrollert mot filen.
 

@@ -8,7 +8,7 @@ import type {
   Ownership, PaintCompletion, PaintPlanVersion, PaintProduct, PlanElement, PlanStep,
   LinkUse, Project, Recipe, SourceAsset, Source, StepMaterial, Tables, Technique,
 } from './types';
-import { deviationBody } from './plan-versions';
+import { deviationBody, stepImage } from './plan-versions';
 
 export function liveExpansionsOfGame(t: Tables, game_id: Id): Expansion[] {
   return Object.values(t.expansion)
@@ -157,6 +157,8 @@ export interface StepView {
   /** O-2 (7.7): the technique and recipe from the library the step uses, also when hidden from the library since. */
   technique: Technique | null;
   recipe: Recipe | null;
+  /** R-7: how the step looks when it is right. */
+  image: ReferenceView | null;
   materials: MaterialView[];
   mix: MixView | null;
   deviations: LocalDeviation[];
@@ -278,6 +280,7 @@ export function paintingView(t: Tables, subject_id: Id): PaintingView | undefine
                 step, materials, mix, deviations: stepDevs,
                 technique: step.technique_version_id ? t.technique[step.technique_version_id] ?? null : null,
                 recipe: step.recipe_version_id ? t.recipe[step.recipe_version_id] ?? null : null,
+                image: stepReference(t, step.id),
               };
             });
           return {
@@ -312,6 +315,19 @@ export function paintingView(t: Tables, subject_id: Id): PaintingView | undefine
 }
 
 /** Official image first, then visual references linked to the subject (datamodell v3 §11). */
+/** R-7: the image a step shows, as a reference (plan_step_asset, one per step). */
+export function stepReference(t: Tables, step_id: Id): ReferenceView | null {
+  const id = stepImage(t, step_id);
+  return id ? assetReference(t, id) : null;
+}
+
+/** An image as a reference, or null when it or its source is gone. */
+export function assetReference(t: Tables, asset_id: Id): ReferenceView | null {
+  const asset = t.source_asset[asset_id];
+  const source = asset && !asset.deleted_at ? t.source[asset.source_id] : undefined;
+  return asset && source ? { asset, source, file_id: asset.file_id, label: asset.caption ?? source.title } : null;
+}
+
 export function subjectReferences(t: Tables, subject: MiniatureSubject): ReferenceView[] {
   const out: ReferenceView[] = [];
   const seen = new Set<Id>();

@@ -53,6 +53,7 @@ export function payloadFromVersion(t: Tables, version_id: Id): PaintPlanPayload 
         const mg = Object.values(t.mix_group).find((g) => g.step_id === s.id);
         return {
           instruction: s.instruction, from_step_id: s.id, technique_id: s.technique_version_id, recipe_id: s.recipe_version_id,
+          image_asset_id: stepImage(t, s.id),
           materials: Object.values(t.step_material).filter((m) => m.step_id === s.id).sort(byPosition)
             .map((m) => ({ product: ref(m.product_id), role: m.role, role_label: m.role_label })),
           mix: mg
@@ -210,12 +211,18 @@ export function pendingPlanProposal(t: Tables, s: MiniatureSubject): ResearchPro
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0] ?? null;
 }
 
+/** R-7: the image a step shows (plan_step_asset), if it still exists. One per step. */
+export function stepImage(t: Tables, step_id: Id): Id | null {
+  const row = t.plan_step_asset.find((x) => x.step_id === step_id && t.source_asset[x.source_asset_id] && !t.source_asset[x.source_asset_id]!.deleted_at);
+  return row?.source_asset_id ?? null;
+}
+
 /**
  * O-2: an agent's proposal does not state the steps' technique and recipe. A step found in the
  * earlier version keeps its own; this writes that into the draft, so the user sees it and can change it.
  */
 export function inheritLinks(t: Tables, prev_version_id: Id | null, p: PaintPlanPayload): PaintPlanPayload {
-  if (!p.elements.some((e) => e.steps.some((s) => s.technique_id === undefined || s.recipe_id === undefined))) return p;
+  if (!p.elements.some((e) => e.steps.some((s) => s.technique_id === undefined || s.recipe_id === undefined || s.image_asset_id === undefined))) return p;
   const m = matchVersion(t, prev_version_id, p);
   return {
     ...p,
@@ -227,6 +234,7 @@ export function inheritLinks(t: Tables, prev_version_id: Id | null, p: PaintPlan
           ...s,
           technique_id: s.technique_id !== undefined ? s.technique_id : old?.technique_version_id ?? null,
           recipe_id: s.recipe_id !== undefined ? s.recipe_id : old?.recipe_version_id ?? null,
+          image_asset_id: s.image_asset_id !== undefined ? s.image_asset_id : old ? stepImage(t, old.id) : null,
         };
       }),
     })),

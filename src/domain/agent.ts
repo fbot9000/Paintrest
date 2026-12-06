@@ -146,6 +146,11 @@ export interface PlanStepPayload {
    */
   technique_id?: Id | null;
   recipe_id?: Id | null;
+  /**
+   * R-7: one of the miniature's images, showing how the step looks when it is right (plan_step_asset).
+   * Left out (undefined) by the agent, like the links above: a step found in the earlier version keeps its image.
+   */
+  image_asset_id?: Id | null;
   materials: PlanMaterialPayload[];
   mix: { label: string | null; components: { product: ProductRef; parts: number }[] } | null;
 }

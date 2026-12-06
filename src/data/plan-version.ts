@@ -11,7 +11,7 @@ import { CommandError } from '../domain/commands';
 import { newId, now } from '../domain/ids';
 import { productKey } from '../domain/agent';
 import type { PaintPlanPayload } from '../domain/agent';
-import { matchVersion, openDeviations, versionElements } from '../domain/plan-versions';
+import { matchVersion, openDeviations, stepImage, versionElements } from '../domain/plan-versions';
 import type { ChangeAction, Id, MiniatureSubject, Tables, VersionOrigin } from '../domain/types';
 
 export type RecordFn = (target_type: string, target_id: Id, action: ChangeAction, from?: Id | null, to?: Id | null) => void;
@@ -61,6 +61,10 @@ export function writePlanVersion(t: Tables, { subject: s, payload: plan, product
       if (technique && !t.technique[technique]) throw new CommandError('Teknikken i steget finnes ikke i biblioteket');
       if (recipe && !t.recipe[recipe]) throw new CommandError('Oppskriften i steget finnes ikke i biblioteket');
       t.plan_step[sid] = { id: sid, element_id: eid, position: si, instruction: st.instruction, technique_version_id: technique, recipe_version_id: recipe };
+      // R-7: the step's image. An image removed from the app since is left out, not refused.
+      const image = st.image_asset_id !== undefined ? st.image_asset_id ?? null : oldStep ? stepImage(t, oldStep) : null;
+      const asset = image ? t.source_asset[image] : undefined;
+      if (asset && !asset.deleted_at) t.plan_step_asset.push({ step_id: sid, source_asset_id: asset.id });
       if (oldStep) stepMap.set(oldStep, sid);
       st.materials.forEach((m, mi) => {
         const product_id = products[productKey(m.product)];

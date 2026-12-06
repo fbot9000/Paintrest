@@ -174,3 +174,14 @@ li.drop-over.drop-paint { outline: 2px dashed var(--moss); outline-offset: 2px; 
 .pd-add-picked { margin-right: 8px; font-weight: 600; }
 .plan-step-row { display: grid; gap: 4px; }
 .plan-step-move { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* R-7: an image per step, showing how it looks when it is right. */
+.pd-step.has-img { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 14px; }
+.pd-step.has-img > :not(.pd-step-img):not(.pd-step-actions) { grid-column: 1; }
+.pd-step-img { grid-column: 2; grid-row: 1 / span 4; width: 96px; height: 96px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); }
+.plan-step-img { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.plan-step-img button { padding: 0; border: 0; border-radius: var(--r-sm); background: none; cursor: pointer; line-height: 0; opacity: .6; }
+.plan-step-img button:hover { opacity: 1; }
+.plan-step-img button[aria-pressed='true'] { opacity: 1; outline: 3px solid var(--fore); outline-offset: 2px; }
+.plan-step-img img, .plan-step-img .img-fallback { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
+.plan-step-img-none { margin: 0; }

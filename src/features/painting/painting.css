@@ -69,6 +69,11 @@
 .pm-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .pm-step { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
 .pm-step-extra { border-style: dashed; border-color: var(--warn); }
+/* R-7: the step's image, on the right; tap to see it large. */
+.pm-step.has-img { grid-template-columns: 36px 1fr 132px; }
+.pm-step.has-img .pm-step-body { grid-column: 2; grid-row: 1; }
+.pm-step-img { grid-column: 3; grid-row: 1; align-self: start; padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
+.pm-step-img img, .pm-step-img .img-fallback { width: 132px; height: 132px; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); }
 .pm-step-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); font-size: 14px; }
 .pm-step-body { display: grid; gap: 10px; min-width: 0; }
 .pm-instr { font-size: 17px; line-height: 1.45; display: grid; gap: 4px; }

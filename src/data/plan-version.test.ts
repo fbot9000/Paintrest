@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { NormalisedProposal, PaintPlanPayload } from '../domain/agent';
 import { bakeDeviation, inheritLinks, matchVersion, openDeviations, payloadFromVersion, versionElements } from '../domain/plan-versions';
 import { planNeeds } from '../domain/shopping';
-import { paintingView, stationOf } from '../domain/views';
+import { paintingView, stationOf, subjectReferences } from '../domain/views';
 import { createLocalCommands } from './local-commands';
 import { memoryPersistence } from './persistence';
 import { createAgentCommands, createResearchCommands } from './research-commands';
@@ -228,6 +228,49 @@ describe('agentens nye versjon (O-1)', () => {
     const r = await research.applyAgentChanges(task, [w.id]);
     expect(r.applied).toEqual([w.id]);
     expect(paintingView(store.getTables(), merlin.id)!.elements[0]!.done).toBe(true);
+  });
+});
+
+describe('bilde per steg (R-7)', () => {
+  it('et steg viser et av miniatyrens bilder, og bildet følger med til neste versjon', async () => {
+    const { store, cmd, subject } = await setup();
+    const merlin = subject('Merlin');
+    const v1 = merlin.current_plan_version_id!;
+    const img = subjectReferences(store.getTables(), merlin)[1]!.asset.id;
+    const payload = payloadFromVersion(store.getTables(), v1);
+    expect(payload.elements[0]!.steps[0]!.image_asset_id).toBeNull();
+    payload.elements[0]!.steps[0]!.image_asset_id = img;
+    const v2 = await cmd.savePlanVersion(merlin.id, { base_version_id: v1, payload, baked_deviation_ids: [] });
+    let view = paintingView(store.getTables(), merlin.id)!;
+    expect(view.elements[0]!.steps[0]!.image?.asset.id).toBe(img);
+    expect(view.elements[0]!.steps[1]!.image).toBeNull();
+
+    // Not stated (like the agent's proposals): the same step keeps its image.
+    const next = payloadFromVersion(store.getTables(), v2);
+    delete next.elements[0]!.steps[0]!.image_asset_id;
+    const v3 = await cmd.savePlanVersion(merlin.id, { base_version_id: v2, payload: next, baked_deviation_ids: [] });
+    view = paintingView(store.getTables(), merlin.id)!;
+    expect(view.elements[0]!.steps[0]!.image?.asset.id).toBe(img);
+    // The earlier version keeps its own row.
+    expect(store.getTables().plan_step_asset.filter((x) => x.source_asset_id === img)).toHaveLength(2);
+
+    // Removed: null.
+    const last = payloadFromVersion(store.getTables(), v3);
+    last.elements[0]!.steps[0]!.image_asset_id = null;
+    await cmd.savePlanVersion(merlin.id, { base_version_id: v3, payload: last, baked_deviation_ids: [] });
+    expect(paintingView(store.getTables(), merlin.id)!.elements[0]!.steps[0]!.image).toBeNull();
+  });
+
+  it('et bilde som er fjernet fra appen, faller bort uten å stoppe lagringen', async () => {
+    const { store, cmd, subject } = await setup();
+    const merlin = subject('Merlin');
+    const v1 = merlin.current_plan_version_id!;
+    const img = subjectReferences(store.getTables(), merlin)[1]!.asset.id;
+    const payload = payloadFromVersion(store.getTables(), v1);
+    payload.elements[0]!.steps[0]!.image_asset_id = img;
+    store.getTables().source_asset[img]!.deleted_at = '2026-12-06T00:00:00.000Z';
+    await cmd.savePlanVersion(merlin.id, { base_version_id: v1, payload, baked_deviation_ids: [] });
+    expect(paintingView(store.getTables(), merlin.id)!.elements[0]!.steps[0]!.image).toBeNull();
   });
 });
 

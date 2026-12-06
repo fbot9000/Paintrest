@@ -9,8 +9,9 @@ import { matchProduct } from '../../domain/paints';
 import type { PlanElementPayload, PlanStepPayload, ProductRef } from '../../domain/agent';
 import { refOf } from '../../domain/plan-versions';
 import type { Id, MaterialRole, PaintProduct, Tables } from '../../domain/types';
-import { ownershipOf } from '../../domain/views';
-import { Badge, Button, OwnershipFlag, Swatch } from '../../ui/components';
+import { assetReference, ownershipOf } from '../../domain/views';
+import type { ReferenceView } from '../../domain/views';
+import { Badge, Button, FileImage, OwnershipFlag, Swatch } from '../../ui/components';
 import { ChangeBadge, ROLE_LABEL, StepRead, closeMenu, elementId } from './PlanDoc';
 import type { DocElement } from './PlanDoc';
 import type { Drag, PlanDnd } from './PlanDnd';
@@ -64,6 +65,8 @@ interface ElementProps {
   index: number;
   products: PaintProduct[];
   t: Tables;
+  /** R-7: the miniature's images, to show how a step looks. */
+  images: ReferenceView[];
   editAll: boolean;
   onChange: (fn: (e: PlanElementPayload) => void) => void;
   onRemove: () => void;
@@ -150,7 +153,7 @@ export function ElementBlock(p: ElementProps) {
             <Handle dnd={p.dnd} d={{ kind: 'step', e: index, s: si }} label={`Dra for å flytte steg ${si + 1} i ${el.name}`} />
             {editing === si ? (
               <div className="pd-editing">
-                <StepEditor st={st} products={p.products} t={p.t} onChange={(fn) => onChange((x) => fn(x.steps[si]!))} />
+                <StepEditor st={st} products={p.products} t={p.t} images={p.images} onChange={(fn) => onChange((x) => fn(x.steps[si]!))} />
                 <span className="pd-editing-actions">
                   {p.onMoveStep && <>
                     <button type="button" className="link small" disabled={si === 0 && index === 0} onClick={() => { p.onMoveStep!(si, -1); setEditing(null); }}>Flytt opp</button>
@@ -197,7 +200,7 @@ function ElementEditor(p: ElementProps) {
           return (
             <li key={si} {...sd} className={`plan-step-row ${sd.className}`} data-drag-row>
               <Handle dnd={p.dnd} d={{ kind: 'step', e: index, s: si }} label={`Dra for å flytte steg ${si + 1} i ${el.name}`} />
-              <StepEditor st={st} products={products} t={t} onChange={(fn) => onChange((x) => fn(x.steps[si]!))}
+              <StepEditor st={st} products={products} t={t} images={p.images} onChange={(fn) => onChange((x) => fn(x.steps[si]!))}
                 onRemove={() => onChange((x) => { x.steps.splice(si, 1); })} />
               <span className="plan-step-move">
                 <AddPicked p={p} si={si} />
@@ -215,10 +218,11 @@ function ElementEditor(p: ElementProps) {
   );
 }
 
-function StepEditor({ st, products, t, onChange, onRemove }: {
+function StepEditor({ st, products, t, images, onChange, onRemove }: {
   st: PlanStepPayload;
   products: PaintProduct[];
   t: Tables;
+  images: ReferenceView[];
   onChange: (fn: (s: PlanStepPayload) => void) => void;
   onRemove?: () => void;
 }) {
@@ -249,6 +253,7 @@ function StepEditor({ st, products, t, onChange, onRemove }: {
         {st.mix && <li className="small muted">Blanding: {st.mix.components.map((c) => `${c.parts} ${c.product.name}`).join(' + ')}</li>}
       </ul>
       <StepLinks st={st} t={t} onChange={onChange} />
+      <StepImage st={st} t={t} images={images} onChange={onChange} />
       <div className="plan-step-actions">
         <select aria-label="Legg til maling" value="" onChange={(e) => {
           const p = products.find((x) => x.id === e.target.value);
@@ -259,6 +264,28 @@ function StepEditor({ st, products, t, onChange, onRemove }: {
         </select>
         {onRemove && <button type="button" className="link small danger" onClick={onRemove}>Fjern steg</button>}
       </div>
+    </div>
+  );
+}
+
+/**
+ * R-7 (beslutning 6.12.2026): one of the miniature's images shows how the step looks when it is
+ * right. Tap to choose, tap again to remove. An image no longer on the miniature stays while the step has it.
+ */
+function StepImage({ st, t, images, onChange }: { st: PlanStepPayload; t: Tables; images: ReferenceView[]; onChange: (fn: (s: PlanStepPayload) => void) => void }) {
+  const chosen = st.image_asset_id ?? null;
+  const kept = chosen && !images.some((r) => r.asset.id === chosen) ? assetReference(t, chosen) : null;
+  const list = kept ? [kept, ...images] : images;
+  if (!list.length) return <p className="small muted plan-step-img-none">Legg bilder til på Bilder-fanen for å vise hvordan steget skal se ut.</p>;
+  return (
+    <div className="plan-step-img" role="group" aria-label="Bilde av steget">
+      <span className="small muted">Slik ser det ut:</span>
+      {list.map((r) => (
+        <button key={r.asset.id} type="button" aria-pressed={chosen === r.asset.id} title={r.label}
+          onClick={() => onChange((x) => { x.image_asset_id = chosen === r.asset.id ? null : r.asset.id; })}>
+          <FileImage fileId={r.file_id} alt={r.label} />
+        </button>
+      ))}
     </div>
   );
 }
