@@ -1,12 +1,12 @@
 # Avvik og antakelser i prototypen
 
-**Avvikles** ([beslutningen 9. desember 2026](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). Skriv ingen nye punkter her. Små valg føres i [testversjoner/neste.md](testversjoner/neste.md), og innholdet her fordeles i R-3.
+**Avvikles** ([beslutningen 9. desember 2026](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). Skriv ingen nye punkter her. Små valg føres i [testversjoner/neste.md](testversjoner/neste.md), og innholdet her fordeles i R-3. Valgene merket «antatt av agenten» som du ikke har godtatt, er flyttet dit 9. desember 2026. Står et valg begge steder, er det lista der som gjelder.
 
 Brukerens beslutninger står i [beslutninger/](beslutninger/), én fil per beslutning. Grunnreglene for agentens frihet står i [beslutninger/2026-11-10-grunnregler-for-agentens-frihet.md](beslutninger/2026-11-10-grunnregler-for-agentens-frihet.md). Punktene merket BRUKERBESLUTNING under viser hva beslutningen betyr i koden.
 
-Denne listen viser hvor prototypen gjør et valg [kildedokumentene](kilder/README.md) ikke tar, eller avviker fra dem. Dokumentene er historisk grunnlag, ikke fasit, så et avvik er ikke en feil i seg selv ([beslutningen](beslutninger/2026-11-24-kildedokumentene-er-historisk-grunnlag.md)). Hvert punkt bør likevel avgjøres før koden mot den ekte databasen skrives.
+Denne listen viser hvor prototypen gjør et valg [kildedokumentene](arkiv/kilder/README.md) ikke tar, eller avviker fra dem. Dokumentene er historisk grunnlag, ikke fasit, så et avvik er ikke en feil i seg selv ([beslutningen](beslutninger/2026-11-24-kildedokumentene-er-historisk-grunnlag.md)). Hvert punkt bør likevel avgjøres før koden mot den ekte databasen skrives.
 
-Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 og [BIT7-KUNNSKAP.md](BIT7-KUNNSKAP.md)), og punktene er ikke sjekket ett for ett mot dem. Vurderingen av dokumentene som helhet står i [kilder/VURDERING.md](kilder/VURDERING.md).
+Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 og [BIT7-KUNNSKAP.md](arkiv/BIT7-KUNNSKAP.md)), og punktene er ikke sjekket ett for ett mot dem. Vurderingen av dokumentene som helhet står i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md).
 
 **Numrene er rettet 24. november 2026.** To punkter het 29, og to het 30. Punktene om biblioteket og om malingsvalget heter nå 33 og 34, og punktene som het 33–36, heter nå 35–38. Punktet om bilde og fakta for spillet, som het 37, heter nå 39. Henvisningene i listen er rettet.
 
@@ -70,7 +70,7 @@ Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 
 
 32. **BRUKERBESLUTNING 11. november 2026: egne oppgaver for verkstedet.** ([beslutningen](beslutninger/2026-11-11-egne-oppgaver-for-verkstedet.md)) Bildejakt og maleplan får hver sin `research_task` per miniatyr, merket med `task_scope.subject_focus` (`{ subject_id, kind: 'images' | 'plan' }`). Agentpanelet bruker bare oppgaver uten merke. Da deler en tur i panelet aldri samtale med en kjøring i verkstedet, og de kan gå samtidig uten å blande historikken. Skjemaet har ikke feltet. Feltet er valgfritt, så eldre data trenger ingen migrering. En åpen oppgave fra før blir panelets.
 
-33. **BRUKERBESLUTNING 11. november 2026: biblioteket er ikke låst (bit 7.0).** ([beslutningen](beslutninger/2026-11-11-biblioteket-er-ikke-last.md)) Teknikker og oppskrifter har ingen versjonstabeller. Brukeren endrer dem direkte, og `change_record` tar vare på historikken. Om de skal låses, vurderes senere. Plan og begrunnelse står i [BIT7-KUNNSKAP.md](BIT7-KUNNSKAP.md).
+33. **BRUKERBESLUTNING 11. november 2026: biblioteket er ikke låst (bit 7.0).** ([beslutningen](beslutninger/2026-11-11-biblioteket-er-ikke-last.md)) Teknikker og oppskrifter har ingen versjonstabeller. Brukeren endrer dem direkte, og `change_record` tar vare på historikken. Om de skal låses, vurderes senere. Plan og begrunnelse står i [BIT7-KUNNSKAP.md](arkiv/BIT7-KUNNSKAP.md).
     - **Nye tabeller i v5:** `technique`, `technique_step`, `technique_experience`, `recipe`, `recipe_paint` og `recipe_step`.
     - **«Godkjent» er et merke** (`status: draft | approved`), ikke en lås. En godkjent teknikk eller oppskrift kan fortsatt endres.
     - **En oppskrift er en fargerekke** (`recipe_paint`). Den kan i tillegg ha en fremgangsmåte (`recipe_step`), der hvert steg kan bruke malinger fra fargerekken og peke på en teknikk.
@@ -91,7 +91,7 @@ Flere av punktene er skrevet av agenter som ikke hadde dokumentene (se avvik 33 
       - Det er ikke testet mot UiB. Testene bruker en simulert modell og simulerte serversvar.
     - **Erfaring (7.3):** Erfaring kan registreres med eller uten miniatyr (`subject_id`, O-7). Åpnes verkstedguiden fra Painting Mode, er den miniatyren valgt på forhånd (antatt av agenten). Teknikken viser miniatyren med lenke til verkstedet, og agenten får navnet på miniatyren sammen med erfaringen når den forbedrer teknikken. Avkryssing av steg i verkstedguiden lagres ikke.
     - **Hovednavigasjon (7.1):** Toppfeltet har «Prosjekter», «Malinger» (fra 11.11.2026) og «Bibliotek». Skissene har også «Research» i toppfeltet, men den finnes ikke der ennå. Research til biblioteket ligger under «Bibliotek» (`/bibliotek/research`). På smale skjermer vises bare logoen, uten navnet.
-    - **Avviker fra:** datamodell v3 §10 og skjema §6 «Kunnskap», der teknikker og oppskrifter har versjoner som ikke endres etter godkjenning. Se del B i [kilder/VURDERING.md](kilder/VURDERING.md).
+    - **Avviker fra:** datamodell v3 §10 og skjema §6 «Kunnskap», der teknikker og oppskrifter har versjoner som ikke endres etter godkjenning. Se del B i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md).
 
 34. **BRUKERBESLUTNING 11. november 2026: du velger malingene selv.** ([beslutningen](beslutninger/2026-11-11-du-velger-malingene-selv.md)) Om agenten skal holde seg til malinger du har, er et valg du tar aktivt. Det skal ikke skje i det skjulte.
     - **Instruksene** har ikke lenger «foretrekk malinger brukeren eier». Har du ikke valgt, skal agenten velge det som passer best og si hvilke malinger du ikke har. Den skal ikke la eierstatus styre valget.

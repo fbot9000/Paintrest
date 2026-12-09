@@ -6,7 +6,7 @@
 
 ## Beslutning
 
-- **Kildedokumentene arkiveres nå.** De tre originaldokumentene fra 8. og 9. november, [VURDERING.md](../kilder/VURDERING.md) og [BIT7-KUNNSKAP.md](../BIT7-KUNNSKAP.md) flyttes uendret til `docs/arkiv/`. De er referanse. Ingen måler koden mot dem lenger.
+- **Kildedokumentene arkiveres nå.** De tre originaldokumentene fra 8. og 9. november, [VURDERING.md](../arkiv/kilder/VURDERING.md) og [BIT7-KUNNSKAP.md](../arkiv/BIT7-KUNNSKAP.md) flyttes uendret til `docs/arkiv/`. De er referanse. Ingen måler koden mot dem lenger.
 - **Målestokken** er [prinsippene](../PRINSIPPER.md), [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md) og beslutningene.
 - **O-11 strykes.** Det er ikke lenger noe å sjekke AVVIK mot.
 - **AVVIK.md avvikles.** Innholdet fordeles, og fila legges i arkivet slik den var:

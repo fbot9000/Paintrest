@@ -13,4 +13,4 @@
 
 ## Detaljer
 
-Avvik 33 i [AVVIK.md](../AVVIK.md), og [BIT7-KUNNSKAP.md](../BIT7-KUNNSKAP.md).
+Avvik 33 i [AVVIK.md](../AVVIK.md), og [BIT7-KUNNSKAP.md](../arkiv/BIT7-KUNNSKAP.md).

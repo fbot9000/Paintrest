@@ -431,7 +431,7 @@ export interface SourceLinkAsset {
 
 // ---------- Bibliotek: teknikker og oppskrifter (bit 7, PROTOTYPE, brukerbeslutning 11.11.2026) ----------
 // No version tables: the user edits rows directly, and change_record keeps the history.
-// See docs/BIT7-KUNNSKAP.md and docs/AVVIK.md.
+// See docs/arkiv/BIT7-KUNNSKAP.md (archived).
 
 /** The «godkjenning» dimension. A label, not a lock: an approved row can still be edited. */
 export type KnowledgeStatus = 'draft' | 'approved';

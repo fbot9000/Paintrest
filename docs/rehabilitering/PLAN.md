@@ -65,13 +65,13 @@ Revisjonen, del 4.2 og 5, beskriver arbeidet:
 - **Ordliste** i produktspesifikasjonen.
 - **BRUKERVEILEDNING og STATUS** ordnes etter område.
 - **Motsigelsene i revisjonen, del 2.5,** rettes.
-- **Til arkivet** (D5, besvart 9. desember): kildedokumentene med VURDERING, BIT7-KUNNSKAP.md, og AVVIK.md når innholdet er fordelt. De 16 avsnittene med «Antatt av agenten» flyttes til `testversjoner/neste.md`.
+- **Til arkivet** (D5, besvart 9. desember): kildedokumentene med VURDERING, BIT7-KUNNSKAP.md, og AVVIK.md når innholdet er fordelt. De 16 avsnittene med «Antatt av agenten» er flyttet til [testversjoner/neste.md](../testversjoner/neste.md).
 
 Stegene, i denne rekkefølgen. Hvert steg pushes for seg:
 
 | Steg | Innhold |
 |---|---|
-| 1 | Arkivet: kildedokumentene, VURDERING og BIT7-KUNNSKAP til `docs/arkiv/`, lenkene rettet, og de 16 valgene fra AVVIK til `testversjoner/neste.md` |
+| 1 | Arkivet: kildedokumentene, VURDERING og BIT7-KUNNSKAP til `docs/arkiv/`, lenkene rettet, og de 16 valgene fra AVVIK til `testversjoner/neste.md`. **Ferdig 9. desember** |
 | 2 | AVVIK fordeles: funksjonene til BRUKERVEILEDNING og ARKITEKTUR, antakelsene om tjenestene til ARKITEKTUR, produktvalgene til produktspesifikasjonen. Så arkiveres AVVIK.md |
 | 3 | Hver regel ett sted: godkjenningsmodellen, lagringen og språket. Motsigelsene i revisjonen, del 2.5, rettes, og foreldede beslutninger merkes «erstattet av …» |
 | 4 | ARKITEKTUR skrives på nytt etter koden: modulkart, datamodell med skjemaversjonene, agentens oppdrag, API, lagring, og A11 og A12. En test binder den til koden |

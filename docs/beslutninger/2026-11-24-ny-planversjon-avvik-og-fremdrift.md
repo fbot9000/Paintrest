@@ -12,7 +12,7 @@ Når en maleplan får en ny versjon, enten du redigerer den selv eller agenten l
 
 ## Bakgrunn
 
-I dag får en ny versjon nye id-er på delene og stegene, og Painting Mode viser bare avvik og fremdrift for gjeldende versjon. Ut fra koden forsvinner da åpne avvik, avkrysninger og gruppetall fra visningen. Dataene blir liggende, men vises ikke. Det bryter med at en godkjent plan aldri endres i stillhet (prinsipp A6 i [kilder/VURDERING.md](../kilder/VURDERING.md)).
+I dag får en ny versjon nye id-er på delene og stegene, og Painting Mode viser bare avvik og fremdrift for gjeldende versjon. Ut fra koden forsvinner da åpne avvik, avkrysninger og gruppetall fra visningen. Dataene blir liggende, men vises ikke. Det bryter med at en godkjent plan aldri endres i stillhet (prinsipp A6 i [kilder/VURDERING.md](../arkiv/kilder/VURDERING.md)).
 
 ## Følger
 

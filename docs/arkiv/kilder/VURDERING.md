@@ -1,6 +1,8 @@
 # Vurdering av kildedokumentene
 
-> **Del A er erstattet** av [PRINSIPPER.md](../PRINSIPPER.md), som brukeren godkjente 5. desember 2026 ([beslutningen](../beslutninger/2026-12-05-prinsippene-for-paintrest.md)). Del A står igjen som historikk. Hvor hvert prinsipp havnet, står i [rehabilitering/PLAN.md](../rehabilitering/PLAN.md).
+> **Arkivert 9. desember 2026** ([beslutningen](../../beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). Lukket: del C oppdateres ikke lenger.
+
+> **Del A er erstattet** av [PRINSIPPER.md](../../PRINSIPPER.md), som brukeren godkjente 5. desember 2026 ([beslutningen](../../beslutninger/2026-12-05-prinsippene-for-paintrest.md)). Del A står igjen som historikk. Hvor hvert prinsipp havnet, står i [rehabilitering/PLAN.md](../../rehabilitering/PLAN.md).
 
 Gjort 24. november 2026, mot koden på `main` og brukerens beslutninger. «I dag» er oppdatert samme dag, etter at O-1, O-2, O-5, O-13, O-14, O-15 og O-16 var ferdige. Gjelder:
 
@@ -13,20 +15,20 @@ Gjort 24. november 2026, mot koden på `main` og brukerens beslutninger. «I dag
 Dokumentene er tidlige tanker. Prosjektet har utviklet seg siden, med nye prioriteringer, funksjoner og behov. De skal ikke ha for mye autoritet, men det viktige i dem skal ikke glemmes. Derfor:
 
 - **Koden og testene** viser hva som finnes.
-- **Brukerens beslutninger** ([beslutninger/](../beslutninger/)) går foran dokumentene.
-- **Prinsippene i del A** er det viktigste å ta vare på. De er et forslag til brukeren og ikke bekreftet ennå (B-5 i [OPPGAVER.md](../OPPGAVER.md)). Vil du gjøre noe som bryter med et av dem, spør brukeren først.
+- **Brukerens beslutninger** ([beslutninger/](../../beslutninger/)) går foran dokumentene.
+- **Prinsippene i del A** er det viktigste å ta vare på. De er et forslag til brukeren og ikke bekreftet ennå (B-5 i [OPPGAVER.md](../../OPPGAVER.md)). Vil du gjøre noe som bryter med et av dem, spør brukeren først.
 - **Ønskene i del C** er kandidater, ikke oppgaver. De blir oppgaver først når brukeren sier ja.
 - **De tre originaldokumentene oppdateres ikke.** Spec §10 sier at nye avklaringer skal skrives inn i dokumentet. Det gjelder ikke lenger: nye avklaringer blir beslutninger.
 - **Denne vurderingen oppdateres.** Når noe i del A eller C er bygget eller avgjort, rettes kolonnen «I dag».
 
-Bitene i [STATUS.md](../STATUS.md) (bit 0–8) står ikke i dokumentene. De kommer fra byggeplanen den første økta laget 9. november. Spec §9 sier tvert imot at det ikke finnes noen «vedtatt MVP-inndeling, utviklingsfaser, implementasjonsrekkefølge».
+Bitene i [STATUS.md](../../STATUS.md) (bit 0–8) står ikke i dokumentene. De kommer fra byggeplanen den første økta laget 9. november. Spec §9 sier tvert imot at det ikke finnes noen «vedtatt MVP-inndeling, utviklingsfaser, implementasjonsrekkefølge».
 
 ## A. Prinsipper som fortsatt ser ut til å gjelde
 
 | # | Prinsipp | Kilde | I dag |
 |---|---|---|---|
 | A1 | **Appen kan brukes fullt ut uten AI.** Brukeren har full kontroll over egne data. | skjema §1, §11 | Gjelder. Siden 24. november kan du også redigere en godkjent maleplan selv (O-1) |
-| A2 | **Brukeren tar de endelige kreative valgene, og ingenting skjer i det skjulte.** | spec §1, §4 | Gjelder i en ny form: agenten endrer direkte i prosjektet, men alt vises og kan angres ([beslutningen](../beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md)). Biblioteket, katalogen og andre prosjekter endres bare med brukerens godkjenning |
+| A2 | **Brukeren tar de endelige kreative valgene, og ingenting skjer i det skjulte.** | spec §1, §4 | Gjelder i en ny form: agenten endrer direkte i prosjektet, men alt vises og kan angres ([beslutningen](../../beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md)). Biblioteket, katalogen og andre prosjekter endres bare med brukerens godkjenning |
 | A3 | **Eksakte malingsprodukter i konkrete oppskrifter og maleplaner.** En fargebetegnelse erstatter aldri produktet. | spec §1, datamodell §2, §13 | Gjelder: en plan med maling som ikke finnes i katalogen, kan ikke godkjennes før malingen er koblet eller opprettet som ubekreftet |
 | A4 | **Skill kildegrunnlag, antakelser, godkjente valg og erfaring.** Tre felt, ikke ett statusfelt. | spec §1, §6 | Gjelder i biblioteket (`evidence`, status, erfaring) og i research («Vist i kilde» eller «Forslag fra agenten») |
 | A5 | **Agenten dikter ikke opp.** Den finner ikke på malingnavn, og later ikke som den har sett noe den ikke har tilgang til. Et miniatyrbilde av en video betyr ikke at agenten har sett videoen. | spec §1, §4 | Gjelder: serveren fjerner kilder og bilder agenten ikke har åpnet eller funnet i et søk, og instruksen sier at agenten ikke kan se videoene |
@@ -43,13 +45,13 @@ Bitene i [STATUS.md](../STATUS.md) (bit 0–8) står ikke i dokumentene. De komm
 
 | Dokumentene sier | Kilde | Gjelder nå |
 |---|---|---|
-| Agenten skriver bare utkast. Alt blir kanonisk først når brukeren godkjenner. | datamodell §3, §12, §13, skjema §2, §8 | Agenten endrer direkte i prosjektet, med angre ([beslutningen](../beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md)) |
-| Agenten kan bare foreslå en ny versjon av et objekt brukeren har åpnet som revisjonsmål. | datamodell §10, §12, skjema §3, §7 | Ikke inne i prosjektet ([beslutningen](../beslutninger/2026-11-10-agenten-far-stor-frihet-i-prosjektet.md)) |
-| Teknikker og oppskrifter har versjoner, og en godkjent versjon endres ikke. | datamodell §10, skjema §6 «Kunnskap» | Ingen versjoner, og «godkjent» er et merke ([beslutningen](../beslutninger/2026-11-11-biblioteket-er-ikke-last.md)) |
-| PostgreSQL bak et applikasjonslag. | skjema §4, §6 | En fast datamappe som mellomsteg ([beslutningen](../beslutninger/2026-11-10-fast-datamappe.md)) |
-| Ingen valgt klientteknologi. | skjema §11 | React og TypeScript ([beslutningen](../beslutninger/2026-11-09-klient-react-og-typescript.md)) |
-| Agenten bruker aktivt kjent eierstatus for malinger. | spec §4 | Eierstatus styrer ikke valget i det skjulte. Du velger selv ([beslutningen](../beslutninger/2026-11-11-du-velger-malingene-selv.md)) |
-| Nye avklaringer skrives inn i spesifikasjonen. | spec §10 | Nye avklaringer blir beslutninger ([beslutningen](../beslutninger/2026-11-24-kildedokumentene-er-historisk-grunnlag.md)) |
+| Agenten skriver bare utkast. Alt blir kanonisk først når brukeren godkjenner. | datamodell §3, §12, §13, skjema §2, §8 | Agenten endrer direkte i prosjektet, med angre ([beslutningen](../../beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md)) |
+| Agenten kan bare foreslå en ny versjon av et objekt brukeren har åpnet som revisjonsmål. | datamodell §10, §12, skjema §3, §7 | Ikke inne i prosjektet ([beslutningen](../../beslutninger/2026-11-10-agenten-far-stor-frihet-i-prosjektet.md)) |
+| Teknikker og oppskrifter har versjoner, og en godkjent versjon endres ikke. | datamodell §10, skjema §6 «Kunnskap» | Ingen versjoner, og «godkjent» er et merke ([beslutningen](../../beslutninger/2026-11-11-biblioteket-er-ikke-last.md)) |
+| PostgreSQL bak et applikasjonslag. | skjema §4, §6 | En fast datamappe som mellomsteg ([beslutningen](../../beslutninger/2026-11-10-fast-datamappe.md)) |
+| Ingen valgt klientteknologi. | skjema §11 | React og TypeScript ([beslutningen](../../beslutninger/2026-11-09-klient-react-og-typescript.md)) |
+| Agenten bruker aktivt kjent eierstatus for malinger. | spec §4 | Eierstatus styrer ikke valget i det skjulte. Du velger selv ([beslutningen](../../beslutninger/2026-11-11-du-velger-malingene-selv.md)) |
+| Nye avklaringer skrives inn i spesifikasjonen. | spec §10 | Nye avklaringer blir beslutninger ([beslutningen](../../beslutninger/2026-11-24-kildedokumentene-er-historisk-grunnlag.md)) |
 
 ## C. Ønsket i dokumentene, men ikke bygget
 
@@ -76,7 +78,7 @@ Kandidater, ikke oppgaver. «Ikke i koden» betyr at begrepet ikke finnes i `src
 
 - **Fysisk sletting når objektet ikke har historisk bruk** (skjema §6 «Sletting»). Prototypen skjuler alltid, unntatt malinger (avvik 2).
 - **Applikasjonslaget er eneste skrivesti, og klientene har ingen databasetilgang** (skjema §4). I prototypen kjører kommandolaget i nettleseren, og serveren lagrer hele tilstanden (avvik 12 og 29).
-- Resten av forskjellene på feltnivå står i [AVVIK.md](../AVVIK.md). Punktene der er ikke sjekket ett for ett mot dokumentene.
+- Resten av forskjellene på feltnivå står i [AVVIK.md](../../AVVIK.md). Punktene der er ikke sjekket ett for ett mot dokumentene.
 
 ## E. Det dokumentene selv lot stå åpent
 

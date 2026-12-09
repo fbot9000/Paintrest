@@ -20,4 +20,4 @@ Dette erstatter `~/Paintrest-data` fra [beslutningen tidligere samme dag](2026-1
 - Serveren bruker mappen `data` ved siden av prosjektmappen, ikke en fast sti i hjemmemappen. Flyttes samlemappen, følger dataene med. `PAINTREST_DATA_DIR` virker som før. **Antatt av agenten** (avvik 29).
 - Serveren nekter fortsatt å starte hvis datamappen ligger i prosjektmappen.
 - Koden ble flyttet fra `~/Paintrest` til `~/Skunkworks/Paintrest/app`, og dataene fra `~/Paintrest-data` til `~/Skunkworks/Paintrest/data`. Ingenting ble slettet.
-- Mappen `~/Skunkworks/Painterest` med de tre originaldokumentene er ikke flyttet. Dokumentene ligger også i [kilder/](../kilder/README.md).
+- Mappen `~/Skunkworks/Painterest` med de tre originaldokumentene er ikke flyttet. Dokumentene ligger også i [kilder/](../arkiv/kilder/README.md).

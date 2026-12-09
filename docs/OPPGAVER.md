@@ -28,7 +28,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-3 Dokumentene: ett sted for hver ting
 
-- **Status:** pågår (Claude Code-økt på Macen, 9. desember 2026). Stegene står i planen
+- **Status:** pågår (Claude Code-økt på Macen, 9. desember 2026). Stegene står i planen. Steg 1 er ferdig
 - **Avhenger av:** R-1. D5 er besvart 9. desember ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 - **Berører:** `docs/`
 - **I dag:** samme regel står flere steder, og flere dokumenter motsier hverandre (revisjonen 2.5).
@@ -105,7 +105,7 @@ Spørsmål og handlinger bare brukeren kan ta. Ingen agent begynner på det som 
 
 ### B-4 Legg kildedokumentene i repoet
 
-**Ferdig** 24. november 2026. Dokumentene ligger i [kilder/](kilder/README.md), med en vurdering i [kilder/VURDERING.md](kilder/VURDERING.md).
+**Ferdig** 24. november 2026. Dokumentene ligger i [kilder/](arkiv/kilder/README.md), med en vurdering i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md).
 
 ### B-5 Bekreft prinsippene fra kildedokumentene
 
@@ -140,12 +140,12 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **Avhenger av:** O-1
 - **Berører:** Maleplan-fanen, `src/features/painting/`, `src/features/library/`
 - **I dag:** `plan_step.technique_version_id` og `recipe_version_id` er alltid `null`.
-- **Ferdig når:** et plansteg kan peke på en teknikk eller oppskrift, og Painting Mode lenker til verkstedguiden. Se 7.7 i [BIT7-KUNNSKAP.md](BIT7-KUNNSKAP.md).
+- **Ferdig når:** et plansteg kan peke på en teknikk eller oppskrift, og Painting Mode lenker til verkstedguiden. Se 7.7 i [BIT7-KUNNSKAP.md](arkiv/BIT7-KUNNSKAP.md).
 
 ### O-3 Palett og prosess for prosjektet (bit 3)
 
 - **Status:** ledig
-- **Avhenger av:** hva siden skal inneholde. Kildedokumentene ønsket palett med omfang og metoder for prosjektet (C10 i [kilder/VURDERING.md](kilder/VURDERING.md))
+- **Avhenger av:** hva siden skal inneholde. Kildedokumentene ønsket palett med omfang og metoder for prosjektet (C10 i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md))
 - **Berører:** `src/features/projects/`, ruten `palett` i `src/app/App.tsx`
 - **I dag:** siden er en plassholder («snart»). Paletten per miniatyr finnes i verkstedet.
 
@@ -207,7 +207,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **Status:** strøket 9. desember 2026: kildedokumentene er ikke lenger målestokken ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 - **Avhenger av:** –
 - **Berører:** `docs/AVVIK.md`
-- **I dag:** dokumentene som helhet er vurdert i [kilder/VURDERING.md](kilder/VURDERING.md). Punktene i AVVIK er ikke sjekket ett for ett, og flere er skrevet av agenter som ikke hadde dokumentene.
+- **I dag:** dokumentene som helhet er vurdert i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md). Punktene i AVVIK er ikke sjekket ett for ett, og flere er skrevet av agenter som ikke hadde dokumentene.
 - **Ferdig når:** hvert punkt viser til riktig avsnitt i dokumentene, eller er rettet eller fjernet. Mest nyttig før arbeidet mot en ekte database begynner.
 
 ### O-12 Tester og bygg på GitHub ved hver push til main
@@ -222,7 +222,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **Status:** ferdig (24. november 2026, 8fa5504)
 - **Avhenger av:** O-1 (begge endrer Painting Mode og planversjonene)
 - **Berører:** `src/features/painting/`, `src/agent/ui/AgentPanel.tsx`, `src/features/workspace/`
-- **I dag:** finnes ikke. Kildedokumentene ønsket det (C2 i [kilder/VURDERING.md](kilder/VURDERING.md), spec §5, datamodell §14).
+- **I dag:** finnes ikke. Kildedokumentene ønsket det (C2 i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md), spec §5, datamodell §14).
 - **Ferdig når:** fra en plan i Painting Mode kan du si at planen ikke virker og hva som er galt. Agenten lager et forslag til ny versjon av akkurat den planen. Gjeldende versjon og ferdigstillinger står til du godkjenner. Den nye versjonen følger [beslutningen om avvik og fremdrift](beslutninger/2026-11-24-ny-planversjon-avvik-og-fremdrift.md). `revisePlan` og `suggestPlan` er tatt i bruk eller fjernet (O-9).
 
 ### O-14 Handleliste
@@ -230,7 +230,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **Status:** ferdig (24. november 2026, 195c7d9), unntatt knappen i Painting Mode, som er flyttet til O-18. Skjemaversjonen er 6
 - **Avhenger av:** –
 - **Berører:** `src/domain/types.ts` og `src/data/store.ts` (ny tabell, ny skjemaversjon), `src/data/local-commands.ts`, `src/domain/views.ts`, `src/features/paints/`, `src/app/App.tsx`
-- **I dag:** finnes ikke (C3 i [kilder/VURDERING.md](kilder/VURDERING.md)).
+- **I dag:** finnes ikke (C3 i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md)).
 - **Ferdig når** ([beslutningen](beslutninger/2026-11-24-handleliste-fra-planene-og-manuelt.md)):
   - Malinger du ikke eier, og som står i godkjente maleplaner, står på listen som «nødvendig».
   - Du kan legge til selv og endre prioriteten: nødvendig, anbefalt eller ønskeliste.
@@ -258,7 +258,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **Status:** ferdig (24. november 2026, 40684a2)
 - **Avhenger av:** O-5 (typene brukes i forslagene)
 - **Berører:** `src/features/paints/`, `src/features/library/`, `src/data/research-commands.ts`, `server/agent/`
-- **I dag:** oppskrifter i biblioteket er fargerekker med roller. Research til biblioteket kan lage dem, men ikke med utgangspunkt i én maling (C7 i [kilder/VURDERING.md](kilder/VURDERING.md)).
+- **I dag:** oppskrifter i biblioteket er fargerekker med roller. Research til biblioteket kan lage dem, men ikke med utgangspunkt i én maling (C7 i [kilder/VURDERING.md](arkiv/kilder/VURDERING.md)).
 - **Ferdig når** ([beslutningen](beslutninger/2026-11-24-malekjeder-er-oppskrifter.md)):
   - Fra en maling i samlingen kan du be agenten om en malekjede (shade, base, layer, highlight).
   - Du velger «Bare det jeg har» eller «Beste valg».
@@ -318,4 +318,4 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - Ekte database i stedet for `data.json`. Valget er ikke tatt (avvik 29).
 - Ekte BGG-oppslag.
 - Innlogging og nettvern for en delt server.
-- Resten av ønskene i del C av [kilder/VURDERING.md](kilder/VURDERING.md): «maleklar» (C4), import av malinger fra bilder (C5), remiks av oppskrifter (C6), løft til biblioteket (C8), uttrekk fra video (C9), versjonsbevisst kontekst (C11), godkjenning av mange planer (C12) og alternativer til malinger du ikke har (C14).
+- Resten av ønskene i del C av [kilder/VURDERING.md](arkiv/kilder/VURDERING.md): «maleklar» (C4), import av malinger fra bilder (C5), remiks av oppskrifter (C6), løft til biblioteket (C8), uttrekk fra video (C9), versjonsbevisst kontekst (C11), godkjenning av mange planer (C12) og alternativer til malinger du ikke har (C14).

@@ -1,4 +1,4 @@
-> **Historisk grunnlag, ikke oppdatert.** Opprinnelig dokument fra 8. november 2026 (filnavn: «Paintrest – hovedkonsept.md»), lagt inn uendret 24. november 2026. Løsningen har utviklet seg siden. Koden og brukerens beslutninger i [docs/beslutninger/](../beslutninger/) går foran. Hva som fortsatt ser ut til å gjelde, står i [VURDERING.md](VURDERING.md).
+> **Arkivert 9. desember 2026, referanse, ikke målestokk** ([beslutningen](../../beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). **Historisk grunnlag, ikke oppdatert.** Opprinnelig dokument fra 8. november 2026 (filnavn: «Paintrest – hovedkonsept.md»), lagt inn uendret 24. november 2026. Løsningen har utviklet seg siden. Koden og brukerens beslutninger i [docs/beslutninger/](../../beslutninger/) går foran. Hva som fortsatt ser ut til å gjelde, står i [VURDERING.md](VURDERING.md).
 
 # Paintrest – produktspesifikasjon v2.0
 

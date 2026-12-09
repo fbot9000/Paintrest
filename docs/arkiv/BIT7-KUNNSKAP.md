@@ -1,8 +1,10 @@
 # Bit 7 Kunnskap: datamodell og byggeplan (utkast)
 
+> **Arkivert 9. desember 2026** ([beslutningen](../beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). Referanse. Hvordan biblioteket virker i dag, står i BRUKERVEILEDNING og ARKITEKTUR.
+
 Status: revidert 11. november 2026 etter tilbakemelding, og sjekket mot koden 24. november 2026. **7.0–7.6 er bygget**: typer, migrering til v5, kommandoer (`src/data/knowledge-commands.ts`), lesefunksjoner (`src/domain/library.ts`), tester, bibliotekets sider for teknikker og oppskrifter, teknikkartikkel, verkstedguide, erfaring og research med agenten (`src/features/library/`, `server/agent/missions/knowledge.ts`). **7.7 er bygget** 24. november 2026 (O-2): et plansteg kan bruke en teknikk og en oppskrift, valgt når du redigerer maleplanen, og Painting Mode lenker til verkstedguiden. «Bruk i prosjekt» fra biblioteket er ikke bygget.
 
-Dokumentet er beholdt som referanse for datamodellen for biblioteket. Status står i [STATUS.md](STATUS.md), ikke her.
+Dokumentet er beholdt som referanse for datamodellen for biblioteket. Status står i [STATUS.md](../STATUS.md), ikke her.
 
 ## Grunnlag
 
