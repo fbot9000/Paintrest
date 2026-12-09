@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { join } from 'node:path';
 import { decrypt, encrypt } from './crypto.ts';
 
-/** Row shape from skjema §6 «Nøkkel», plus `base_url` (see docs/AVVIK.md). */
+/** Row shape from skjema §6 «Nøkkel», plus `base_url` (see docs/ARKITEKTUR.md). */
 interface AiCredentialRow {
   id: string;
   workspace_id: string;

@@ -69,7 +69,7 @@ export function createLocalCommands(store: Store, deps: { fetchImage?: (url: str
     },
 
     async deleteProject(project_id) {
-      // PROTOTYPE: always soft delete so «restore» works; see docs/AVVIK.md.
+      // PROTOTYPE: always soft delete so «restore» works; see docs/ARKITEKTUR.md, «Data og transaksjoner».
       tx((t, ws) => {
         const p = must(t.project[project_id], 'Prosjektet');
         p.deleted_at = now();

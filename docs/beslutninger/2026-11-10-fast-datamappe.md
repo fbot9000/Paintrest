@@ -15,4 +15,4 @@ Paintrest-serveren eier dataene, i `~/Paintrest`: `data.json` (hele tilstanden, 
 
 ## Detaljer
 
-Avvik 29 i [AVVIK.md](../AVVIK.md), og «Lagring» i [ARKITEKTUR.md](../ARKITEKTUR.md).
+Avvik 29 i [AVVIK.md](../arkiv/AVVIK.md), og «Lagring» i [ARKITEKTUR.md](../ARKITEKTUR.md).

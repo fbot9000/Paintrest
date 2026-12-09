@@ -18,6 +18,6 @@ Skissene i Figma er forslag, ikke krav. Det gjelder også skissene for agentkolo
 
 ## Følger for agentene som utvikler Paintrest
 
-- Små valg tar agenten selv, ut fra beslutningene og dette prinsippet. Valget føres som «Antatt av agenten» i [AVVIK.md](../AVVIK.md).
+- Små valg tar agenten selv, ut fra beslutningene og dette prinsippet. Valget føres som «Antatt av agenten» i [AVVIK.md](../arkiv/AVVIK.md).
 - Brukeren går gjennom valgene samlet i neste testversjon ([testversjoner](2026-11-24-testversjoner.md)), og godtar eller endrer dem der. Spør bare om store valg: når det endrer hvordan brukeren jobber, sletter eller endrer data brukeren allerede har, eller går mot en beslutning eller et prinsipp i del A av [kilder/VURDERING.md](../arkiv/kilder/VURDERING.md).
 - Spørsmål 2 fra skissene 18. november (skal nye miniatyrer fra chatten vente på «Legg til»?) besvares ut fra dette av agenten som bygger agentkolonnen (O-17).

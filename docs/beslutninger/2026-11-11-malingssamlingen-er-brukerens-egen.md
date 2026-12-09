@@ -11,4 +11,4 @@ Samme dag: en skjult maling kan slettes for godt, etter at appen har vist hva so
 
 ## Detaljer
 
-Avvik 37 i [AVVIK.md](../AVVIK.md).
+Avvik 37 i [AVVIK.md](../arkiv/AVVIK.md).

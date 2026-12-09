@@ -15,4 +15,4 @@ Brukeren flyttet prosjektet til `~/Paintrest`, som var datamappen. Dataene og de
 - `data.json`, `files/`, `backups/`, `master.key` og `ai_credential.json` ble flyttet fra `~/Paintrest` til `~/Paintrest-data` 5. desember 2026. Ingenting ble slettet.
 - Mappen `.paintrest-data/` i prosjektet er urørt. Den er ignorert av git.
 - Testversjon 1 startes med `PAINTREST_DATA_DIR=~/Paintrest-data`.
-- Avvik 29 i [AVVIK.md](../AVVIK.md), og «Lagring» i [ARKITEKTUR.md](../ARKITEKTUR.md).
+- Avvik 29 i [AVVIK.md](../arkiv/AVVIK.md), og «Lagring» i [ARKITEKTUR.md](../ARKITEKTUR.md).

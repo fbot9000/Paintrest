@@ -1,6 +1,6 @@
 # Brukerveiledning
 
-Slik virker Paintrest i dag. Hva som er bygget og ikke, står i [STATUS.md](STATUS.md). Hvordan du starter appen, står i [README](../README.md).
+Slik virker Paintrest i dag. Det du sletter, skjules, og kan gjenopprettes. Bare malinger kan slettes for godt, og først etter at de er skjult. Hva som er bygget og ikke, står i [STATUS.md](STATUS.md). Hvordan du starter appen, står i [README](../README.md).
 
 ## Spill og illustrasjon: finn bilde og fakta med AI
 
@@ -76,7 +76,7 @@ Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for mini
     - Bilder fra sidene agenten leser, dukker opp underveis, og du kan velge med en gang.
     - Agentens forslag kommer med sikkerhet, norsk begrunnelse og originaltekst.
     - Du kan også velge en kilde i høyre kolonne og hente bilder fra den uten AI, eller laste opp et bilde.
-    - Kryss av, velg én illustrasjon og trykk «Lagre».
+    - Kryss av, velg én illustrasjon og trykk «Lagre». Den forrige illustrasjonen blir liggende som et vanlig bilde av miniatyren.
   - **Maleplan:**
     - «Lag maleplan med AI» bruker bildene du har krysset av. Agenten foreslår arbeidsmåte, deler og steg med eksakte malinger, og en palett.
     - Planen leses som tekst: sammendrag, en rad med fargene i paletten, en oversikt over delene (trykk for å hoppe) og stegene med malingene som små merker. Eierskap vises bare når noe mangler.
@@ -124,7 +124,7 @@ Med × skjules kolonnen til en smal stripe. Stripen viser om agenten jobber, og 
 - Panelet er kompakt. Modell og nettsøk står på én linje, og arbeidskonteksten er brettet sammen. Paintrest sine egne meldinger (lagrede kilder, avviste forslag) viser første linje, og resten får du med ett trykk. Usikkerhet på et forslag ligger bak «Usikkerhet (N)».
 
 - Agenten leser prosjektet, miniatyrene, maleplanene og malingene dine. Den kan lage nye miniatyrer (`catalog_subject`), endre miniatyrer (`catalog_change`), lage maleplaner (`paint_plan`) og foreslå bilder (`reference_selection`).
-- Agenten kan også foreslå en ny versjon av en godkjent plan (`plan_revision`), uten at du åpner planen for revisjon først (brukerbeslutning 10. november 2026, avvik 27 i [AVVIK.md](AVVIK.md)).
+- Agenten kan også foreslå en ny versjon av en godkjent plan (`plan_revision`), uten at du åpner planen for revisjon først ([beslutningen 10. november 2026](beslutninger/2026-11-10-agenten-far-stor-frihet-i-prosjektet.md)).
 - Hvert forslag godkjennes for seg i én transaksjon. Maling som ikke finnes i katalogen, må du koble til et produkt eller opprette som ubekreftet før planen kan godkjennes. Er planen endret siden forslaget ble laget, stopper godkjenningen.
 - Inne i prosjektet **endrer agenten direkte** når du skriver i panelet. Den kan lage, endre, dele, slå sammen og slette miniatyrer, og lage maleplaner med malinger som finnes i katalogen. En ny versjon av en plan med notater fra malepulten venter likevel på deg, slik at du velger hvilke notater som skal bakes inn. Panelet viser «Agenten endret: …» med **Angre**, som fører hele runden tilbake. Har du endret det samme etterpå, sier angre fra i stedet for å overskrive.
 - Bildeutvalg og planer med malinger som ikke finnes i katalogen, venter på deg som forslag. «Godkjenn alle» godkjenner dem som ikke trenger valg.

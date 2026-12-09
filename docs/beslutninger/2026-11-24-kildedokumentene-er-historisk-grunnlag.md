@@ -13,4 +13,4 @@ Produktspesifikasjonen v2.0, datamodell v3 og «databaseskjema og arkitektur» l
 - Dokumentene endres ikke. Nye avklaringer blir beslutninger.
 - Det viktige er hentet ut i [kilder/VURDERING.md](../arkiv/kilder/VURDERING.md): prinsipper som fortsatt ser ut til å gjelde, hva som er overtatt av beslutninger, og ønsker som ikke er bygget.
 - Prinsippene i vurderingen er et forslag til brukeren. Ønskene er kandidater, ikke oppgaver.
-- Et avvik fra dokumentene er ikke en feil i seg selv. Det føres i [AVVIK.md](../AVVIK.md).
+- Et avvik fra dokumentene er ikke en feil i seg selv. Det føres i [AVVIK.md](../arkiv/AVVIK.md).

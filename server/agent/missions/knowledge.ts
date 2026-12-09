@@ -11,7 +11,7 @@ export const MAX_KNOWLEDGE_STEPS = 16;
 /**
  * Library research (bit 7.4, skisse 02–03): find several sources for a technique
  * or a recipe, compare them, and draft one guide. The agent cannot change the
- * library; the user approves the draft (global zone, docs/AVVIK.md punkt 28).
+ * library; the user approves the draft (global zone, docs/ARKITEKTUR.md «Agentens oppgaver»).
  */
 export function knowledgeInstructions(context: unknown, resultTypes: string[], mode: WebMode, focus: KnowledgeFocus, img = false, pictures = 0): string {
   const steps = MAX_KNOWLEDGE_STEPS;

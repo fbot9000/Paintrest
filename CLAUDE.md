@@ -25,7 +25,7 @@ Gjelder alle økter, også når flere agenter jobber samtidig. Les [docs/PROSESS
 
 Koden og testene er fasiten for hva som finnes. Motsier et dokument koden, er dokumentet feil: rett det i samme push.
 
-[Prinsippene](docs/PRINSIPPER.md) er godkjent av brukeren og går foran alt annet unntatt brukerens beslutninger. Vil du gjøre noe som bryter med et av dem, spør brukeren først. Kildedokumentene fra 8. og 9. november 2026, VURDERING.md og BIT7-KUNNSKAP.md ligger i [arkivet](docs/arkiv/README.md) ([beslutningen](docs/beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). De er referanse, og ingen måler koden mot dem. De endres aldri. AVVIK.md avvikles: skriv ingen nye punkter der.
+[Prinsippene](docs/PRINSIPPER.md) er godkjent av brukeren og går foran alt annet unntatt brukerens beslutninger. Vil du gjøre noe som bryter med et av dem, spør brukeren først. Kildedokumentene fra 8. og 9. november 2026, VURDERING.md og BIT7-KUNNSKAP.md ligger i [arkivet](docs/arkiv/README.md) ([beslutningen](docs/beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). De er referanse, og ingen måler koden mot dem. De endres aldri. AVVIK.md er arkivert på samme måte: innholdet står i ARKITEKTUR og BRUKERVEILEDNING, og agentenes små valg føres i [docs/testversjoner/neste.md](docs/testversjoner/neste.md).
 
 **Rehabiliteringen pågår.** Funksjonsutviklingen er satt på pause ([beslutningen](docs/beslutninger/2026-12-05-rehabilitering-grensesnittet-forst.md)). Ta bare R-oppgavene i OPPGAVER.md.
 

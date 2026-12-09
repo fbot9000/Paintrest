@@ -4,7 +4,8 @@
  * when the local store is replaced by the application layer + PostgreSQL.
  *
  * Only the tables needed by the current slices are present. Where the prototype
- * deviates from the schema, it is marked with `PROTOTYPE:` and listed in docs/AVVIK.md.
+ * deviates from the schema, it is marked with `PROTOTYPE:` and the added fields are listed in docs/ARKITEKTUR.md
+ * («Data og transaksjoner»).
  */
 
 import type { SubjectIdentity, TraceStep } from '../../shared/agent.ts';
@@ -129,11 +130,11 @@ export interface Game {
   publishers: string[];
   cover_file_id: Id | null;
   /**
-   * PROTOTYPE (avvik 37): the game's official website, usually the publisher's page for it.
+   * PROTOTYPE: the game's official website, usually the publisher's page for it.
    * Not in the schema. Optional, so older data needs no migration.
    */
   website_url?: string | null;
-  /** PROTOTYPE (avvik 37): where the illustration came from, when it was taken from the web. */
+  /** PROTOTYPE: where the illustration came from, when it was taken from the web. */
   cover_source?: GameCoverSource | null;
   created_at: Timestamp;
   deleted_at: Timestamp | null;

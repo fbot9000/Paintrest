@@ -78,7 +78,7 @@ Kandidater, ikke oppgaver. «Ikke i koden» betyr at begrepet ikke finnes i `src
 
 - **Fysisk sletting når objektet ikke har historisk bruk** (skjema §6 «Sletting»). Prototypen skjuler alltid, unntatt malinger (avvik 2).
 - **Applikasjonslaget er eneste skrivesti, og klientene har ingen databasetilgang** (skjema §4). I prototypen kjører kommandolaget i nettleseren, og serveren lagrer hele tilstanden (avvik 12 og 29).
-- Resten av forskjellene på feltnivå står i [AVVIK.md](../../AVVIK.md). Punktene der er ikke sjekket ett for ett mot dokumentene.
+- Resten av forskjellene på feltnivå står i [AVVIK.md](../AVVIK.md). Punktene der er ikke sjekket ett for ett mot dokumentene.
 
 ## E. Det dokumentene selv lot stå åpent
 

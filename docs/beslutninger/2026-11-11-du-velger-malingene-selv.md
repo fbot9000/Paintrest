@@ -13,4 +13,4 @@ Om agenten skal holde seg til malinger du har, er et valg du tar aktivt. Det ska
 
 ## Detaljer
 
-Avvik 34 i [AVVIK.md](../AVVIK.md).
+Avvik 34 i [AVVIK.md](../arkiv/AVVIK.md).

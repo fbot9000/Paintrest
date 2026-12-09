@@ -12,7 +12,7 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 |---|---|
 | `npm test` | 277 tester i 24 filer går gjennom. Én av dem sjekker lagene i koden (R-5) |
 | `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 387 kB (116 kB gzip), og sidene lastes når de åpnes (O-10) |
-| Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Antakelser» i [AVVIK.md](AVVIK.md) |
+| Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Ubekreftet mot de ekte tjenestene» i [ARKITEKTUR](ARKITEKTUR.md#ubekreftet-mot-de-ekte-tjenestene) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |
 | Kjernen med ekte data | Prøvd på Macen 6. desember med en kopi av dataene: plan → maleklar → Painting Mode i iPad-størrelse → ferdig (R-7). Ikke prøvd på en ekte iPad |
 
@@ -39,9 +39,8 @@ Bitene kommer fra byggeplanen den første økta laget 9. november (README i «Pr
 ## Kjente risikoer
 
 - **AI-delene er ikke testet mot de ekte tjenestene.** Svarformater, nettsøk via UiB, bilder til modellen og søketjenestene er bygget etter dokumentasjon og testet mot etterligninger.
-- **Ingen innlogging.** Kjøres appen med `--host`, kan alle på samme nett bruke AI-nøkkelen gjennom serveren, men ikke lese den (avvik 10).
+- **Ingen innlogging.** Kjøres appen med `--host`, kan alle på samme nett bruke AI-nøkkelen gjennom serveren, men ikke lese den.
 - **Nettvernet er laget for en lokal maskin.** Det beskytter ikke mot DNS-rebinding, og passer ikke for en delt server.
-- **Hele tilstanden lagres i én fil.** Samtidige lagringer fra flere faner avvises i stedet for å slås sammen (avvik 29).
-- **AVVIK.md er ikke sjekket ett for ett mot kildedokumentene**, og avvikles ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). Kildedokumentene ligger i [arkivet](arkiv/README.md) som referanse, og koden måles ikke mot dem.
-- **En del kjennes igjen mellom to versjoner på navnet når agenten lager versjonen.** Gir agenten en del nytt navn, følger ikke avkrysningen og avvikene med til den delen. Avvikene havner da under «Avvik for hele planen». Agenten er bedt om å beholde navnene, men det er ikke prøvd mot UiB (avvik 42).
+- **Hele tilstanden lagres i én fil.** Samtidige lagringer fra flere faner avvises i stedet for å slås sammen. Valget av database er ikke tatt.
+- **En del kjennes igjen mellom to versjoner på navnet når agenten lager versjonen.** Gir agenten en del nytt navn, følger ikke avkrysningen og avvikene med til den delen. Avvikene havner da under «Avvik for hele planen». Agenten er bedt om å beholde navnene, men det er ikke prøvd mot UiB.
 - **Agenten oppdager ikke om en godkjent versjon er blitt nyere** mens den jobber. Hva den brukte, lagres (`context_ref`), men leses aldri.

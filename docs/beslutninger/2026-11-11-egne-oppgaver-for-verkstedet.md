@@ -9,4 +9,4 @@ Bildejakt og maleplan får hver sin researchoppgave per miniatyr (`task_scope.su
 
 ## Detaljer
 
-Avvik 32 i [AVVIK.md](../AVVIK.md).
+Avvik 32 i [AVVIK.md](../arkiv/AVVIK.md).

@@ -223,7 +223,7 @@ describe('palett for miniatyren', () => {
   });
 });
 
-describe('offisiell nettside og kilden til illustrasjonen (avvik 37)', () => {
+describe('offisiell nettside og kilden til illustrasjonen (docs/ARKITEKTUR.md, «Spillet»)', () => {
   it('lagrer nettsiden som en nettadresse, og tom eller strek fjerner den', async () => {
     const { store, cmd } = emptyStore();
     const { game_id } = await cmd.createProject({ name: 'Zombicide' });

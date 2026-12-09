@@ -8,7 +8,7 @@ import { libraryRevisionTarget } from './research-library';
 /**
  * Result types for a project task in this version. catalog_change and plan_revision
  * let the agent change what already exists in the work project (user decision
- * 10 November 2026, see docs/AVVIK.md). Nothing outside the project is reachable.
+ * 10 November 2026, see docs/ARKITEKTUR.md, «Agentens oppgaver»). Nothing outside the project is reachable.
  */
 export const IMPLEMENTED_TYPES: ResultType[] = ['catalog_subject', 'paint_plan', 'reference_selection', 'catalog_change', 'plan_revision'];
 
@@ -111,7 +111,7 @@ export function checkScope(t: Tables, task_id: Id, p: { result_type: ProposalKin
     return { result_type: 'paint_plan', base_version_id: null };
   }
   // An approved plan exists: a new version, based on the version current now.
-  // Inside the work project no opened target is needed (user decision, docs/AVVIK.md).
+  // Inside the work project no opened target is needed (user decision, docs/ARKITEKTUR.md, «Agentens oppgaver»).
   if (!types.has('plan_revision')) throw new CommandError(`«${subject.name}» har en maleplan, og oppgaven tillater ikke nye versjoner`);
   const target = Object.values(t.task_revision_target).find(
     (r) => r.task_id === task_id && r.target_type === 'paint_plan' && r.target_id === subject.id,

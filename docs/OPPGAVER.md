@@ -28,7 +28,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-3 Dokumentene: ett sted for hver ting
 
-- **Status:** pågår (Claude Code-økt på Macen, 9. desember 2026). Stegene står i planen. Steg 1 er ferdig
+- **Status:** pågår (Claude Code-økt på Macen, 9. desember 2026). Stegene står i planen. Steg 1 og 2 er ferdige
 - **Avhenger av:** R-1. D5 er besvart 9. desember ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 - **Berører:** `docs/`
 - **I dag:** samme regel står flere steder, og flere dokumenter motsier hverandre (revisjonen 2.5).
@@ -68,9 +68,9 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
   1. Én bryter for agentlaget (agentkolonnen, AI-knappene og «Fordel bilder»), og bare «Lagret» i toppen
   2. Brikker i stedet for tellere, fremdriftsstolper og statusmerker
   3. De valgte bildene som tavle på Bilder-fanen
-  4. Maleklar i stedet for godkjent. Ferdig 6. desember. Dataene endres ikke: en godkjent plan er maleklar (se AVVIK.md)
+  4. Maleklar i stedet for godkjent. Ferdig 6. desember. Dataene endres ikke: en godkjent plan er maleklar (se ARKITEKTUR)
   5. Bilde per steg. Ferdig 6. desember
-  6. Notat ved malepulten i stedet for «Rediger». Ferdig 6. desember. Dataene endres ikke: avvikene vises som notater (se AVVIK.md)
+  6. Notat ved malepulten i stedet for «Rediger». Ferdig 6. desember. Dataene endres ikke: avvikene vises som notater (se ARKITEKTUR)
   7. Hele kjernen prøvd på Macen med en kopi av dine data. Ferdig 6. desember:
      - Kopien hadde 53 miniatyrer i 3 prosjekter, 6 godkjente planer og ingen avvik. De 6 planene ble maleklare uten at noe ble flyttet.
      - På Balor (Avalon) ble en plan skrevet, lagret under arbeid («Fortsett planen» på kortet), merket maleklar og fulgt i Painting Mode i iPad-størrelse (1024 × 768): bilde ved steget, notat, delen ferdig og figuren ferdig. Notatet ble låst med ferdigstillingen, og brikken gikk fra tom til full.
@@ -130,7 +130,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **Ferdig når:**
   - Du kan endre en godkjent plan og få en ny versjon. Den forrige blir `superseded` og endres ikke (skjema §6 «Maleplan»).
   - Ved hver ny versjon, fra deg eller fra agenten, ser du de åpne avvikene og velger hvilke som skal bakes inn i planen. Resten følger med som avvik. Avkrysninger og gruppetall følger med for delene som finnes i begge versjonene ([beslutningen](beslutninger/2026-11-24-ny-planversjon-avvik-og-fremdrift.md)).
-  - Hvordan en del kjennes igjen mellom to versjoner, står i ARKITEKTUR eller AVVIK.
+  - Hvordan en del kjennes igjen mellom to versjoner, står i ARKITEKTUR.
   - Forseglede avvik og `paint_completion` er urørt.
   - Tester dekker dette, og flyten er prøvd i nettleseren.
 
@@ -161,7 +161,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 - **Status:** ferdig (24. november 2026, c7e4225)
 - **Avhenger av:** –
 - **Berører:** `src/domain/types.ts` (`ProductKind`), `src/domain/paints.ts`, `src/features/paints/`, `server/paint-import.ts`
-- **I dag:** typene er primer, base, layer, shade, contrast, technical, metallic, medium og other. AI-importen legger ink og dry under other (avvik 37).
+- **I dag:** typene er primer, base, layer, shade, contrast, technical, metallic, medium og other. AI-importen legger ink og dry under other.
 - **Ferdig når:** `ink`, `dry` og `air` finnes som typer i skjemaet for malinger, i filtrene og i AI-importen. Wash blir værende under shade. Malinger som er lagt inn fra før, beholder typen sin. Avvik 37 er oppdatert ([beslutningen](beslutninger/2026-11-24-malingstyper-ink-dry-air.md)).
 
 ### O-6 Forbedre oppskrifter med agenten
@@ -182,11 +182,11 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 - **Status:** ledig. Del av testversjon 1 fredag (O-20)
 - **Avhenger av:** at brukeren kjører appen lokalt med UiB-nøkkel. Skymiljøet når ikke tjenestene
-- **Berører:** `docs/AVVIK.md` («Antakelser»), `docs/STATUS.md`, og koden der svarene ikke stemmer
+- **Berører:** `docs/ARKITEKTUR.md` («Ubekreftet mot de ekte tjenestene»), `docs/STATUS.md`, og koden der svarene ikke stemmer
 - **Ferdig når:**
   - Testversjon 1 har en egen del for de ekte tjenestene. De nye AI-funksjonene står først.
   - UiB (tekst, nettsøk, bilder), Brave, Tavily, YouTube oEmbed, Kickstarter, Gamefound og Naver er prøvd.
-  - Resultatet står i AVVIK og STATUS.
+  - Resultatet står i ARKITEKTUR og STATUS.
 
 ### O-9 Ubrukt kode i agentpanelet
 
@@ -267,7 +267,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 ### O-17 Agentkolonnen på miniatyrsiden og i verkstedet
 
-- **Status:** ferdig (24. november 2026, 7f4aaf1). Valgene står i avvik 46
+- **Status:** ferdig (24. november 2026, 7f4aaf1). Valgene står i [testversjoner/neste.md](testversjoner/neste.md)
 - **Avhenger av:** –
 - **Berører:** `src/features/miniatures/`, `src/agent/`, `src/features/workspace/`. Ikke Painting Mode
 - **I dag:** agentpanelet ligger til høyre i prosjektet. Kartleggingen viser fremdriften øverst på miniatyrlisten. Verkstedet har sin egen kolonne med agent og kilder. Skissene fra 18. november: [Figma](https://www.figma.com/design/Pyf2kdZuiqWqHIq3bzRDGV?node-id=24-2), fem tavler.
@@ -280,7 +280,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 ### O-19 Dra og slipp i maleplanen og paletten
 
-- **Status:** ferdig (24. november 2026, 4ada0be). Valgene står i avvik 47
+- **Status:** ferdig (24. november 2026, 4ada0be). Valgene står i [testversjoner/neste.md](testversjoner/neste.md)
 - **Avhenger av:** O-17 (samme mappe, samme spor)
 - **Berører:** `src/features/workspace/` (Maleplan-fanen og Palett-fanen)
 - **I dag:** deler og steg flyttes med menyen «⋯» eller knapper, og malinger velges fra en liste.
@@ -315,7 +315,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 ## Senere
 
-- Ekte database i stedet for `data.json`. Valget er ikke tatt (avvik 29).
+- Ekte database i stedet for `data.json`. Valget er ikke tatt (se ARKITEKTUR).
 - Ekte BGG-oppslag.
 - Innlogging og nettvern for en delt server.
 - Resten av ønskene i del C av [kilder/VURDERING.md](arkiv/kilder/VURDERING.md): «maleklar» (C4), import av malinger fra bilder (C5), remiks av oppskrifter (C6), løft til biblioteket (C8), uttrekk fra video (C9), versjonsbevisst kontekst (C11), godkjenning av mange planer (C12) og alternativer til malinger du ikke har (C14).

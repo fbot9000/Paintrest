@@ -8,7 +8,7 @@ Når neste testversjon lages, blir lista delen «Valg agentene tok selv». Du go
 
 ### Fra AVVIK.md
 
-De 16 avsnittene merket «Antatt av agenten» som du ikke har godtatt før, flyttet hit 9. desember 2026 (R-3). Valgene i avvik 40, 42 og 44 som du godtok 24. november ([handlelisten](../beslutninger/2026-11-24-valg-i-handlelisten-godtatt.md), [maleplanen](../beslutninger/2026-11-24-valg-i-maleplanen-godtatt.md)), er ikke med. Teksten er litt forkortet, men valgene er de samme. Beskrivelsen rundt står i [AVVIK.md](../AVVIK.md) til den er fordelt i R-3 steg 2.
+De 16 avsnittene merket «Antatt av agenten» som du ikke har godtatt før, flyttet hit 9. desember 2026 (R-3). Valgene i avvik 40, 42 og 44 som du godtok 24. november ([handlelisten](../beslutninger/2026-11-24-valg-i-handlelisten-godtatt.md), [maleplanen](../beslutninger/2026-11-24-valg-i-maleplanen-godtatt.md)), er ikke med. Teksten er litt forkortet, men valgene er de samme. Beskrivelsen rundt står i [ARKITEKTUR](../ARKITEKTUR.md) og [BRUKERVEILEDNING](../BRUKERVEILEDNING.md), og AVVIK.md er [arkivert](../arkiv/README.md).
 
 **Handlelisten** (O-18, [beslutningen](../beslutninger/2026-11-24-handleliste-fra-planene-og-manuelt.md))
 

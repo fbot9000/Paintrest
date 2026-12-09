@@ -13,7 +13,7 @@ import type { Who } from './tx-helpers';
 
 /**
  * A library task may add summaries only to sources it found itself, or to sources
- * already linked to the library. Sources of a game are left untouched (AVVIK regel 1).
+ * already linked to the library. Sources of a game are left untouched (grunnregel 1 for agentens frihet).
  */
 export function libraryMayWrite(t: Tables, task_id: Id, url: string): boolean {
   const s = Object.values(t.source).find((x) => !x.deleted_at && x.url === url);
@@ -25,7 +25,7 @@ export function libraryMayWrite(t: Tables, task_id: Id, url: string): boolean {
 /** Links the draft's sources to the new technique or recipe (use = method), with the agent's summaries. */
 export function linkMethodSources(t: Tables, ws: Id, target_type: 'technique' | 'recipe', target_id: Id, sources: SourceRef[], read: SourceRead[] | undefined, who: Who) {
   const linked = new Set<string>();
-  // Decided before linking: a page that already belongs to a game keeps its content (AVVIK regel 1).
+  // Decided before linking: a page that already belongs to a game keeps its content (grunnregel 1 for agentens frihet).
   const writable = new Set((read ?? []).map((r) => r.url).filter((url) =>
     !Object.values(t.source).some((x) => !x.deleted_at && x.url === url) || libraryMayWrite(t, who.task_id ?? '', url)));
   for (const s of sources) {

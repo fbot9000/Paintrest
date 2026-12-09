@@ -123,7 +123,7 @@ export function createAgentCommands(store: Store): AgentCommands {
             recordBy(t, ws, 'source', id, 'create', who);
             saved++;
           }
-          // A page shared with another game may get a link, but its content is left alone (AVVIK regel 1).
+          // A page shared with another game may get a link, but its content is left alone (grunnregel 1 for agentens frihet).
           if (sourceBelongsTo(t, src.id, project_id)) {
             if (g.role !== 'other' || !src.role) src.role = g.role;
             if (g.summary) addSourceLayers(t, [{ url: src.url!, title: src.title, site: '', language: null, summary: g.summary, original_excerpt: null }], project_id);

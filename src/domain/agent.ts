@@ -135,7 +135,7 @@ export interface PlanStepPayload {
   from_step_id?: Id | null;
   /**
    * O-2 (7.7): the technique and recipe from the library this step uses (plan_step.technique_version_id
-   * and recipe_version_id, which point to the row itself while the library has no versions, avvik 33).
+   * and recipe_version_id, which point to the row itself while the library has no versions, docs/ARKITEKTUR.md «Maleplan»).
    * Left out (undefined) by the agent: a step found in the earlier version then keeps its links.
    */
   technique_id?: Id | null;
