@@ -75,7 +75,7 @@ Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for mini
     - «Let etter bilder med AI» (når agenten er på) starter en bildejakt på flere språk.
     - Bilder fra sidene agenten leser, dukker opp underveis, og du kan velge med en gang.
     - Agentens forslag kommer med sikkerhet, norsk begrunnelse og originaltekst.
-    - Du kan også velge en kilde i høyre kolonne og hente bilder fra den uten AI, eller laste opp et bilde.
+    - Du kan også velge en kilde i kildelisten nederst i fanen og hente bilder fra den uten AI, eller laste opp et bilde.
     - Kryss av, velg én illustrasjon og trykk «Lagre». Den forrige illustrasjonen blir liggende som et vanlig bilde av miniatyren.
   - **Maleplan:**
     - «Lag maleplan med AI» bruker bildene du har krysset av. Agenten foreslår arbeidsmåte, deler og steg med eksakte malinger, og en palett.
@@ -123,12 +123,12 @@ Med × skjules kolonnen til en smal stripe. Stripen viser om agenten jobber, og 
 
 - Panelet er kompakt. Modell og nettsøk står på én linje, og arbeidskonteksten er brettet sammen. Paintrest sine egne meldinger (lagrede kilder, avviste forslag) viser første linje, og resten får du med ett trykk. Usikkerhet på et forslag ligger bak «Usikkerhet (N)».
 
-- Agenten leser prosjektet, miniatyrene, maleplanene og malingene dine. Den kan lage nye miniatyrer (`catalog_subject`), endre miniatyrer (`catalog_change`), lage maleplaner (`paint_plan`) og foreslå bilder (`reference_selection`).
-- Agenten kan også foreslå en ny versjon av en godkjent plan (`plan_revision`), uten at du åpner planen for revisjon først ([beslutningen 10. november 2026](beslutninger/2026-11-10-agenten-far-stor-frihet-i-prosjektet.md)).
-- Hvert forslag godkjennes for seg i én transaksjon. Maling som ikke finnes i katalogen, må du koble til et produkt eller opprette som ubekreftet før planen kan godkjennes. Er planen endret siden forslaget ble laget, stopper godkjenningen.
-- Inne i prosjektet **endrer agenten direkte** når du skriver i panelet. Den kan lage, endre, dele, slå sammen og slette miniatyrer, og lage maleplaner med malinger som finnes i katalogen. En ny versjon av en plan med notater fra malepulten venter likevel på deg, slik at du velger hvilke notater som skal bakes inn. Panelet viser «Agenten endret: …» med **Angre**, som fører hele runden tilbake. Har du endret det samme etterpå, sier angre fra i stedet for å overskrive.
-- Bildeutvalg og planer med malinger som ikke finnes i katalogen, venter på deg som forslag. «Godkjenn alle» godkjenner dem som ikke trenger valg.
-- Agenten kan ikke endre noe utenfor prosjektet. Forslag som prøver, avvises før de lagres, og panelet sier hvorfor.
+Hva agenten kan gjøre uten å spørre deg, står i [produktspesifikasjonen](PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre). Slik ser det ut i samtalen:
+
+- Agenten leser prosjektet, miniatyrene, maleplanene og malingene dine.
+- **Det agenten endrer direkte** (miniatyrer, og maleplaner med malinger fra katalogen), står som «Agenten endret: …» med **Angre**, som fører hele runden tilbake. Har du endret det samme etterpå, sier angre fra i stedet for å overskrive.
+- **Det som venter på deg** står som forslag. Hvert forslag godkjennes for seg, og «Godkjenn alle» godkjenner dem som ikke trenger valg. Maling som ikke finnes i katalogen, må du koble til et produkt eller opprette som ubekreftet. Er planen endret siden forslaget ble laget, stopper godkjenningen.
+- Forslag om noe utenfor prosjektet avvises før de lagres, og panelet sier hvorfor.
 
 ## Bildejakt i tre faser
 
@@ -151,7 +151,7 @@ Svarer agenten med et ferdig forslag allerede i fase 2, tar Paintrest vare på d
 - **«Feil figur»** fjerner den. Agenten får beskjed om å ikke velge den igjen, verken navnet eller bildene.
 - Er figuren ikke bekreftet, får neste jakt den med som et forslag å kontrollere.
 
-**«Viser figuren»: hjelp agenten.** Viser en kilde riktig miniatyr, trykker du «Viser figuren?» på den. Det går i kildelisten til høyre, på sidene agenten leser, og på en side du åpner. Kilden lagres, og agenten åpner merkede sider først. Merker du en side mens agenten jobber, får agenten beskjed før neste steg, og panelet viser «Agenten fikk beskjed …». Fjerner du merket, får agenten også vite det.
+**«Viser figuren»: hjelp agenten.** Viser en kilde riktig miniatyr, trykker du «Viser figuren?» på den. Det går i kildelisten nederst i Bilder-fanen, på sidene agenten leser, og på en side du åpner. Kilden lagres, og agenten åpner merkede sider først. Merker du en side mens agenten jobber, får agenten beskjed før neste steg, og panelet viser «Agenten fikk beskjed …». Fjerner du merket, får agenten også vite det.
 
 Bilder-fanen viser figuren øverst. Deretter kommer forslagene, delt i «Offisielle og konsept» og «Malt av andre», så videoene og maleguidene. «Lagre» på en video eller guide lagrer en lenke på miniatyren, uten å laste ned noe. Lagrede guider leser agenten først når den lager maleplan.
 

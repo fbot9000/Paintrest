@@ -28,7 +28,7 @@ npm run build     # typesjekk og produksjonsbygg til dist/
 
 Ved første start får appen eksempeldata: prosjektet Avalon med fire figurer og maleplaner for Merlin og Druid Champions, et tomt prosjekt («Nytt spill 1») og én eksempelteknikk i biblioteket. Eksempeldataene har ingen malinger: malingssamlingen er din egen (se «Malingssamlingen» i [brukerveiledningen](docs/BRUKERVEILEDNING.md)). «⋯ → Tilbakestill eksempeldata» setter dataene tilbake, men beholder malingssamlingen. Du må skrive «tilbakestill» for å bekrefte, og serveren tar en sikkerhetskopi først.
 
-Koden og dataene ligger i én samlemappe: `~/Skunkworks/Paintrest/app` er dette prosjektet, og `~/Skunkworks/Paintrest/data` er dataene. Serveren bruker mappen `data` ved siden av prosjektmappen, og AI-nøkkelen legges inn under «⋯ → Innstillinger». Se [ARKITEKTUR.md](docs/ARKITEKTUR.md).
+Dataene ligger i `~/Skunkworks/Paintrest/data`, ved siden av dette prosjektet og utenfor git. Hvordan lagringen og AI-nøkkelen virker, står i [ARKITEKTUR.md](docs/ARKITEKTUR.md#lagring-datamappen-ved-siden-av-prosjektet).
 
 ## Dokumentene
 

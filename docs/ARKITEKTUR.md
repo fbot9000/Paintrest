@@ -107,6 +107,7 @@ Paintrest-serveren eier dataene. De ligger i en fast mappe på maskinen, ikke i 
     master.key, ai_credential.json, search_credential.json   krypterte nøkler
 ```
 
+- **Datamappen er et filbasert mellomsteg** før en ekte database. Hele tilstanden lagres hver gang. Tabellene og radformatet følger skjemaet fra november, så overgangen til SQLite eller PostgreSQL blir en flytting av rader, ikke en ny modell. Valget av database og tilgang fra iPad utenfor maskinen er ikke tatt. Skjemaets `content_revision` per rad er uendret, og samtidighet styres med revisjonen av hele fila.
 - Serveren bruker mappen `data` ved siden av prosjektmappen. Flyttes samlemappen, følger dataene med ([beslutningen](beslutninger/2026-12-05-samlemappe-for-kode-og-data.md)).
 - En annen mappe velges med `PAINTREST_DATA_DIR=/annen/mappe npm run dev`.
 - Serveren nekter å starte hvis datamappen ligger i prosjektmappen, slik at nøklene og dataene ikke havner i git ([beslutningen](beslutninger/2026-12-05-datamappen-utenfor-prosjektet.md)).
@@ -120,7 +121,7 @@ Paintrest-serveren eier dataene. De ligger i en fast mappe på maskinen, ikke i 
 
 ## AI-nøkkel (UiB)
 
-Appen virker fullt ut uten AI. Nøkkelen legges inn under «⋯ → Innstillinger: AI, nettsøk og data». Adressen er fylt ut med UiB sin: `https://models.api.uib.no/v1`.
+Appen virker fullt ut uten AI. Nøkkelen legges inn under «⋯ → Innstillinger». Adressen er fylt ut med UiB sin: `https://models.api.uib.no/v1`.
 
 - Nøkkelen sendes én gang fra nettleseren til Paintrest-serveren (`server/`). Serveren krypterer den med AES-256-GCM og lagrer den i `data/ai_credential.json`.
 - Hovednøkkelen ligger i `data/master.key`, eller i miljøvariabelen `PAINTREST_MASTER_KEY` (64 heksadesimale tegn). Begge filene har tilgang bare for eieren. Datamappen ligger utenfor prosjektet og kommer aldri med i git.
@@ -142,7 +143,6 @@ Flyttet fra AVVIK.md 9. desember 2026 (R-3 steg 2), med teksten nesten uendret. 
 - **Enkeltfigur betyr én figur.** Når `grouping = single`, settes `physical_count` til 1.
 - **`openPart` skriver ikke `change_record`.** «Sist åpnede del» er et minne for grensesnittet, ikke en endring av innhold.
 - **Kobling til BGG** matcher utvidelser på navn: en manuell utvidelse med samme navn som en utvidelse fra BGG får thing-id i stedet for at det lages en ny rad.
-- **Datamappen er et filbasert mellomsteg** før en ekte database. Hele tilstanden lagres hver gang. Tabellene og radformatet følger skjemaet fra november, så overgangen til SQLite eller PostgreSQL blir en flytting av rader, ikke en ny modell. Valget av database og tilgang fra iPad utenfor maskinen er ikke tatt. Skjemaets `content_revision` per rad er uendret, og samtidighet styres med revisjonen av hele fila (se «Lagring»).
 - **Nye felt er valgfrie**, så eldre data trenger ingen migrering, og skjemaversjonen økes ikke for dem. Felt som er lagt til utover skjemaet fra november:
   - `paint_product`: `swatch_hex`, `swatch_estimated`, `product_code`, `image_file_id`, `image_source`
   - `game`: `website_url`, `cover_source`
@@ -167,10 +167,11 @@ Flyttet fra AVVIK.md 9. desember 2026 (R-3 steg 2), med teksten nesten uendret. 
   - Spillfakta (`focus.kind = 'game_info'`, høyst 10 steg) og produktbilder (`focus.kind = 'paint_image'`, høyst 8 steg) lager ingen oppgave, meldinger eller forslag. Svaret ligger i kjøringen i nettleseren til du bruker det eller lukker panelet. Sidene agenten leser der, lagres derfor ikke som kilder.
 - **Resultattypene:** Prosjektoppgaver får `catalog_subject`, `paint_plan`, `reference_selection`, `catalog_change` og `plan_revision` (`IMPLEMENTED_TYPES`). `game_identity`, `palette_entry` og `project_method` fra skjemaet brukes ikke. Når Paintrest får en ny type, legges den til på åpne prosjektoppgaver i det øyeblikket du starter en runde (`syncResultTypes`), med `change_record` og `initiated_by = user`. Agenten kan ikke gjøre det selv. Kartleggingen får ikke nye typer automatisk.
 - **Omfanget sjekkes i nettleseren.** Kommandolaget kjører i nettleseren, så sjekken av omfanget og godkjenningen kjører der (`src/data/research-scope.ts` og `src/data/research-commands.ts`). Serveren lagrer hele tilstanden og sjekker bare revisjonen, ikke innholdet. Den kontrollerer agentens svar (kilder og bilder) før nettleseren får dem. Når databasen kommer, flyttes sjekkene til serveren, med samme regler.
-- **Agenten endrer direkte i prosjektet, med angre** ([stor frihet](beslutninger/2026-11-10-agenten-far-stor-frihet-i-prosjektet.md), [direkte med angre](beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md)). I runder fra agentpanelet tas endringene i bruk med en gang: nye, endrede, delte, sammenslåtte og slettede miniatyrer, og maleplaner der alle malingene finnes i katalogen. Hver runde blir ett endringssett (`agent_change_set`, skjemaversjon 4) med før- og etterbildet av hver rad. «Angre» fører alt tilbake samlet, og nektes uten å endre noe hvis en rad er endret etterpå. Forslagene ligger igjen som logg (`change_set_id`), og `change_record` skrives som før, med `undo` ved angre.
-  - **Det som venter på deg:** en ny versjon av en plan med åpne notater, bildeutvalg, planer med malinger som ikke finnes i katalogen, og runder du starter fra en egen visning (bildejakt, maleplan, «Planen virker ikke»).
-  - **Det som står fast:** Hvert forslag godkjennes i én transaksjon, og «Godkjenn alle» finnes for forslag som ikke trenger valg. En ny planversjon stopper hvis planen er endret siden forslaget ble laget. Sletting skjuler bare. Deling og sammenslåing lager nye miniatyrer og skjuler originalene. Agenten kan ikke røre noe utenfor arbeidsprosjektet: andre prosjekter, malingskatalogen (nye malinger krever ditt valg) eller biblioteket.
-  - Sonen «ferdig» fra beslutningen er ikke i bruk.
+- **Agenten endrer direkte i prosjektet, med angre.** Hva som tas i bruk med en gang og hva som venter, står i [produktspesifikasjonen](PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre). Slik er det bygget:
+  - Endringene fra en runde i agentpanelet blir ett endringssett (`agent_change_set`, skjemaversjon 4) med før- og etterbildet av hver rad. «Angre» fører alt tilbake samlet, og nektes uten å endre noe hvis en rad er endret etterpå. Forslagene ligger igjen som logg (`change_set_id`), og `change_record` skrives som før, med `undo` ved angre.
+  - Hvert forslag godkjennes i én transaksjon. En ny planversjon stopper hvis planen er endret siden forslaget ble laget. Sletting skjuler bare. Deling og sammenslåing lager nye miniatyrer og skjuler originalene.
+  - `checkScope` avviser forslag utenfor arbeidsprosjektet, og `needsUser` holder igjen det som krever ditt valg (for eksempel nye malinger i katalogen).
+  - Sonen «ferdig» fra [beslutningen](beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md) er ikke i bruk.
 - **Duplikater:** `writeProposal` avviser et nytt `catalog_subject` hvis navnet eller det offisielle navnet (uten hensyn til store og små bokstaver) finnes på en miniatyr i prosjektet, eller på et ventende forslag i en åpen oppgave i prosjektet. Det gjelder også agentpanelet, der endringer ellers tas i bruk direkte.
 - **Utvidelser:** Instruksen sier at bare figurer fra grunnspillet og utvidelsene i prosjektet skal foreslås. Foreslår agenten likevel en ukjent utvidelse, står det på forslaget, og miniatyren får en usikkerhet når den legges til.
 - **Beskjed underveis (`POST /api/agent/hint`):** Nettleseren gir hver bildejakt en `run_id`. Merker du en side mens jakten går, legger serveren beskjeden i en kø for kjøringen, og agenten får den før neste steg. Køen finnes bare i serverens minne mens kjøringen går.

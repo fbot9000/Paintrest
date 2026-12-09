@@ -1,7 +1,7 @@
 # Verkstedet får samme agentkolonne som miniatyrsiden
 
 - **Dato:** 24. november 2026
-- **Status:** gjelder
+- **Status:** gjelder. Kolonnen ble bygget samme dag (O-17), ikke senere som «Følger» sier. Spørsmål 2 (B-1) ble avgjort av agenten: nye miniatyrer fra samtalen legges inn med en gang, med «Angre». Valget står i [testversjoner/neste.md](../testversjoner/neste.md). Fra 6. desember er kolonnen skjult til du slår på agenten ([agentlaget](2026-12-06-bildene-agentlaget-og-biblioteket.md))
 
 ## Beslutning
 

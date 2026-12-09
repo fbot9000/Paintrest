@@ -1,7 +1,7 @@
 # Agenten får stor frihet inne i prosjektet
 
 - **Dato:** 10. november 2026
-- **Status:** gjelder. Utvidet samme dag av [agenten endrer direkte, med angre](2026-11-10-agenten-endrer-direkte-med-angre.md)
+- **Status:** delvis erstattet av [agenten endrer direkte, med angre](2026-11-10-agenten-endrer-direkte-med-angre.md), samme dag. Inne i prosjektet tas endringene i bruk med en gang, med angre, i stedet for å vente som forslag. «Det som står fast» gjelder. Gjeldende regel står i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre)
 
 ## Beslutning
 

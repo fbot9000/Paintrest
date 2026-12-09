@@ -1,7 +1,7 @@
 # Enkle prosesser med nok kontroll, uten å godkjenne hver minste del
 
 - **Dato:** 24. november 2026
-- **Status:** gjelder
+- **Status:** gjelder. Fra 9. desember 2026 føres små valg i [testversjoner/neste.md](../testversjoner/neste.md), ikke i AVVIK.md ([kildedokumentene arkiveres, og AVVIK avvikles](2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 
 ## Beslutning
 

@@ -4,6 +4,8 @@ Gjelder alle økter, også når flere agenter jobber samtidig. Les [docs/PROSESS
 
 ## Språk
 
+[Beslutningen](docs/beslutninger/2026-11-24-sprak.md) er grunnen. Regelen står bare her.
+
 - Snakk norsk (bokmål) med brukeren.
 - Kode, navn og kodekommentarer skrives på engelsk, som i dag.
 - Dokumentene, tekst i appen og commit-meldinger skrives på norsk.

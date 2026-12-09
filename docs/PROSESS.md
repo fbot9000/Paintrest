@@ -33,7 +33,7 @@ Har økta fått en egen branch (`claude/…`), kan du jobbe i den lokalt, men du
 
 ## 3. Jobb
 
-- Små commits, som hver for seg går gjennom testene. Commit-meldingen er på norsk, og første linje sier hva som er endret.
+- Små commits, som hver for seg går gjennom testene. Første linje i commit-meldingen sier hva som er endret (språket står i CLAUDE.md).
 - Hold deg til oppgaven. Ser du noe annet som bør gjøres, legg det til i OPPGAVER.md som en ny oppgave.
 - Store produktvalg spør du brukeren om, og svaret skrives som en beslutning (se steg 5). Små valg tar du selv, ut fra beslutningene og [enkle prosesser med nok kontroll](beslutninger/2026-11-24-enkle-prosesser-nok-kontroll.md). Før dem med én linje i [testversjoner/neste.md](testversjoner/neste.md). Hva som er stort, står i CLAUDE.md.
 - Bryter arbeidet med et av [prinsippene](PRINSIPPER.md), spør brukeren før du gjør det. Kildedokumentene er referanse, ikke målestokk ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)).

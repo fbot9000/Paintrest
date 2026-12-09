@@ -60,6 +60,23 @@ Beslutningene i [beslutninger/](beslutninger/) gjelder fortsatt. Hvordan de pass
 
 ## Agenten
 
+### Hva agenten kan gjøre uten å spørre
+
+Dette er godkjenningsmodellen. Den står bare her. Brukerveiledningen sier hvordan det ser ut, og ARKITEKTUR hvordan det er bygget. D3 i [planen](rehabilitering/PLAN.md) avgjør resten, område for område.
+
+| | Valg | Når |
+|---|---|---|
+| Bestemt | Agenten endrer bare i prosjektet den jobber i. Andre prosjekter, malingskatalogen og biblioteket kan den bare foreslå endringer i, og du godkjenner hvert forslag ([grunnreglene](beslutninger/2026-11-10-grunnregler-for-agentens-frihet.md)) | 10. nov |
+| Bestemt | Ingenting skjer uten at du ser det. Agenten kjører bare når du starter den, og alt den endrer, foreslår eller lagrer, vises i agentkolonnen ([grunnreglene](beslutninger/2026-11-10-grunnregler-for-agentens-frihet.md)) | 10. nov |
+| Bestemt | Inne i prosjektet endrer agenten direkte når du skriver til den i agentkolonnen: den kan lage, endre, dele, slå sammen og slette miniatyrer, og lage maleplaner med malinger som finnes i katalogen. Hver runde kan angres samlet med «Angre» ([stor frihet](beslutninger/2026-11-10-agenten-far-stor-frihet-i-prosjektet.md), [direkte med angre](beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md)) | 10. nov |
+| Bestemt | Bildeutvalg, maleplaner med malinger som ikke finnes i katalogen, og det du starter fra en egen visning (bildejakt, maleplan, «Planen virker ikke»), venter på deg som forslag ([direkte med angre](beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md)) | 10. nov |
+| Bestemt | Spillfakta og produktbilder: agenten finner, og du velger hva som brukes ([produktbilder](beslutninger/2026-11-24-produktbilder-agenten-finner-du-velger.md)) | 24. nov |
+| Bestemt | En ny versjon av en plan som har notater fra malepulten, venter på deg, så du velger hvilke notater som bakes inn ([ny planversjon](beslutninger/2026-11-24-ny-planversjon-avvik-og-fremdrift.md)) | 24. nov |
+| Bestemt | Om agenten skal holde seg til malinger du har, velger du selv ([du velger malingene](beslutninger/2026-11-11-du-velger-malingene-selv.md)) | 11. nov |
+| Bestemt | En plan blir maleklar bare når du merker den. Et forslag fra agenten tas i bruk som «under arbeid» ([kjerneflyten](beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)) | 6. des |
+
+### Agenten i grensesnittet
+
 | | Valg | Når |
 |---|---|---|
 | Bestemt | Agentkolonnen skjules bak en innstilling mens kjernen gjøres ferdig. Koden beholdes | 6. des |

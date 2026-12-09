@@ -73,7 +73,7 @@ Stegene, i denne rekkefølgen. Hvert steg pushes for seg:
 |---|---|
 | 1 | Arkivet: kildedokumentene, VURDERING og BIT7-KUNNSKAP til `docs/arkiv/`, lenkene rettet, og de 16 valgene fra AVVIK til `testversjoner/neste.md`. **Ferdig 9. desember** |
 | 2 | AVVIK fordeles: funksjonene til BRUKERVEILEDNING og ARKITEKTUR, antakelsene om tjenestene til ARKITEKTUR, produktvalgene til produktspesifikasjonen. Så arkiveres AVVIK.md. **Ferdig 9. desember.** Funksjonene og antakelsene står i ARKITEKTUR («Reglene i koden, per område» og «Ubekreftet mot de ekte tjenestene»). Produktvalgene står i beslutningene og BRUKERVEILEDNING, og samles i produktspesifikasjonen i steg 6 |
-| 3 | Hver regel ett sted: godkjenningsmodellen, lagringen og språket. Motsigelsene i revisjonen, del 2.5, rettes, og foreldede beslutninger merkes «erstattet av …» |
+| 3 | Hver regel ett sted: godkjenningsmodellen, lagringen og språket. Motsigelsene i revisjonen, del 2.5, rettes, og foreldede beslutninger merkes «erstattet av …». **Ferdig 9. desember.** Godkjenningsmodellen står i produktspesifikasjonen, lagringen i ARKITEKTUR og språket i CLAUDE.md. De andre stedene viser dit. Sju beslutninger har fått en merknad i «Status» |
 | 4 | ARKITEKTUR skrives på nytt etter koden: modulkart, datamodell med skjemaversjonene, agentens oppdrag, API, lagring, og A11 og A12. En test binder den til koden |
 | 5 | BRUKERVEILEDNING og STATUS ordnes etter de seks områdene, uten bitnumre |
 | 6 | Produktvalgene og ordlisten samles i produktspesifikasjonen. Ord som D9 ikke har avgjort, merkes «forslag» |
@@ -98,7 +98,7 @@ D1–D14 står i revisjonen, del 7. Status 6. desember:
 |---|---|---|
 | D1 | Prinsippene | **Besvart:** [PRINSIPPER.md](../PRINSIPPER.md) |
 | D2 | Hvor sentral er agenten? | **Besvart:** grensesnittet først, og agenten hjelper (prinsipp 9) |
-| D3 | Godkjenningsmodellen, per område | Delvis: prinsipp 9 gir rammen, og for planer er «maleklar» det du merker selv ([6. des](../beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)). Resten er åpent |
+| D3 | Godkjenningsmodellen, per område | Delvis: prinsipp 9 gir rammen, og for planer er «maleklar» det du merker selv ([6. des](../beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)). Det som er bestemt, står samlet i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre). Resten er åpent |
 | D4 | Er PostgreSQL, flere brukere eller flere enheter et mål? | Åpen |
 | D5 | Arkivere kildedokumentene og avslutte AVVIK? | **Besvart 9. des:** ja, og O-11 strykes. Agentenes små valg føres i `testversjoner/neste.md` ([beslutningen](../beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)) |
 | D6 | Arbeidsprosessen | Åpen. Til den er avgjort: én agent om gangen, som i OPPGAVER |

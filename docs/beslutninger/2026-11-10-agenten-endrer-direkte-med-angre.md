@@ -1,7 +1,7 @@
 # Agenten endrer direkte i prosjektet, med angre
 
 - **Dato:** 10. november 2026
-- **Status:** gjelder
+- **Status:** gjelder. Sonen «ferdig» er ikke tatt i bruk. En plan er nå maleklar når du merker den ([kjerneflyten](2026-12-06-kjerneflyten-maleklar-og-malepulten.md)). Gjeldende regel står i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre)
 
 ## Beslutning
 

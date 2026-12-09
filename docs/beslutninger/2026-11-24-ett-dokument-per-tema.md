@@ -1,7 +1,7 @@
 # Ett dokument per tema
 
 - **Dato:** 24. november 2026
-- **Status:** gjelder
+- **Status:** gjelder. Tabellen er utdatert: AVVIK.md er arkivert ([kildedokumentene arkiveres, og AVVIK avvikles](2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)), og tabellen over hva som avgjør hva, står i [CLAUDE.md](../../CLAUDE.md)
 
 ## Beslutning
 

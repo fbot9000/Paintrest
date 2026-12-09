@@ -1,7 +1,7 @@
 # Grunnregler for agentens frihet
 
 - **Dato:** 10. november 2026
-- **Status:** gjelder
+- **Status:** gjelder, men ordlyden er utdatert (9. desember 2026). Agenten startes nå fra flere steder enn panelet, bildevisningen og maleplanen: kartleggingen, spillfakta, produktbilder, «Planen virker ikke» og research til biblioteket. Panelet heter agentkolonnen. Fra 6. desember er agenten av til du slår den på ([agentlaget](2026-12-06-bildene-agentlaget-og-biblioteket.md)). Reglene står i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre)
 
 Agenten skal ha mye frihet. Dokumentene er for strenge på dette punktet. To ting skal likevel alltid gjelde:
 
