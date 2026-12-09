@@ -1,5 +1,7 @@
 # Avvik og antakelser i prototypen
 
+**Avvikles** ([beslutningen 9. desember 2026](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). Skriv ingen nye punkter her. Små valg føres i [testversjoner/neste.md](testversjoner/neste.md), og innholdet her fordeles i R-3.
+
 Brukerens beslutninger står i [beslutninger/](beslutninger/), én fil per beslutning. Grunnreglene for agentens frihet står i [beslutninger/2026-11-10-grunnregler-for-agentens-frihet.md](beslutninger/2026-11-10-grunnregler-for-agentens-frihet.md). Punktene merket BRUKERBESLUTNING under viser hva beslutningen betyr i koden.
 
 Denne listen viser hvor prototypen gjør et valg [kildedokumentene](kilder/README.md) ikke tar, eller avviker fra dem. Dokumentene er historisk grunnlag, ikke fasit, så et avvik er ikke en feil i seg selv ([beslutningen](beslutninger/2026-11-24-kildedokumentene-er-historisk-grunnlag.md)). Hvert punkt bør likevel avgjøres før koden mot den ekte databasen skrives.

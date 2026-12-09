@@ -45,7 +45,7 @@ Hvert tema har ett dokument. Står noe to steder, er det en feil.
 | [docs/STATUS.md](docs/STATUS.md) | Hva som er bygget, hva som er sjekket, og kjente risikoer |
 | [docs/beslutninger/](docs/beslutninger/) | Brukerens beslutninger, én fil per beslutning |
 | [docs/kilder/](docs/kilder/README.md) | Det opprinnelige grunnlaget (produktspesifikasjon, datamodell og databaseskjema), og en vurdering av det. Historisk grunnlag, ikke fasit |
-| [docs/AVVIK.md](docs/AVVIK.md) | Hvor prototypen avviker fra kildedokumentene, og antakelser som ikke er bekreftet |
+| [docs/AVVIK.md](docs/AVVIK.md) | Avvikles ([beslutningen](docs/beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). Innholdet fordeles i R-3, og agentenes små valg står i [docs/testversjoner/neste.md](docs/testversjoner/neste.md) |
 | [docs/BRUKERVEILEDNING.md](docs/BRUKERVEILEDNING.md) | Slik virker appen |
 | [docs/ARKITEKTUR.md](docs/ARKITEKTUR.md) | Kodestruktur, lagring og AI-nøkkel |
 | [docs/BIT7-KUNNSKAP.md](docs/BIT7-KUNNSKAP.md) | Datamodellen for biblioteket, og byggeplanen for bit 7 (ferdig til og med 7.6) |

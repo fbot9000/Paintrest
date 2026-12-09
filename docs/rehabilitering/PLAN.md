@@ -32,7 +32,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  │            │
  │            └── R-8  Testversjon 2, med tilbakemelding
  │
- ├── R-3  Dokumentene: ett sted for hver ting            arkiveringen venter på D5
+ ├── R-3  Dokumentene: ett sted for hver ting            kan starte (D5 er besvart)
  ├── R-4  Arbeidsprosessen                               venter på D6
  ├── R-5  Kodegrensene                                   ferdig 6. des
  └── R-6  Datamodellen                                   venter på D4 og D13
@@ -65,7 +65,7 @@ Revisjonen, del 4.2 og 5, beskriver arbeidet:
 - **Ordliste** i produktspesifikasjonen.
 - **BRUKERVEILEDNING og STATUS** ordnes etter område.
 - **Motsigelsene i revisjonen, del 2.5,** rettes.
-- **Til arkivet**, når D5 er avgjort: AVVIK.md, BIT7-KUNNSKAP.md og kildedokumentene med VURDERING.
+- **Til arkivet** (D5, besvart 9. desember): kildedokumentene med VURDERING, BIT7-KUNNSKAP.md, og AVVIK.md når innholdet er fordelt. De 16 avsnittene med «Antatt av agenten» flyttes til `testversjoner/neste.md`.
 
 ### R-5 Kodegrensene
 
@@ -89,7 +89,7 @@ D1–D14 står i revisjonen, del 7. Status 6. desember:
 | D2 | Hvor sentral er agenten? | **Besvart:** grensesnittet først, og agenten hjelper (prinsipp 9) |
 | D3 | Godkjenningsmodellen, per område | Delvis: prinsipp 9 gir rammen, og for planer er «maleklar» det du merker selv ([6. des](../beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)). Resten er åpent |
 | D4 | Er PostgreSQL, flere brukere eller flere enheter et mål? | Åpen |
-| D5 | Arkivere kildedokumentene og avslutte AVVIK? | Åpen. Del A av VURDERING er erstattet |
+| D5 | Arkivere kildedokumentene og avslutte AVVIK? | **Besvart 9. des:** ja, og O-11 strykes. Agentenes små valg føres i `testversjoner/neste.md` ([beslutningen](../beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)) |
 | D6 | Arbeidsprosessen | Åpen. Til den er avgjort: én agent om gangen, som i OPPGAVER |
 | D7 | Uferdige funksjoner (O-3, O-4, «Maleklar» og andre) | Åpen. «Maleklar» har nå en betydning: prinsipp 5 |
 | D8 | Agentresultater som forsvinner ved ny innlasting | Åpen |

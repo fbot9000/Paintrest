@@ -1,7 +1,7 @@
 # Kildedokumentene er historisk grunnlag, ikke fasit
 
 - **Dato:** 24. november 2026
-- **Status:** gjelder
+- **Status:** erstattet av [kildedokumentene arkiveres, og AVVIK avvikles](2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md) (9. desember 2026)
 
 ## Beslutning
 

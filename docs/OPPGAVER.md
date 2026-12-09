@@ -29,7 +29,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 ### R-3 Dokumentene: ett sted for hver ting
 
 - **Status:** ledig
-- **Avhenger av:** R-1, og D5 i planen for arkiveringen
+- **Avhenger av:** R-1. D5 er besvart 9. desember ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 - **Berører:** `docs/`
 - **I dag:** samme regel står flere steder, og flere dokumenter motsier hverandre (revisjonen 2.5).
 - **Ferdig når:** kriteriene for dokumentene i planen er oppfylt.
@@ -204,7 +204,7 @@ Status er `ledig`, `pågår (hvem, dato)` eller `ferdig (dato, commit)`. «Berø
 
 ### O-11 Sjekk punktene i AVVIK mot kildedokumentene
 
-- **Status:** ledig
+- **Status:** strøket 9. desember 2026: kildedokumentene er ikke lenger målestokken ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 - **Avhenger av:** –
 - **Berører:** `docs/AVVIK.md`
 - **I dag:** dokumentene som helhet er vurdert i [kilder/VURDERING.md](kilder/VURDERING.md). Punktene i AVVIK er ikke sjekket ett for ett, og flere er skrevet av agenter som ikke hadde dokumentene.

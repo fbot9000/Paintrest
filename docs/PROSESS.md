@@ -35,8 +35,8 @@ Har økta fått en egen branch (`claude/…`), kan du jobbe i den lokalt, men du
 
 - Små commits, som hver for seg går gjennom testene. Commit-meldingen er på norsk, og første linje sier hva som er endret.
 - Hold deg til oppgaven. Ser du noe annet som bør gjøres, legg det til i OPPGAVER.md som en ny oppgave.
-- Store produktvalg spør du brukeren om, og svaret skrives som en beslutning (se steg 5). Små valg tar du selv, ut fra beslutningene og [enkle prosesser med nok kontroll](beslutninger/2026-11-24-enkle-prosesser-nok-kontroll.md). Før dem som «Antatt av agenten» i AVVIK.md. Hva som er stort, står i CLAUDE.md.
-- Bryter arbeidet med et av [prinsippene](PRINSIPPER.md), spør brukeren før du gjør det. Kildedokumentene er historisk grunnlag. Bruk dem til å forstå intensjonen, men følg beslutningene når de sier noe annet.
+- Store produktvalg spør du brukeren om, og svaret skrives som en beslutning (se steg 5). Små valg tar du selv, ut fra beslutningene og [enkle prosesser med nok kontroll](beslutninger/2026-11-24-enkle-prosesser-nok-kontroll.md). Før dem med én linje i [testversjoner/neste.md](testversjoner/neste.md). Hva som er stort, står i CLAUDE.md.
+- Bryter arbeidet med et av [prinsippene](PRINSIPPER.md), spør brukeren før du gjør det. Kildedokumentene er referanse, ikke målestokk ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)).
 - Ny oppførsel får tester.
 
 ## 4. Sjekk
@@ -62,11 +62,10 @@ Dokumentene oppdateres i samme push som koden. Hvert tema har ett dokument:
 | En funksjon er ny eller endret | [BRUKERVEILEDNING.md](BRUKERVEILEDNING.md) og [STATUS.md](STATUS.md) |
 | En oppgave er ferdig | [OPPGAVER.md](OPPGAVER.md): status `ferdig (dato, commit)` |
 | Brukeren bestemmer noe | Ny fil i [beslutninger/](beslutninger/), se malen under |
-| Koden avviker fra kildedokumentene | Nytt punkt i [AVVIK.md](AVVIK.md), med neste ledige nummer |
-| Noe er antatt om en ekstern tjeneste | «Antakelser» i [AVVIK.md](AVVIK.md) |
+| Du har tatt et lite valg selv | Én linje i [testversjoner/neste.md](testversjoner/neste.md) |
+| Noe er antatt om en ekstern tjeneste | «Ubekreftet mot de ekte tjenestene» i [ARKITEKTUR.md](ARKITEKTUR.md) |
 | Kodestruktur, lagring eller nøkler endres | [ARKITEKTUR.md](ARKITEKTUR.md) |
 | Et produktvalg er tatt eller foreslått | [PRODUKTSPESIFIKASJON.md](PRODUKTSPESIFIKASJON.md), merket «bestemt» eller «forslag» |
-| Noe i del C av vurderingen er bygget eller avgjort | «I dag» i [kilder/VURDERING.md](kilder/VURDERING.md) |
 
 Står noe to steder, eller motsier et dokument koden, er dokumentet feil. Rett det.
 
@@ -82,7 +81,7 @@ git push origin HEAD:main
 ```
 
 - Aldri `--force` mot `main`, og aldri skriv om historikk som er pushet.
-- Konflikt i OPPGAVER.md eller AVVIK.md: behold begges endringer. Har to oppgaver eller punkter fått samme nummer, gi ditt det neste ledige.
+- Konflikt i OPPGAVER.md eller testversjoner/neste.md: behold begges endringer. Har to oppgaver fått samme nummer, gi din den neste ledige.
 - Avvises pushen til `main` med 403 eller en annen regel, push til din egen branch og si fra til brukeren. Ikke prøv å komme rundt regelen.
 
 ## Når du er ferdig
@@ -106,7 +105,7 @@ Agenten som lager testversjonen:
    - **Slik starter du:** kommandoene for å hente og starte nettopp denne versjonen.
    - **Nytt siden forrige testversjon:** de store endringene, gruppert etter område. Ikke hver commit.
    - **Test dette:** høyst ti punkter, det viktigste først, til sammen omtrent en halvtime. Bare det brukeren merker.
-   - **Valg agentene tok selv:** de nye «Antatt av agenten»-punktene i AVVIK.md siden forrige testversjon, med én linje hver. Brukeren godtar eller endrer dem samlet.
+   - **Valg agentene tok selv:** lista i [testversjoner/neste.md](testversjoner/neste.md). Brukeren godtar eller endrer dem samlet, og så tømmes lista.
    - **Ikke testet:** det som bare er testet mot etterligninger, og kjente feil.
 3. Skriver commit-hashen til testversjonen i dokumentet, under «Slik starter du». Skymiljøet får ikke pushe tagger (403, prøvd 24. november 2026), så det lages ingen tagg.
 4. Sier fra til brukeren at testversjonen er klar, med lenke til dokumentet.
@@ -141,5 +140,5 @@ Filnavn: `docs/beslutninger/ÅÅÅÅ-MM-DD-kort-navn.md`.
 
 ## Følger
 
-<Hva det betyr for koden og dokumentene. Lenke til punkt i AVVIK.md hvis det finnes.>
+<Hva det betyr for koden og dokumentene.>
 ```

@@ -134,6 +134,10 @@ Appen virker fullt ut uten AI. Nøkkelen legges inn under «⋯ → Innstillinge
 npm test   # også serveren: kryptering, at nøkkelen ikke lekker, feilmeldinger
 ```
 
+## Ubekreftet mot de ekte tjenestene
+
+Det som er antatt om UiB, Brave, Tavily, YouTube og de andre tjenestene, og ikke prøvd mot dem, skal stå her ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)). R-3 flytter antakelsene fra AVVIK.md hit. Nye antakelser føres her.
+
 ## Tester på GitHub
 
 `.github/workflows/tester.yml` kjører `npm ci`, `npm test` og `npm run build` med Node 22 ved hver push til `main`, ved pull requests og når den startes for hånd. Resultatet står ved hver commit på GitHub, og under «Actions».
