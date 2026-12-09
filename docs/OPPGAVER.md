@@ -28,7 +28,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-3 Dokumentene: ett sted for hver ting
 
-- **Status:** ledig
+- **Status:** pågår (Claude Code-økt på Macen, 9. desember 2026). Stegene står i planen
 - **Avhenger av:** R-1. D5 er besvart 9. desember ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 - **Berører:** `docs/`
 - **I dag:** samme regel står flere steder, og flere dokumenter motsier hverandre (revisjonen 2.5).
