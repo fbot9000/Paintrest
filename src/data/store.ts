@@ -1,5 +1,5 @@
 /**
- * Local store: the stand-in for the application layer + PostgreSQL in v0.
+ * Local store: the tables in memory, saved through `Persistence` (in the app, the server's data folder).
  *
  * Every command runs inside `transaction()`. The callback works on a deep copy
  * of all tables; if it throws, nothing is kept (like a rolled-back transaction).

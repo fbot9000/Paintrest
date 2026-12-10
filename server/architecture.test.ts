@@ -84,6 +84,11 @@ describe('ARKITEKTUR.md: datamodellen', () => {
     const steps = [...read('src/data/store.ts').matchAll(/\/\/ v(\d+):/g)].map((m) => Number(m[1]));
     expect(steps).toEqual(versions.slice(1));
   });
+
+  it('har ingen forsøksfelt: ingen kode er merket PROTOTYPE (D13, 10. des)', () => {
+    const marked = ['src', 'server', 'shared'].flatMap(codeFiles).filter((f) => read(f).includes('PROTOTYPE'));
+    expect(marked).toEqual([]);
+  });
 });
 
 describe('ARKITEKTUR.md: agentens oppdrag', () => {

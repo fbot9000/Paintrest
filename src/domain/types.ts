@@ -1,11 +1,10 @@
 /**
- * Domain types, written directly from «Paintrest – databaseskjema og arkitektur» §6.
- * Column names keep the schema's snake_case so the same shapes can be reused
- * when the local store is replaced by the application layer + PostgreSQL.
- *
- * Only the tables needed by the current slices are present. Where the prototype
- * deviates from the schema, it is marked with `PROTOTYPE:` and the added fields are listed in docs/ARKITEKTUR.md
- * («Data og transaksjoner»).
+ * Domain types: every table in the data folder. Written first from
+ * «Paintrest – databaseskjema og arkitektur» §6 (archived), so table and column
+ * names are snake_case. There will be no database (decision 10.12.2026), but the
+ * names stay. Fields added beyond that schema are listed in docs/ARKITEKTUR.md
+ * («Datamodellen»). Every change of shape raises SCHEMA_VERSION, with a step in
+ * `migrate` (src/data/store.ts) and a test.
  */
 
 import type { SubjectIdentity, TraceStep } from '../../shared/agent.ts';
@@ -55,20 +54,19 @@ export interface PaintProduct {
   finish: string | null;
   identity_status: IdentityStatus;
   /**
-   * PROTOTYPE: datamodell v3 §14 says the painting view shows a «fargeprøve»,
-   * but the schema has no column for it. Nullable hex colour.
+   * The swatch shown for the paint (the «fargeprøve» of datamodell v3 §14). Nullable hex colour.
    */
   swatch_hex: string | null;
   /**
-   * PROTOTYPE (malingssamlingen, 11.11.2026): the maker's product code or item number
-   * (Vallejo 70.950, Army Painter WP3001). Not in skjema. Absent = unknown.
+   * The maker's product code or item number (Vallejo 70.950, Army Painter WP3001).
+   * Absent = unknown. From the paint collection decision, 11.11.2026.
    */
   product_code?: string | null;
-  /** PROTOTYPE: true when swatch_hex is the AI's estimate, not a colour the user chose. */
+  /** True when swatch_hex is the AI's estimate, not a colour the user chose. */
   swatch_estimated?: boolean;
   /**
-   * PROTOTYPE (O-15, brukerbeslutning 24.11.2026): a product picture the user chose, stored
-   * for personal use (stored_file, purpose `product`). Not in skjema. Absent = none.
+   * A product picture the user chose, stored for personal use (stored_file, purpose
+   * `product`). Absent = none. User decision 24.11.2026 (O-15).
    */
   image_file_id?: Id | null;
   /** Where the product picture came from. Null for a picture the user uploaded. */
@@ -104,7 +102,7 @@ export interface ShoppingNeed {
   product_id: Id;
   priority: ShoppingPriority;
   note: string | null;
-  /** PROTOTYPE: `manual` = you added it; `plan` = only a priority for a paint the plans need. Not in skjema. */
+  /** `manual` = you added it; `plan` = only a priority for a paint the plans need. */
   origin: 'manual' | 'plan';
   created_at: Timestamp;
   updated_at: Timestamp;
@@ -130,11 +128,10 @@ export interface Game {
   publishers: string[];
   cover_file_id: Id | null;
   /**
-   * PROTOTYPE: the game's official website, usually the publisher's page for it.
-   * Not in the schema. Optional, so older data needs no migration.
+   * The game's official website, usually the publisher's page for it. Absent = none.
    */
   website_url?: string | null;
-  /** PROTOTYPE: where the illustration came from, when it was taken from the web. */
+  /** Where the illustration came from, when it was taken from the web. */
   cover_source?: GameCoverSource | null;
   created_at: Timestamp;
   deleted_at: Timestamp | null;
@@ -198,11 +195,11 @@ export interface MiniatureSubject {
   current_plan_version_id: Id | null;
   deleted_at: Timestamp | null;
   /**
-   * PROTOTYPE (brukerønske 11.11.2026): who the figure is, from phase 1 of an image hunt.
+   * Who the figure is, from phase 1 of an image hunt (user's wish 11.11.2026).
    * «proposed» until the user confirms it; a confirmed identity is used by later hunts (phase 1 is skipped) and by the paint plan.
    */
   identity?: SubjectIdentityRecord | null;
-  /** PROTOTYPE: identifications the user said were wrong («Feil figur»), so the agent does not pick them again. */
+  /** Identifications the user said were wrong («Feil figur»), so the agent does not pick them again. */
   identity_rejected?: { official_name: string | null; image_urls: string[] }[];
 }
 
@@ -248,7 +245,7 @@ export interface PaintPlanVersion {
   origin: VersionOrigin;
   supersedes_id: Id | null;
   created_at: Timestamp;
-  /** PROTOTYPE: short description of the approach and colour choices. Not in skjema. */
+  /** Short description of the approach and colour choices. */
   summary?: string | null;
 }
 
@@ -267,9 +264,9 @@ export interface PlanStep {
   element_id: Id;
   position: number;
   instruction: string;
-  /** PROTOTYPE (bit 7): points to technique.id while the library has no versions. */
+  /** Points to technique.id: the library has no versions. */
   technique_version_id: Id | null;
-  /** PROTOTYPE (bit 7): points to recipe.id while the library has no versions. */
+  /** Points to recipe.id: the library has no versions. */
   recipe_version_id: Id | null;
 }
 
@@ -323,13 +320,13 @@ export interface LocalDeviation {
   created_at: Timestamp;
   sealed_at: Timestamp | null;
   /**
-   * PROTOTYPE (beslutning 24.11.2026): set on an open deviation when its plan version is
+   * Set on an open deviation (decision 24.11.2026) when its plan version is
    * superseded. «baked»: the user made it part of the new version. «carried»: it was copied
-   * to the new version as an open deviation (`carried_from_id` on the copy). Not in skjema.
+   * to the new version as an open deviation (`carried_from_id` on the copy).
    */
   closed_in_version_id?: Id | null;
   closed_as?: 'baked' | 'carried' | null;
-  /** PROTOTYPE: the deviation on the earlier version this one was carried over from. */
+  /** The deviation on the earlier version this one was carried over from. */
   carried_from_id?: Id | null;
 }
 
@@ -377,9 +374,9 @@ export interface Source {
   created_by_task_id: Id | null;
   created_at: Timestamp;
   deleted_at: Timestamp | null;
-  /** PROTOTYPE: the page's language when known (html lang or guessed). */
+  /** The page's language when known (html lang or guessed). */
   language?: string | null;
-  /** PROTOTYPE (game survey): what the page is good for in this game. Set only on pages that belong to the project. */
+  /** Game survey: what the page is good for in this game. Set only on pages that belong to the project. */
   role?: SourceRole | null;
 }
 
@@ -394,7 +391,7 @@ export interface SourceAsset {
   caption: string | null;
   file_id: Id | null;
   deleted_at: Timestamp | null;
-  /** PROTOTYPE: what the picture shows (concept_art, official, painted, other). Not in skjema. */
+  /** What the picture shows (concept_art, official, painted, other). */
   image_kind?: 'concept_art' | 'official' | 'painted' | 'other' | null;
 }
 
@@ -419,7 +416,7 @@ export interface SourceLink {
   layer_id: Id | null;
   deleted_at: Timestamp | null;
   /**
-   * PROTOTYPE (game survey): an evidence link the agent suggested («Trolig figuren»), from this task.
+   * Game survey: an evidence link the agent suggested («Trolig figuren»), from this task.
    * The user confirms it (the field is cleared) or removes it. Absent: made or confirmed by the user, or by an approval.
    */
   suggested_by_task_id?: Id | null;
@@ -430,7 +427,7 @@ export interface SourceLinkAsset {
   source_asset_id: Id;
 }
 
-// ---------- Bibliotek: teknikker og oppskrifter (bit 7, PROTOTYPE, brukerbeslutning 11.11.2026) ----------
+// ---------- Bibliotek: teknikker og oppskrifter (bit 7, brukerbeslutning 11.11.2026) ----------
 // No version tables: the user edits rows directly, and change_record keeps the history.
 // See docs/arkiv/BIT7-KUNNSKAP.md (archived).
 
@@ -586,7 +583,7 @@ export interface Tables {
   recipe_step: Record<Id, RecipeStep>;
 }
 
-// ---------- Agentens direkte endringer (PROTOTYPE, brukerbeslutning 10.11.2026) ----------
+// ---------- Agentens direkte endringer (brukerbeslutning 10.11.2026) ----------
 
 /** One row change: `before`/`after` are the whole row, or null when it did not exist. */
 export interface RowPatch {
@@ -616,7 +613,7 @@ export type AreaKind = 'new_project' | 'new_knowledge' | 'revision_only';
 export type ResultType =
   | 'game_identity' | 'catalog_subject' | 'palette_entry' | 'project_method'
   | 'reference_selection' | 'paint_plan' | 'recipe' | 'technique' | 'plan_revision'
-  /** PROTOTYPE: changes to existing miniatures in the work project (update, split, merge, delete). */
+  /** Changes to existing miniatures in the work project (update, split, merge, delete). */
   | 'catalog_change';
 
 export interface ResearchTask {
@@ -628,7 +625,7 @@ export interface ResearchTask {
 
 /** Keyed by task_id. The agent has no write path to this row. */
 /**
- * PROTOTYPE (brukerbeslutning 11.11.2026): which paints the agent may use. The user
+ * Which paints the agent may use (user decision 11.11.2026). The user
  * chooses this actively; the agent never prefers owned paints on its own.
  * both = two drafts, one with paints you own and one with the best paints.
  */
@@ -639,17 +636,17 @@ export interface TaskScope {
   area_kind: AreaKind;
   work_project_id: Id | null;
   allow_new_knowledge: boolean;
-  /** PROTOTYPE: the user's paint choice for recipe research (library tasks). */
+  /** The user's paint choice for recipe research (library tasks). */
   paint_choice?: PaintChoice | null;
-  /** PROTOTYPE: «Fra bilde» research: the pictures the user posted (stored_file ids, 1–4). */
+  /** «Fra bilde» research: the pictures the user posted (stored_file ids, 1–4). */
   image_file_ids?: Id[];
   /**
-   * PROTOTYPE: set for the workspace's own task for one miniature and one kind of run
+   * Set for the workspace's own task for one miniature and one kind of run
    * (image hunt or paint plan), so those runs never share a conversation with the
    * project's agent panel or with each other. Absent or null: the panel's task.
    */
   subject_focus?: SubjectFocus | null;
-  /** PROTOTYPE: the game survey's own task (started from the miniature list), apart from the panel and the workspace. */
+  /** The game survey's own task (started from the miniature list), apart from the panel and the workspace. */
   game_focus?: boolean;
 }
 
@@ -666,7 +663,7 @@ export interface TaskResultType {
 export interface TaskRevisionTarget {
   id: Id;
   task_id: Id;
-  /** PROTOTYPE (bit 7.6, O-6): 'technique' or 'recipe' for an improvement of a technique or recipe in the library. */
+  /** 'technique' or 'recipe' (bit 7.6, O-6) for an improvement of a technique or recipe in the library. */
   target_type: 'paint_plan' | 'technique' | 'recipe';
   /** For paint_plan: the subject whose plan is opened for revision. For technique: the technique. */
   target_id: Id;
@@ -681,9 +678,9 @@ export interface ResearchMessage {
   role: 'user' | 'assistant' | 'system';
   body: string;
   created_at: Timestamp;
-  /** PROTOTYPE: which model answered (skjema stores provider/model on proposals only). */
+  /** Which model answered. */
   model_id?: string | null;
-  /** PROTOTYPE: the searches and pages behind an answer, shown as «Slik fant agenten dette». */
+  /** The searches and pages behind an answer, shown as «Slik fant agenten dette». */
   trace?: TraceStep[];
 }
 
@@ -707,15 +704,15 @@ export interface ResearchProposal {
   model_id: string;
   created_at: Timestamp;
   updated_at: Timestamp;
-  /** PROTOTYPE: short label shown to the agent so it can refer to its own drafts. */
+  /** Short label shown to the agent so it can refer to its own drafts. */
   ref: string;
-  /** PROTOTYPE: why approval failed last time, shown on the card. */
+  /** Why approval failed last time, shown on the card. */
   last_error?: string | null;
-  /** PROTOTYPE: set when the change was applied directly by the agent (open zone), as part of this change set. */
+  /** Set when the change was applied directly by the agent (open zone), as part of this change set. */
   change_set_id?: Id | null;
-  /** PROTOTYPE (bit 7.4): the technique or recipe created when a library draft was approved. */
+  /** The technique or recipe created when a library draft was approved. */
   applied_target_id?: Id | null;
-  /** PROTOTYPE: 'images' when an image proposal closed by itself because every picture was used or set aside. */
+  /** 'images' when an image proposal closed by itself because every picture was used or set aside. */
   closed_by?: 'images' | null;
 }
 

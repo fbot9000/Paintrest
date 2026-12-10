@@ -1,10 +1,8 @@
 /**
  * The user's command set (skjema §1, §5). Screens only write through this
- * interface. v0 implements it against the local store; later an HTTP client
- * implements the same interface against the application layer.
+ * interface, which is implemented against the local store.
  *
- * All commands are async so that swapping the implementation does not change
- * the call sites.
+ * All commands are async.
  */
 import type {
   DeviationKind, DeviationPayload, Evidence, ExperienceOutcome, GameCoverSource, Grouping, Id, IdentityStatus, KnowledgeStatus,

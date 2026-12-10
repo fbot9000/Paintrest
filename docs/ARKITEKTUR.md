@@ -1,6 +1,6 @@
 # Arkitektur
 
-Hvordan koden er bygd opp, hvor dataene ligger, og hva agenten gjør. Skrevet på nytt etter koden 10. desember 2026 (R-3 steg 4). `server/architecture.test.ts` sjekker modulkartet, tabellene, skjemaversjonene, oppdragene og API-et mot koden, og feiler når de ikke stemmer.
+Hvordan koden er bygd opp, hvor dataene ligger, og hva agenten gjør. Skrevet på nytt etter koden 10. desember 2026 (R-3 steg 4). `server/architecture.test.ts` sjekker modulkartet, tabellene, skjemaversjonene, oppdragene og API-et mot koden, og feiler når de ikke stemmer. Den feiler også hvis kode merkes `PROTOTYPE`.
 
 Hva appen gjør for brukeren, står i [BRUKERVEILEDNING](BRUKERVEILEDNING.md). Hva agenten får gjøre uten å spørre, står i [produktspesifikasjonen](PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre).
 
@@ -152,7 +152,7 @@ Alle tabellene står i `Tables` i `src/domain/types.ts`. Navnene følger skjemae
 | v5 | Biblioteket: `technique`, `technique_step`, `technique_experience`, `recipe`, `recipe_paint`, `recipe_step` |
 | v6 | Handlelisten: `shopping_need`, `shopping_need_project` |
 
-**Nye felt er valgfrie**, så eldre data trenger ingen migrering, og skjemaversjonen økes ikke for dem. Felt som er lagt til utover skjemaet fra november:
+**Til og med skjemaversjon 6 var nye felt valgfrie**, så eldre data trengte ingen migrering, og skjemaversjonen ble ikke økt for dem. Fra nå av øker hver endring av formen skjemaversjonen, med et steg i `migrate` og en test. Felt som er lagt til utover skjemaet fra november:
 
 - `paint_product`: `swatch_hex`, `swatch_estimated`, `product_code`, `image_file_id`, `image_source`
 - `game`: `website_url`, `cover_source`
@@ -166,7 +166,7 @@ Alle tabellene står i `Tables` i `src/domain/types.ts`. Navnene følger skjemae
 - `shopping_need`: `origin`, `created_at`, `updated_at`
 - `ai_credential` (på serveren, ikke i `Tables`): `base_url`, `hosted_search`
 
-Felt og tabeller som var forsøk, er merket `PROTOTYPE` i `types.ts`. Alle blir faste ([D13](beslutninger/2026-12-10-forsoksfeltene-blir-faste.md)), og merket fjernes i R-6.
+Feltene og tabellene som var forsøk, er faste deler av datamodellen ([D13](beslutninger/2026-12-10-forsoksfeltene-blir-faste.md)). Merket `PROTOTYPE` er fjernet fra koden, og `server/architecture.test.ts` feiler hvis det kommer tilbake.
 
 ## Tekniske regler
 

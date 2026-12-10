@@ -96,7 +96,7 @@ Revisjonen, del 4.5, med svarene på D4 og D13 (10. desember). Stegene pushes hv
 
 | Steg | Innhold |
 |---|---|
-| 1 | Forsøksfeltene blir faste: merket `PROTOTYPE` fjernes, og kommentarene sier hva feltet er. En test nekter nye `PROTOTYPE`-merker. Kommentarene om PostgreSQL rettes. Ingen data endres |
+| 1 | Forsøksfeltene blir faste: merket `PROTOTYPE` fjernes, og kommentarene sier hva feltet er. En test nekter nye `PROTOTYPE`-merker. Kommentarene om PostgreSQL rettes. Ingen data endres. **Ferdig 10. desember.** Testen står i `server/architecture.test.ts`. ARKITEKTUR sier nå at hver ny endring av formen øker skjemaversjonen |
 | 2 | Serveren nekter å lagre en skjemaversjon den ikke kjenner, med en test |
 | 3 | Restene etter databasen: `technique_version_id` og `recipe_version_id` får navn etter det de peker på, og resultattypene som aldri er brukt, fjernes. Skjemaversjon 7, med migrering og test. Migreringen prøves på en kopi av dataene på Macen (jeg spør før jeg tar kopien) |
 

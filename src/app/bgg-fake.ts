@@ -1,7 +1,7 @@
 /**
  * Simulated BoardGameGeek search. No network call is made and these are NOT
  * real BGG records: names and thing ids (9000xx) are invented for the prototype.
- * The real lookup belongs in the application layer (skjema §4, §10).
+ * A real lookup would run on the server (skjema §4, §10).
  */
 import type { BggCandidate } from '../domain/commands';
 

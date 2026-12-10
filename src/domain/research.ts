@@ -103,7 +103,7 @@ export interface AgentCommands {
   /** Returns the titles of the sources it created, so the panel can say so. */
   recordSources(task_id: Id, pages: PageSeen[], read: SourceRead[]): string[];
   /**
-   * Image hunt: keeps who the figure is on the miniature, as «proposed» (PROTOTYPE, brukerønske 11.11.2026).
+   * Image hunt: keeps who the figure is on the miniature, as «proposed» (user's wish 11.11.2026).
    * A confirmed identity is left alone. Returns the name it was stored under, or null when nothing was stored.
    */
   recordIdentity(task_id: Id, subject_id: Id, identity: SubjectIdentity): string | null;

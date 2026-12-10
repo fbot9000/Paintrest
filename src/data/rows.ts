@@ -29,7 +29,7 @@ export function normaliseSubject(s: MiniatureSubject): void {
   if (!Number.isInteger(s.physical_count) || s.physical_count < 1) {
     throw new CommandError('Antall fysiske figurer må være minst 1');
   }
-  // PROTOTYPE: datamodell v3 §7 says a single figure has physicalCount 1.
+  // A single figure always has physical_count 1 (datamodell v3 §7).
   if (s.grouping === 'single') s.physical_count = 1;
   if (s.finished_count > s.physical_count) s.finished_count = s.physical_count;
 }

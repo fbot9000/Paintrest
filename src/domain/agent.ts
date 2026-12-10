@@ -12,7 +12,7 @@ export interface ProductRef {
   name: string;
   /** Approximate colour from the agent; used as swatch when the product is created. */
   hex?: string | null;
-  /** PROTOTYPE: the exact catalogue product, when the plan was written in Paintrest (not by the agent). */
+  /** The exact catalogue product, when the plan was written in Paintrest (not by the agent). */
   product_id?: Id | null;
 }
 
@@ -103,7 +103,7 @@ export interface ReferenceSelectionPayload {
   sources_read?: SourceRead[];
   videos?: VideoRef[];
   guides?: GuideRef[];
-  /** PROTOTYPE: pictures the user set aside («Forkast» on one picture); the rest of the proposal stays. */
+  /** Pictures the user set aside («Forkast» on one picture); the rest of the proposal stays. */
   dismissed?: string[];
 }
 
@@ -131,7 +131,7 @@ export interface PlanMaterialPayload {
 
 export interface PlanStepPayload {
   instruction: string;
-  /** PROTOTYPE: the step in the current version this one was edited from (user edits only). */
+  /** The step in the current version this one was edited from (user edits only). */
   from_step_id?: Id | null;
   /**
    * O-2 (7.7): the technique and recipe from the library this step uses (plan_step.technique_version_id
@@ -151,7 +151,7 @@ export interface PlanStepPayload {
 
 export interface PlanElementPayload {
   kind: ElementKind;
-  /** PROTOTYPE: the part in the current version this one was edited from (user edits only). */
+  /** The part in the current version this one was edited from (user edits only). */
   from_element_id?: Id | null;
   name: string;
   steps: PlanStepPayload[];

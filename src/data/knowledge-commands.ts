@@ -1,6 +1,6 @@
 /**
  * The library (bit 7): techniques and recipes, edited directly by the user.
- * PROTOTYPE (brukerbeslutning 11.11.2026): no versions and no lock. «Godkjent»
+ * No versions and no lock (user decision 11.11.2026). «Godkjent»
  * is a label. Every command is one transaction and writes change_record.
  * See docs/arkiv/BIT7-KUNNSKAP.md (archived).
  */
