@@ -81,7 +81,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-8 Testversjon 2
 
-- **Status:** ledig
+- **Status:** pågår (10. desember 2026, Claude Code-økt på Macen)
 - **Avhenger av:** R-7
 - **Berører:** `docs/testversjoner/`
 - **I dag:** testversjon 1 fikk aldri tilbakemelding.
