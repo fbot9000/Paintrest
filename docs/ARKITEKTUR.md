@@ -47,6 +47,7 @@ server/agent/common.ts     det alle kjøringer deler: verktøyene, nettmodusen o
 shared/agent.ts            meldingene mellom nettleseren og serveren for agenten (ResearchInput, ResearchEvent og fokusene)
 shared/paint-import.ts     meldingene for malingsimporten
 shared/paints.ts           malingstypene (PAINT_KINDS)
+shared/schema.ts           SCHEMA_VERSION, som både nettleseren og serveren bruker
 shared/url.ts              små hjelpere for adresser (hostOf)
 ```
 
@@ -141,7 +142,10 @@ Alle tabellene står i `Tables` i `src/domain/types.ts`. Navnene følger skjemae
 
 ### Skjemaversjonene
 
-`SCHEMA_VERSION` i `src/domain/types.ts` er gjeldende versjon. `migrate` i `src/data/store.ts` løfter eldre data ett steg om gangen ved innlasting. Nye tabeller starter tomme, og ingenting går tapt. Data fra en nyere versjon enn appen kjenner, lastes ikke.
+`SCHEMA_VERSION` i `shared/schema.ts` er gjeldende versjon, og `src/domain/types.ts` gir den videre. `migrate` i `src/data/store.ts` løfter eldre data ett steg om gangen ved innlasting. Nye tabeller starter tomme, og ingenting går tapt.
+
+- **Data fra en nyere versjon enn appen kjenner, lastes ikke.** Appen viser «Paintrest kjenner ikke disse dataene» i stedet, og lagrer ingenting. Før R-6 steg 2 laget den eksempeldata og lagret dem over dataene.
+- **Serveren lagrer bare gjeldende versjon.** Alt annet, også en eldre versjon fra en fane som kjører gammel kode, avvises med 422. Appen slutter da å lagre og ber deg laste inn siden på nytt.
 
 | Versjon | Hva som kom |
 |---|---|
@@ -207,7 +211,7 @@ Et nytt oppdrag krever tre filer for agenten: en fil i `missions/`, én linje i 
 | `GET /api/health` | om serveren svarer |
 | `GET /api/data/info` | datamappen: stien, revisjonen og antall sikkerhetskopier og filer |
 | `GET /api/data` | hele tilstanden, med revisjon |
-| `PUT /api/data` | lagrer hele tilstanden. Avvises (409) hvis revisjonen er gammel |
+| `PUT /api/data` | lagrer hele tilstanden. Avvises med 409 hvis revisjonen er gammel, og med 422 hvis skjemaversjonen ikke er gjeldende |
 | `POST /api/data/backup` | tar en sikkerhetskopi nå |
 | `GET`, `PUT`, `DELETE /api/files/:id` | et bilde i datamappen. `DELETE` flytter det til `files/trash/` |
 | `GET`, `PUT`, `DELETE /api/ai/credential` | AI-nøkkelen (bare de fire siste tegnene ut) |

@@ -10,6 +10,7 @@ import { decrypt, encrypt, loadOrCreateMasterKey } from './crypto.ts';
 import { ResponsesProvider } from './provider.ts';
 import { WebSearch } from './search.ts';
 import { DataStore, isInside, moveKeysFrom } from './data-store.ts';
+import { SCHEMA_VERSION } from '../shared/schema.ts';
 
 const SECRET = 'sk-test-HEMMELIG-1234567890';
 
@@ -149,7 +150,7 @@ describe('søkenøkkel', () => {
 });
 
 describe('datamappen', () => {
-  const state = (n: number) => ({ schema_version: 4, workspace_id: 'w', tables: { project: { p: { id: 'p', n } } } });
+  const state = (n: number, schema_version: unknown = SCHEMA_VERSION) => ({ schema_version, workspace_id: 'w', tables: { project: { p: { id: 'p', n } } } });
 
   it('starter tom, lagrer med revisjon og nekter utdatert lagring', async () => {
     expect((await call('GET', '/api/data')).json).toMatchObject({ revision: 0, state: null });
@@ -161,6 +162,18 @@ describe('datamappen', () => {
     expect(stale.status).toBe(409);
     expect(stale.json.revision).toBe(2);
     expect((await call('GET', '/api/data')).json.state).toEqual(state(2));
+  });
+
+  it('nekter en skjemaversjon den ikke kjenner, og lagrer ingenting', async () => {
+    const before = (await call('GET', '/api/data')).json;
+    const { schema_version: _, ...unversioned } = state(7);
+    const refused = [SCHEMA_VERSION + 1, SCHEMA_VERSION - 1, String(SCHEMA_VERSION), null].map((v) => state(7, v));
+    for (const s of [...refused, unversioned]) {
+      const res = await call('PUT', '/api/data', { base_revision: before.revision, state: s });
+      expect(res.status, JSON.stringify(s)).toBe(422);
+      expect(res.json.error).toContain(`skjemaversjon ${SCHEMA_VERSION}`);
+    }
+    expect((await call('GET', '/api/data')).json).toEqual(before);
   });
 
   it('lagrer og henter filer, og legger slettede i papirkurven', async () => {

@@ -70,7 +70,7 @@ describe('ARKITEKTUR.md: modulkartet', () => {
 describe('ARKITEKTUR.md: datamodellen', () => {
   const types = read('src/domain/types.ts');
   const tables = [...types.match(/export interface Tables \{([^}]*)\}/)![1]!.matchAll(/^\s+(\w+):/gm)].map((m) => m[1]!);
-  const schemaVersion = Number(types.match(/export const SCHEMA_VERSION = (\d+);/)![1]);
+  const schemaVersion = Number(read('shared/schema.ts').match(/export const SCHEMA_VERSION = (\d+);/)![1]);
 
   it('har hver tabell i Tables, og ingen andre', () => {
     const listed = tableRows(section('## Datamodellen')).flatMap((row) => [...row[1]!.matchAll(/`(\w+)`/g)].map((m) => m[1]!));

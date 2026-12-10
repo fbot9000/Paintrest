@@ -51,6 +51,12 @@ export function serverPersistence(setSaveStatus: (r: SaveReport) => void): Serve
         setSaveStatus({ state: 'conflict', message: 'Dataene er endret i en annen fane eller på en annen enhet. Last inn siden på nytt før du fortsetter; endringer herfra lagres ikke.' });
         return;
       }
+      if (res.status === 422) {
+        // The server does not save this schema version: trying again would not help.
+        stopped = true;
+        setSaveStatus({ state: 'conflict', message: body.error ?? 'Serveren lagrer ikke denne versjonen av dataene. Last inn siden på nytt.' });
+        return;
+      }
       if (!res.ok) {
         pending ??= state;
         // 502–504 come from the dev proxy when the Paintrest server is not running.

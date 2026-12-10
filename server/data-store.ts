@@ -4,11 +4,12 @@
  *   files/      images and other files, one file per id (+ .type with the media type)
  *   backups/    snapshots of data.json: at start-up and about every 10 minutes with changes; 30 kept
  * The browser loads and saves through this; the port the web app runs on does not matter.
- * A step towards the database the schema describes (skjema §4); the API can stay the same.
+ * The data folder is the storage for good: there will be no database (decision 10.12.2026).
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { UserError } from './credential-store.ts';
+import { SCHEMA_VERSION } from '../shared/schema.ts';
 
 export interface StoredData {
   revision: number;
@@ -44,8 +45,16 @@ export class DataStore {
     return JSON.parse(readFileSync(this.file, 'utf8')) as StoredData;
   }
 
-  /** Saves when `baseRevision` is the current revision; otherwise someone else saved first. */
+  /**
+   * Saves when `baseRevision` is the current revision; otherwise someone else saved first.
+   * Only data of this app's schema version is saved: the browser migrates older data before
+   * it saves, and a version this server does not know could be data it would not understand.
+   */
   write(baseRevision: number, state: unknown): StoredData {
+    const version = (state as { schema_version?: unknown } | null)?.schema_version;
+    if (version !== SCHEMA_VERSION) {
+      throw new UserError(`Serveren lagrer bare skjemaversjon ${SCHEMA_VERSION}, og fikk ${typeof version === 'number' ? `versjon ${version}` : 'data uten skjemaversjon'}. Last inn siden på nytt. Endringer herfra lagres ikke.`, 422);
+    }
     const current = this.read();
     const currentRevision = current?.revision ?? 0;
     if (baseRevision !== currentRevision) {

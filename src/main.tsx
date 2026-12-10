@@ -13,6 +13,7 @@ import { createAgentCommands } from './data/agent-commands';
 import { indexedDbPersistence, memoryPersistence } from './data/persistence';
 import { buildSampleData } from './data/seed';
 import { serverAvailable, serverPersistence } from './data/server-persistence';
+import { SCHEMA_VERSION } from './domain/types';
 import { Store, migrate } from './data/store';
 import type { DbState, Persistence } from './data/store';
 
@@ -28,8 +29,11 @@ async function boot() {
   if (server) {
     const remote = serverPersistence(setSaveStatus);
     setSaveStatus({ where: 'server', data_dir: server.data_dir });
-    const loaded = migrate(await remote.load());
+    const raw = await remote.load();
+    const loaded = migrate(raw);
     if (loaded) return start(root, loaded, remote);
+    // Data this app does not know (newer than it, or without a version) is never replaced by sample data.
+    if (raw) return root.render(<UnknownDataScreen where={server.data_dir} version={raw.schema_version} />);
 
     // The data folder is empty. Data in this browser is offered to be moved, never overwritten.
     const browser = indexedDbPersistence();
@@ -53,6 +57,7 @@ async function boot() {
   }
   setSaveStatus({ where: persistence.kind });
   const migrated = migrate(loaded);
+  if (loaded && !migrated) return root.render(<UnknownDataScreen where="denne nettleseren" version={loaded.schema_version} />);
   const state = migrated ?? await buildSampleData(persistence);
   if (!migrated || migrated !== loaded) await persistence.save(state).catch(() => undefined);
   start(root, state, persistence);
@@ -128,6 +133,27 @@ function MoveScreen({ dataDir, local, browser, remote, onDone, onFresh }: {
         <div className="boot-actions">
           <button type="button" className="btn btn-primary" onClick={move} disabled={busy}>{busy ? 'Flytter …' : 'Flytt dataene til datamappen'}</button>
           <button type="button" className="btn btn-secondary" onClick={onFresh} disabled={busy}>Start med eksempeldata i stedet</button>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+/** Shown instead of the app when the stored data has a schema version this app does not know. Nothing is saved. */
+function UnknownDataScreen({ where, version }: { where: string; version: unknown }) {
+  return (
+    <main className="boot">
+      <div className="boot-card">
+        <span className="eyebrow">Paintrest</span>
+        <h1>Paintrest kjenner ikke disse dataene</h1>
+        <p>
+          {typeof version === 'number'
+            ? <>Dataene i <code>{where}</code> har skjemaversjon {version}, men denne versjonen av appen kjenner bare versjon {SCHEMA_VERSION} og eldre. De er trolig lagret av en nyere Paintrest.</>
+            : <>Dataene i <code>{where}</code> har ingen skjemaversjon appen kjenner.</>}
+        </p>
+        <p>Ingenting er endret eller lagret. Hent den nyeste koden, start serveren på nytt og last inn siden.</p>
+        <div className="boot-actions">
+          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>Last inn på nytt</button>
         </div>
       </div>
     </main>

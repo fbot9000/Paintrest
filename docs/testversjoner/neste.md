@@ -72,6 +72,12 @@ De 16 avsnittene merket «Antatt av agenten» som du ikke har godtatt før, flyt
 - **Filene under 600 linjer:** `local-commands.ts` er delt i `paint-commands.ts` og `plan-commands.ts`, og agentens forslag i nettleseren i fire filer. `domain/types.ts` er over 600 linjer, men revisjonen unntar den.
 - **Lagene:** `Message` og `LiveSteps` står i `src/agent/ui/`, ikke i `src/ui/`. Innlimte bilder, dra og slipp av bilder og det simulerte BGG-søket står i `src/app/`. Testfilene sjekkes ikke av lagtesten. Stilen for `.chip` står i `ui/components.css`, og søkefeltet heter `.search-box`.
 
+**Skjemaversjonen** (R-6 steg 2)
+
+- Serveren nekter også en eldre skjemaversjon, ikke bare en nyere. Den kommer bare fra en fane som kjører gammel kode, og den skal lastes inn på nytt.
+- Svaret er 422. Appen prøver ikke igjen, men viser serverens melding og ber deg laste inn på nytt, som ved en konflikt.
+- Data appen ikke kjenner, gir skjermen «Paintrest kjenner ikke disse dataene» med knappen «Last inn på nytt». Det gjelder også data i nettleseren når serveren ikke kjører.
+
 **Tre små valg inne i eldre avsnitt**
 
 - Et forslag om å forbedre en oppskrift vises i sin helhet, med en linje om hvordan oppskriften er nå, ikke felt for felt som for teknikker.

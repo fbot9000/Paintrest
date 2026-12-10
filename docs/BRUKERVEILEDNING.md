@@ -378,7 +378,8 @@ Sider som bygges med skript (typisk kampanjesider), har ofte bildene i sidedata 
 ### Toppfeltet og innstillingene
 
 - **Toppfeltet** har «Prosjekter», «Malinger» og «Bibliotek». Når agenten jobber, står det der («Agenten arbeider»), og et trykk tar deg til kjøringen.
-- **«Lagret»** står øverst til høyre. Uten serveren står det «Lagret i nettleseren» eller «Lagres ikke». Stien til datamappen og når det sist ble lagret, står i verktøytipset. Feiler en lagring, står det der, og appen prøver igjen. Er dataene endret fra en annen fane, ber appen deg laste inn på nytt.
+- **«Lagret»** står øverst til høyre. Uten serveren står det «Lagret i nettleseren» eller «Lagres ikke». Stien til datamappen og når det sist ble lagret, står i verktøytipset. Feiler en lagring, står det der, og appen prøver igjen. Er dataene endret fra en annen fane, eller kjører fanen en eldre versjon av Paintrest, ber appen deg laste inn på nytt.
+- **«Paintrest kjenner ikke disse dataene»** vises i stedet for appen hvis dataene er lagret av en nyere Paintrest. Ingenting endres. Hent den nyeste koden, start serveren på nytt og last inn siden.
 - **«⋯ → Innstillinger»** har:
   - «Vis agenten», som slår agentlaget av og på på denne enheten (se «Agentkolonnen»)
   - AI-nøkkelen, modellen og nettsøket, når agenten er på

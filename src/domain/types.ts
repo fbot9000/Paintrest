@@ -726,4 +726,4 @@ export interface ContextRef {
   captured_at: Timestamp;
 }
 
-export const SCHEMA_VERSION = 6;
+export { SCHEMA_VERSION } from '../../shared/schema.ts';

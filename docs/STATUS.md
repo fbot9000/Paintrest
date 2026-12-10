@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 10. desember 2026, etter R-6 steg 1 (forsøksfeltene er faste). Datamodellen er ellers uendret siden 6. desember.
+**Sist oppdatert:** 10. desember 2026, etter R-6 steg 2 (serveren sjekker skjemaversjonen).
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 
@@ -10,7 +10,7 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 
 | Sjekk | Resultat |
 |---|---|
-| `npm test` | 287 tester i 25 filer går gjennom. To av filene sjekker koden mot seg selv: lagene, og at ARKITEKTUR stemmer med koden (også at ingen kode er merket `PROTOTYPE`) |
+| `npm test` | 290 tester i 26 filer går gjennom. To av filene sjekker koden mot seg selv: lagene, og at ARKITEKTUR stemmer med koden (også at ingen kode er merket `PROTOTYPE`) |
 | `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 387 kB (116 kB gzip), og sidene lastes når de åpnes |
 | Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Ubekreftet mot de ekte tjenestene» i [ARKITEKTUR](ARKITEKTUR.md#ubekreftet-mot-de-ekte-tjenestene) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |
