@@ -28,10 +28,10 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-3 Dokumentene: ett sted for hver ting
 
-- **Status:** pågår (Claude Code-økt på Macen, 9. desember 2026). Stegene står i planen. Steg 1–5 er ferdige
+- **Status:** ferdig (10. desember 2026, se commit-loggen). Alle seks stegene i planen er gjort
 - **Avhenger av:** R-1. D5 er besvart 9. desember ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md))
 - **Berører:** `docs/`
-- **I dag:** samme regel står flere steder, og flere dokumenter motsier hverandre (revisjonen 2.5).
+- **I dag:** hver regel står ett sted, kildedokumentene og AVVIK er arkivert, ARKITEKTUR er bundet til koden med en test, og produktvalgene og ordlisten står i produktspesifikasjonen.
 - **Ferdig når:** kriteriene for dokumentene i planen er oppfylt.
 
 ### R-4 Arbeidsprosessen

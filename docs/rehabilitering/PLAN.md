@@ -32,7 +32,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  │            │
  │            └── R-8  Testversjon 2, med tilbakemelding
  │
- ├── R-3  Dokumentene: ett sted for hver ting            kan starte (D5 er besvart)
+ ├── R-3  Dokumentene: ett sted for hver ting            ferdig 10. des
  ├── R-4  Arbeidsprosessen                               venter på D6
  ├── R-5  Kodegrensene                                   ferdig 6. des
  └── R-6  Datamodellen                                   venter på D4 og D13
@@ -76,7 +76,7 @@ Stegene, i denne rekkefølgen. Hvert steg pushes for seg:
 | 3 | Hver regel ett sted: godkjenningsmodellen, lagringen og språket. Motsigelsene i revisjonen, del 2.5, rettes, og foreldede beslutninger merkes «erstattet av …». **Ferdig 9. desember.** Godkjenningsmodellen står i produktspesifikasjonen, lagringen i ARKITEKTUR og språket i CLAUDE.md. De andre stedene viser dit. Sju beslutninger har fått en merknad i «Status» |
 | 4 | ARKITEKTUR skrives på nytt etter koden: modulkart, datamodell med skjemaversjonene, agentens oppdrag, API, lagring, og A11 og A12. En test binder den til koden. **Ferdig 10. desember.** `server/architecture.test.ts` sjekker modulkartet, tabellene, skjemaversjonene, oppdragene og API-et. Reglene som kom fra AVVIK, er sjekket mot koden, og fire feil er rettet |
 | 5 | BRUKERVEILEDNING og STATUS ordnes etter de seks områdene, uten bitnumre. **Ferdig 10. desember.** Brukerveiledningen har fått det som ikke bruker AI: prosjektlisten, spillsiden, miniatyrene, Painting Mode, biblioteket og toppfeltet med innstillingene |
-| 6 | Produktvalgene og ordlisten samles i produktspesifikasjonen. Ord som D9 ikke har avgjort, merkes «forslag» |
+| 6 | Produktvalgene og ordlisten samles i produktspesifikasjonen. Ord som D9 ikke har avgjort, merkes «forslag». **Ferdig 10. desember.** Alle produktvalgene i beslutningene står i spesifikasjonen, med lenke. Ordlisten har 35 rader, og fire av dem er bestemt |
 
 ### R-5 Kodegrensene
 
@@ -104,7 +104,7 @@ D1–D14 står i revisjonen, del 7. Status 6. desember:
 | D6 | Arbeidsprosessen | Åpen. Til den er avgjort: én agent om gangen, som i OPPGAVER |
 | D7 | Uferdige funksjoner (O-3, O-4, «Maleklar» og andre) | Åpen. «Maleklar» har nå en betydning: prinsipp 5 |
 | D8 | Agentresultater som forsvinner ved ny innlasting | Åpen |
-| D9 | Ordene | Delvis: «malepulten» og «maleklar» er tatt i bruk, og «notat» erstatter «avvik» ved malepulten. Resten er åpent |
+| D9 | Ordene | Delvis: «malepulten» og «maleklar» er tatt i bruk, og «notat» erstatter «avvik» ved malepulten. Resten er forslag i [ordlisten](../PRODUKTSPESIFIKASJON.md#ordlisten) |
 | D10 | Testversjon 1: de 15 agentvalgene | Åpen |
 | D11 | Bildejakten | Delvis: en felles bildeinnboks kommer etter R-7, og agentens funn kan havne der ([6. des](../beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)). Resten er åpent |
 | D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |

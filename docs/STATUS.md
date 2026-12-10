@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 10. desember 2026, i R-3 (dokumentene). Siste endring i koden var R-5 og R-7 6. desember.
+**Sist oppdatert:** 10. desember 2026, etter R-3 (dokumentene). Siste endring i koden var R-5 og R-7 6. desember.
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 
