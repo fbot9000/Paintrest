@@ -30,7 +30,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  │     │
  │     └── R-7  Kjernen virker helt: plan → maleklar → malepulten på iPad   ferdig 6. des
  │            │
- │            └── R-8  Testversjon 2, med tilbakemelding
+ │            └── R-8  Testversjon 2, med tilbakemelding       klar 10. des, venter på brukerens test
  │
  ├── R-3  Dokumentene: ett sted for hver ting            ferdig 10. des
  ├── R-4  Arbeidsprosessen                               venter på D6
@@ -115,7 +115,7 @@ D1–D14 står i revisjonen, del 7. Status 10. desember:
 | D7 | Uferdige funksjoner (O-3, O-4, «Maleklar» og andre) | Åpen. «Maleklar» har nå en betydning: prinsipp 5 |
 | D8 | Agentresultater som forsvinner ved ny innlasting | Åpen |
 | D9 | Ordene | Delvis: «malepulten» og «maleklar» er tatt i bruk, og «notat» erstatter «avvik» ved malepulten. Resten er forslag i [ordlisten](../PRODUKTSPESIFIKASJON.md#ordlisten) |
-| D10 | Testversjon 1: de 15 agentvalgene | Åpen |
+| D10 | Testversjon 1: de 15 agentvalgene | Åpen. Valgene som fortsatt gjelder, står i [testversjon 2](../testversjoner/2-2026-12-10.md#valg-agentene-tok-selv), og besvares der |
 | D11 | Bildejakten | Delvis: en felles bildeinnboks kommer etter R-7, og agentens funn kan havne der ([6. des](../beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)). Resten er åpent |
 | D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |
 | D13 | Forsøkene i datamodellen (`PROTOTYPE`) | **Besvart 10. des:** alle blir faste ([beslutningen](../beslutninger/2026-12-10-forsoksfeltene-blir-faste.md)) |

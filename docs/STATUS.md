@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 10. desember 2026, etter R-6 (datamodellen, skjemaversjon 7).
+**Sist oppdatert:** 10. desember 2026, etter R-6 (datamodellen, skjemaversjon 7). [Testversjon 2](testversjoner/2-2026-12-10.md) er klar.
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 

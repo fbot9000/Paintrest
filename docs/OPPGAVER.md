@@ -84,7 +84,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 - **Status:** pågår (10. desember 2026, Claude Code-økt på Macen)
 - **Avhenger av:** R-7
 - **Berører:** `docs/testversjoner/`
-- **I dag:** testversjon 1 fikk aldri tilbakemelding.
+- **I dag:** [testversjon 2](testversjoner/2-2026-12-10.md) er klar (10. desember, commit `71b5002`) og venter på at du tester den. Testversjon 1 fikk aldri tilbakemelding.
 - **Ferdig når:** brukeren har testet versjonen, og tilbakemeldingen og avgjørelsene står i dokumentet.
 
 ## Venter på brukeren
@@ -114,6 +114,10 @@ Spørsmål og handlinger bare brukeren kan ta. Ingen agent begynner på det som 
 ### B-6 Avklaringene i rehabiliteringen
 
 D3–D14 i [rehabilitering/PLAN.md](rehabilitering/PLAN.md) står åpne. R-oppgavene sier hvilke de venter på.
+
+### B-7 Test testversjon 2
+
+[Testversjon 2](testversjoner/2-2026-12-10.md) er klar 10. desember 2026. Test de ti punktene, og godta eller endre valgene agentene tok selv. R-8 er ferdig når tilbakemeldingen står i dokumentet.
 
 ## Oppgaver
 
