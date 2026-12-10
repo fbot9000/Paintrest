@@ -75,7 +75,7 @@ Stegene, i denne rekkefølgen. Hvert steg pushes for seg:
 | 2 | AVVIK fordeles: funksjonene til BRUKERVEILEDNING og ARKITEKTUR, antakelsene om tjenestene til ARKITEKTUR, produktvalgene til produktspesifikasjonen. Så arkiveres AVVIK.md. **Ferdig 9. desember.** Funksjonene og antakelsene står i ARKITEKTUR («Reglene i koden, per område» og «Ubekreftet mot de ekte tjenestene»). Produktvalgene står i beslutningene og BRUKERVEILEDNING, og samles i produktspesifikasjonen i steg 6 |
 | 3 | Hver regel ett sted: godkjenningsmodellen, lagringen og språket. Motsigelsene i revisjonen, del 2.5, rettes, og foreldede beslutninger merkes «erstattet av …». **Ferdig 9. desember.** Godkjenningsmodellen står i produktspesifikasjonen, lagringen i ARKITEKTUR og språket i CLAUDE.md. De andre stedene viser dit. Sju beslutninger har fått en merknad i «Status» |
 | 4 | ARKITEKTUR skrives på nytt etter koden: modulkart, datamodell med skjemaversjonene, agentens oppdrag, API, lagring, og A11 og A12. En test binder den til koden. **Ferdig 10. desember.** `server/architecture.test.ts` sjekker modulkartet, tabellene, skjemaversjonene, oppdragene og API-et. Reglene som kom fra AVVIK, er sjekket mot koden, og fire feil er rettet |
-| 5 | BRUKERVEILEDNING og STATUS ordnes etter de seks områdene, uten bitnumre |
+| 5 | BRUKERVEILEDNING og STATUS ordnes etter de seks områdene, uten bitnumre. **Ferdig 10. desember.** Brukerveiledningen har fått det som ikke bruker AI: prosjektlisten, spillsiden, miniatyrene, Painting Mode, biblioteket og toppfeltet med innstillingene |
 | 6 | Produktvalgene og ordlisten samles i produktspesifikasjonen. Ord som D9 ikke har avgjort, merkes «forslag» |
 
 ### R-5 Kodegrensene

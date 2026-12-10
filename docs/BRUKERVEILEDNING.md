@@ -1,8 +1,74 @@
 # Brukerveiledning
 
-Slik virker Paintrest i dag. Det du sletter, skjules, og kan gjenopprettes. Bare malinger kan slettes for godt, og først etter at de er skjult. Hva som er bygget og ikke, står i [STATUS.md](STATUS.md). Hvordan du starter appen, står i [README](../README.md).
+Slik virker Paintrest i dag, ordnet etter de seks områdene: prosjekter, maleplan og Painting Mode, malinger, biblioteket, agenten og plattformen. Hva som er bygget og ikke, står i [STATUS.md](STATUS.md). Hvordan du starter appen, står i [README](../README.md).
 
-## Spill og illustrasjon: finn bilde og fakta med AI
+Det du sletter, skjules, og kan gjenopprettes. Bare malinger kan slettes for godt, og først etter at de er skjult.
+
+Agenten og alt som bruker AI, er skjult til du slår på «Vis agenten» under «⋯ → Innstillinger». Appen virker fullt ut uten.
+
+## Prosjekter
+
+### Prosjektlisten
+
+«Prosjekter» er første fane i toppfeltet, ved siden av «Malinger» og «Bibliotek». Logoen tar deg alltid tilbake hit. «Mine spillprosjekter» viser ett kort per spill, med illustrasjon, navn, utvidelser og brikker for figurene.
+
+- «Nytt prosjekt» lager et spill og et prosjekt med en gang, uten skjema. Spillet heter «Nytt spill» (med nummer hvis navnet er tatt). Du kommer rett til spillsiden.
+- Kortet sier «Lokalt prosjekt» eller «Koblet til BGG».
+- Har prosjektet ingen figurer, står det «Ingen miniatyrer ennå».
+- Slettede prosjekter ligger bak «Vis slettede prosjekter (N)». «Gjenopprett» henter dem tilbake.
+
+Inne i et prosjekt har menyen til venstre «Spill og illustrasjon», «Miniatyrer» og «Palett og prosess». «Fordel bilder» vises når agenten er på. «Palett og prosess» er ikke bygget ennå og er merket «snart».
+
+### Spillsiden
+
+Prosjektet kan brukes med en gang. Alt på siden kan fylles ut senere.
+
+- Trykk på ✎ ved et felt for å endre det. Endringen lagres når du går ut av feltet.
+- **Navn:** kan ikke være tomt.
+- **Utgitt:** skriv årstallet. Skriv noe som ikke er et tall, for å tømme feltet.
+- **Utgiver:** flere utgivere skilles med komma. Skriv «—» for å fjerne.
+- **Nettside:** «cmon.com/zombicide» får https://. Skriv «—» for å fjerne. ↗ åpner siden.
+- **Illustrasjon:** «Last opp illustrasjon» (eller «Bytt illustrasjon» når det finnes en). «Fjern» tar den bort.
+- **BoardGameGeek:** «Søk etter spillet» åpner «Knytt spillet til BoardGameGeek». Oppslaget er simulert og bruker eksempeldata, ikke ekte BGG.
+  - Velg en oppføring og hvilke utvidelser som skal være med.
+  - Uten «Erstatt navn, år og utgiver …» fylles bare tomme felt.
+  - Er oppføringen allerede koblet til et annet spill, sier appen fra, og ingenting endres.
+  - «Fortsett uten kobling» lukker uten å knytte noe.
+  - Når spillet er koblet, kan du bruke «Bytt oppføring» eller «Fjern kobling». Lokale endringer beholdes.
+- **Utvidelser:** «Ny utvidelse» legger til en og tar den med i prosjektet. Kryss av for hvilke som skal være med. Du kan gi en utvidelse nytt navn, eller «Slett» den. Slettede utvidelser hentes tilbake med «gjenopprett …» under listen.
+- **«Til miniatyrene»** går videre. **«Slett prosjekt»** skjuler prosjektet fra listen. Du henter det tilbake fra «Vis slettede prosjekter».
+
+### Miniatyrene
+
+Siden viser ett kort per miniatyr i prosjektet.
+
+- Øverst står brikkene for alle figurene, med forklaring (se «Brikkene» under).
+- Hvert kort har bilde, navn, «Enkeltfigur» eller «Malegruppe · N figurer», og «Grunnspill» eller navnet på utvidelsen. Under står brikkene og hvor figuren er: «Ikke startet», «Maleklar», «Under maling» eller «Ferdig».
+- Trykk på bildet eller navnet for å åpne verkstedet (se «Miniatyrverkstedet»).
+- **Filtre:** «Alle», «Grunnspill», en knapp per utvidelse i prosjektet, og «Under maling».
+- **«Legg til miniatyr»** åpner et skjema. Lar du navnet stå tomt, heter figuren «Ny miniatyr» (med nummer).
+- **«Rediger»** åpner det samme skjemaet:
+  - «Navn i prosjektet».
+  - «Gruppering»: «Enkeltfigur» er én figur. «Malegruppe» er flere figurer som males etter samme plan. Da velger du «Fysiske figurer», minst 2. Antallet kan ikke settes lavere enn antallet figurer som allerede er ferdige.
+  - «Hører til»: «Grunnspill» eller en utvidelse.
+  - «Bilde»: «Velg bilde».
+  - «Slett» skjuler miniatyren.
+- Slettede miniatyrer står nederst som «gjenopprett …».
+
+### Brikkene: hvor figurene står
+
+Hver figur er en brikke, på forsiden, i miniatyrlisten, på kortene og i Painting Mode. En malegruppe med tre figurer har tre brikker. Brikken viser hvor figuren står:
+
+- **Tom:** ikke startet
+- **Prikk:** maleklar
+- **Halv:** under maling
+- **Full:** ferdig
+
+Det står ingen tall eller fremdriftsstolper. Tallene leses opp for skjermlesere.
+
+Knappen på kortet følger planen: «Mal» åpner Painting Mode når planen er maleklar. «Fortsett planen» åpner Maleplan-fanen når planen er under arbeid, og «Lag maleplan» når miniatyren ikke har noen plan.
+
+### Spill og illustrasjon: finn bilde og fakta med AI
 
 «✦ Finn bilde og fakta med AI» på siden «Spill og illustrasjon» slår opp spillet på nettet. Agenten finner:
 - det offisielle navnet og hvilken utgave det gjelder
@@ -26,44 +92,9 @@ Bildet hentes gjennom serveren (det lille bildet fra bildesøket hvis originalsi
 
 **Nettsiden** står også under utgiver, og kan skrives inn for hånd («cmon.com/zombicide» får https://). Skriv «—» for å fjerne den. Agentene får nettsiden i prosjektets kontekst. Sider kartleggingen har merket som offisielle, åpner oppslaget først.
 
-## Brikkene: hvor figurene står
+## Maleplan og Painting Mode
 
-Hver figur er en brikke, på forsiden, i miniatyrlisten, på kortene og i Painting Mode. En malegruppe med tre figurer har tre brikker. Brikken viser hvor figuren står:
-
-- **Tom:** ikke startet
-- **Prikk:** maleklar
-- **Halv:** under maling
-- **Full:** ferdig
-
-Det står ingen tall eller fremdriftsstolper. Tallene leses opp for skjermlesere.
-
-Knappen på kortet følger planen: «Mal» åpner Painting Mode når planen er maleklar. «Fortsett planen» åpner Maleplan-fanen når planen er under arbeid, og «Lag maleplan» når miniatyren ikke har noen plan.
-
-## Maleklar
-
-En plan er *maleklar* når du er trygg på at du kan følge den uten nye vurderinger. Det er du som avgjør det, og det kreves ikke at alt er fylt ut ([prinsipp 5](PRINSIPPER.md)).
-
-- En plan du lagrer, ligger **under arbeid** til du sier at den er maleklar. I Maleplan-fanen står «Under arbeid» eller «Maleklar» ved versjonsnummeret.
-- **«Merk som maleklar»** gjør den gjeldende planen maleklar. **«Ikke maleklar likevel»** setter den tilbake til under arbeid.
-- Når du redigerer planen, velger du mellom «Lagre under arbeid» og «Lagre som maleklar».
-- Et forslag fra agenten tar du i bruk med «Ta i bruk». Da ligger planen under arbeid til du merker den maleklar.
-- Du kan male etter en plan som er under arbeid. Painting Mode sier da at valgene ikke er tatt ennå, med en lenke til Maleplan.
-- Handlelisten tar bare med malinger fra maleklare planer. Brikken viser prikk (maleklar) først når planen er maleklar.
-- Planer som var godkjent før 6. desember 2026, er maleklare.
-
-## Notater ved malepulten
-
-Ved malepulten (Painting Mode) er valgene tatt. Gjør du noe annerledes enn planen, skriver du et notat i stedet for å endre planen ([prinsipp 5](PRINSIPPER.md)).
-
-- **«Notat»** under hvert steg åpner et notat til steget. Skriv hva du gjorde annerledes, og hva du lærte.
-- Har steget malinger, kan du velge **«Annen maling»** i stedet: velg malingen du byttet ut, og den du brukte. Planen viser da den nye malingen ved steget, med den gamle overstreket.
-- **«Notat for delen»** nederst skriver et notat til hele delen.
-- Notatene står ved steget og på delens flis («2 notater»). «Fjern» sletter et notat.
-- Notatene gjelder bare denne planen for denne miniatyren. Når neste versjon lages, velger du hvilke som skal bli en del av planen (se «Notater fra malepulten» under Maleplan). Agenten ser dem også når den lager en ny versjon.
-- Når du markerer figuren ferdig, lagres notatene med ferdigstillingen og låses.
-- Notater fra før 6. desember 2026 (byttet maling, endret instruks, ekstra steg og merknad) står som før, med sin egen merkelapp.
-
-## Miniatyrverkstedet
+### Miniatyrverkstedet
 
 Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for miniatyren, som bruker hele skjermen:
 
@@ -105,9 +136,119 @@ Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for mini
 
 Alle sider agenten leser, lagres automatisk som kilder for spillet («Funnet av agenten»). Da slipper agenten å finne dem på nytt.
 
-## Agentkolonnen
+### Maleklar
 
-**Agenten er av som standard** mens kjernen gjøres ferdig (R-7). Under «⋯ → Innstillinger» slår «Vis agenten» på agentkolonnen, alle AI-knappene og «Fordel bilder». Når den er av, er alt dette skjult, men ingenting er slettet. Valget gjelder enheten du står på.
+En plan er *maleklar* når du er trygg på at du kan følge den uten nye vurderinger. Det er du som avgjør det, og det kreves ikke at alt er fylt ut ([prinsipp 5](PRINSIPPER.md)).
+
+- En plan du lagrer, ligger **under arbeid** til du sier at den er maleklar. I Maleplan-fanen står «Under arbeid» eller «Maleklar» ved versjonsnummeret.
+- **«Merk som maleklar»** gjør den gjeldende planen maleklar. **«Ikke maleklar likevel»** setter den tilbake til under arbeid.
+- Når du redigerer planen, velger du mellom «Lagre under arbeid» og «Lagre som maleklar».
+- Et forslag fra agenten tar du i bruk med «Ta i bruk». Da ligger planen under arbeid til du merker den maleklar.
+- Du kan male etter en plan som er under arbeid. Painting Mode sier da at valgene ikke er tatt ennå, med en lenke til Maleplan.
+- Handlelisten tar bare med malinger fra maleklare planer. Brikken viser prikk (maleklar) først når planen er maleklar.
+- Planer som var godkjent før 6. desember 2026, er maleklare.
+
+### Painting Mode
+
+Painting Mode er skjermen ved malepulten. Valgene er tatt. Du følger planen, markerer fremdrift og skriver notater.
+
+- **Åpne den:** «Mal» på miniatyrkortet åpner Painting Mode når planen er maleklar. Har planen ingen steg, står det «Planen er tom» med en lenke til Maleplan. Pila øverst til venstre tar deg tilbake til miniatyrene.
+- **På iPad** er skjermen laget for liggende format: referansebildene til venstre (omtrent en tredjedel), planen til høyre. På smalere skjermer og stående iPad ligger referansene over planen. Trykk på et bilde for å forstørre det. Under bildet står navnet og en lenke til kilden.
+- **Oversikten:** «Arbeidsmåte» øverst, så «Palett» med malingene i planen, og «Felles operasjoner» og «Deler» som fliser. Hver flis viser fargeprøver, antall steg, antall notater og «sist åpnet». Appen åpner delen du hadde åpen sist. Er planen under arbeid, sier Painting Mode fra (se «Maleklar»).
+- **En del:** trykk på en flis. Stegene står i rekkefølge med instruksen, malingene, en eventuell blanding og et eventuelt bilde. «‹» og «›» går til forrige og neste del, og «← Alle deler» tilbake til oversikten.
+- **Malingene i et steg** har fargeprøve, rolle (Base, Shade, Lag, Høylys, Wash, Glasur, Blanding, Annet), navn med produsent og serie, og om du har den: «Eier», «Eier ikke» eller «Ukjent». «Ubekreftet» betyr at produktet ikke er bekreftet. En maling du har byttet med «Annen maling», står med den nye først og den gamle overstreket.
+- **Blanding:** står under stegets malinger, med antall deler av hver maling.
+- **Bildet i steget** står til høyre for teksten. Trykk på det for å forstørre det.
+- **Teknikk og oppskrift:** «Teknikk: …» med «Åpne verkstedguiden», og «Oppskrift: …» med lenke. ← i verkstedguiden tar deg tilbake hit. Er teknikken eller oppskriften skjult i biblioteket, står navnet uten lenke.
+- **«Marker delen ferdig»** krysser av delen, og et nytt trykk angrer. Krysset setter miniatyren som under maling, men ikke som ferdig.
+- **Malegruppe:** i stedet for krysset står en teller, «Figurer som har fått denne delen» av antall figurer.
+- **«Merk påbegynt»** øverst setter miniatyren som under maling.
+- **«Marker ferdig»** («Marker ferdige» for en malegruppe): velg hvor mange figurer som er ferdige nå. Planversjonen som ble brukt, lagres, og notatene lagres med og låses. Når alle er ferdige, står det «Ferdig ✓». Nederst i oversikten viser «Ferdigstilt» hver gang du markerte ferdig.
+- **«Finn fram malingene»** viser alle malingene for hele planen eller delen du har åpen, med delene de brukes i, og hvilke du mangler (se «Handlelisten»). **«Planen virker ikke»** ber agenten om en ny versjon (se «Miniatyrverkstedet»).
+
+### Notater ved malepulten
+
+Ved malepulten (Painting Mode) er valgene tatt. Gjør du noe annerledes enn planen, skriver du et notat i stedet for å endre planen ([prinsipp 5](PRINSIPPER.md)).
+
+- **«Notat»** under hvert steg åpner et notat til steget. Skriv hva du gjorde annerledes, og hva du lærte.
+- Har steget malinger, kan du velge **«Annen maling»** i stedet: velg malingen du byttet ut, og den du brukte. Planen viser da den nye malingen ved steget, med den gamle overstreket.
+- **«Notat for delen»** nederst skriver et notat til hele delen.
+- Notatene står ved steget og på delens flis («2 notater»). «Fjern» sletter et notat.
+- Notatene gjelder bare denne planen for denne miniatyren. Når neste versjon lages, velger du hvilke som skal bli en del av planen (se «Notater fra malepulten» under Maleplan). Agenten ser dem også når den lager en ny versjon.
+- Når du markerer figuren ferdig, lagres notatene med ferdigstillingen og låses.
+- Notater fra før 6. desember 2026 (byttet maling, endret instruks, ekstra steg og merknad) står som før, med sin egen merkelapp.
+
+## Malinger
+
+### Malingssamlingen
+
+«Malinger» i toppfeltet viser alle malingene i katalogen og om du har dem («Har», «Har ikke», «Ukjent»). Agenten bruker listen når den lager maleplaner og oppskrifter.
+
+- **Filtre:** eierskap, produsent og type. Typene er grunning, base, layer, shade / wash, contrast / speedpaint, teknisk / effekt, metallisk, ink, dry, air, medium / lakk og annet. Filteret for produsent og type vises når samlingen har mer enn én. Søket finner også typen («airbrush», «dry»).
+
+- **Eksempelmalingene fra testdataene** (14 Citadel-malinger og «Grønn glasur fra hylla») vises med et eget varsel og knappen «Fjern eksempelmalingene». De skjules, og eierstatusen fjernes. Planer og oppskrifter som bruker dem, beholder dem. Legger du inn den samme malingen selv senere, tas den skjulte raden i bruk igjen, og planene peker da på din.
+- **En og en:** «Legg til maling». Produsent, serie, navn, kode, type, finish, farge og om du har den. Produsent, serie og type blir stående til neste maling. «Fyll ut med AI» fyller inn tomme felt (også en omtrentlig farge), og feltene AI-en fylte inn er merket til du endrer dem. Finnes malingen fra før, sier skjemaet det, og du får ingen dobbel.
+- **Produktbilde:** trykk på en maling. «Finn med AI» lar agenten lete etter bilder av flasken hos produsenten eller en butikk. Du ser bildene, hvor de kommer fra og hvor sikker agenten er, og velger ett med «Bruk bildet». Ingenting lagres før du velger. Du kan også laste opp et bilde selv, eller fjerne det. Bildet vises i samlingen, på handlelisten og ved malingsnavnet der malingen brukes (Painting Mode, oppskrifter og agentens forslag). Kilden lagres med lenke.
+- **Oppskrifter og malekjeder:** trykk på en maling. Du ser hvilke oppskrifter i biblioteket den er med i, og hvilken rolle den har der. «Lag malekjede med AI» ber agenten om en fargerekke med shade, base, layer og høylys rundt malingen. Velg først «Bare det jeg har» eller «Beste valg». Du kommer til researchen i biblioteket, der utkastet vises. Det blir en oppskrift først når du trykker «Lagre i biblioteket».
+- **Rediger, skjul og slett:** trykk på en maling. Eierstatus endres rett i listen. Skjulte malinger kan gjenopprettes eller slettes for godt. Før en sletting viser appen hvilke planer, oppskrifter og paletter som mister malingen (stegene blir stående), og serveren tar en sikkerhetskopi av datamappen først.
+- **Import av en liste:** «Importer en liste». Lim inn tekst eller last opp en fil (tekst, CSV/TSV, Excel .xlsx, JSON eller HTML). Fra PDF eller e-post: kopier teksten og lim den inn.
+  1. AI-en leser listen i deler på opptil 40 linjer, to om gangen, og foreslår hver maling med produsent, serie, navn, kode, type, finish og omtrentlig farge. Du kan stoppe og fortsette.
+  2. Felt AI-en har fylt inn selv, og som ikke står i teksten din, er merket. Serveren merker dem også når modellen glemmer det. Hver rad viser linjen den kom fra.
+  3. Linjer som verken ble en maling eller ble hoppet over med en grunn, vises som «ikke brukt», og du kan be AI-en lese dem på nytt. Ingenting forsvinner uten at du ser det.
+  4. AI-en stiller spørsmål når noe er uklart. Svar med knappene eller med eget svar, eller gi en beskjed («alle Vallejo er Game Color»). AI-en endrer listen, og radene den endret, er markert.
+  5. Rett, kryss av og fjern rader selv. Listen viser hva lagringen vil gjøre med hver rad: ny, finnes fra før (tomme felt fylles inn), tas i bruk igjen (skjult) eller dobbel.
+  6. «Legg inn i samlingen» lagrer alt i én transaksjon. Rader uten produsent eller med tvil lagres som ubekreftet.
+- **Uten AI:** «Les uten AI» tar ett navn per linje, eller et regneark med kolonnenavn (Produsent, Serie, Navn, Kode, Type, Har). Du kan be AI-en om hjelp med resten etterpå.
+- Utkastet av importen ligger i nettleseren (localStorage) til du lagrer eller forkaster det. Det tåler at du laster siden på nytt, men følger ikke med til en annen maskin.
+
+### Handlelisten
+
+«Handleliste» øverst i malingssamlingen. Listen har én rad per maling, sortert etter prioritet: nødvendig, anbefalt og ønskeliste.
+
+- **Fra planene:** Malinger du ikke har, eller ikke vet om du har, og som den maleklare planen til en miniatyr bruker, står på listen som «nødvendig». Raden sier hvilke miniatyrer som trenger den. Ferdigmalte miniatyrer teller ikke. Når du har malingen, eller ingen plan bruker den lenger, forsvinner den fra listen.
+- **Legg til selv:** «Legg til maling». Velg en maling fra samlingen, prioritet og eventuelt et prosjekt. Finnes den ikke i samlingen, legg den inn der først, gjerne som «Har ikke».
+- **Prioritet:** endres på raden, også for malinger fra planene.
+- **Filter per prosjekt:** vises når listen har malinger fra et prosjekt.
+- **Fra Painting Mode:** «Finn fram malingene» viser hvilke malinger du mangler som står på handlelisten. «Legg … på handlelisten» setter resten på listen som «nødvendig» for prosjektet, for eksempel en annen maling fra et notat eller til en ferdigmalt miniatyr. «Åpne handlelisten» tar deg dit.
+- **«Kjøpt»** setter malingen som din, og tar den av listen. **«Fjern»** finnes bare for malinger du har lagt til selv og som ingen plan trenger.
+
+## Biblioteket
+
+### Teknikker og oppskrifter
+
+«Bibliotek» i toppfeltet er felles for alle spillene. Det har to lister: «Teknikker» og «Oppskrifter».
+
+- **Listene:** hvert kort viser navn, merkelapper og en kort tekst. Søket ser på navn, tekst og steg, og i oppskriftene også på malingene. Filtrene er «Alle» og merkelappene, og i tillegg «Prøvd» for teknikker og «Med fremgangsmåte» for oppskrifter. «Ny teknikk» og «Ny oppskrift» lager en ny, som du fyller ut med en gang. Slettede står nederst som «gjenopprett …».
+- **Teknikken som artikkel:** ønsket resultat, bruksområde, «Dette trenger du», «Slik gjør du», varianter og forbehold. Under står «Erfaringer» og oppskriftene som bruker teknikken. Er noe uavklart, står det øverst. «Rediger» åpner redigeringen.
+- **Redigere:** hvert felt lagres når du går ut av det. Du kan endre alt, og flytte eller fjerne steg. «Ferdig» tar deg tilbake til artikkelen. «Slett teknikken» skjuler den, og du kan hente den tilbake.
+- **«Godkjent» er et merke, ikke en lås.** «Godkjenn til utprøving» merker teknikken «Godkjent til test», og «Sett tilbake til utkast» fjerner merket. Oppskrifter har «Godkjenn». Du kan endre begge like fritt etterpå.
+- **Merkene på en teknikk:** status, erfaring og belegg («Dokumentert», «AI-syntese» eller «Kilder uavklart»).
+- **Verkstedguiden:** «Åpne verkstedguiden» gir en kort guide for iPad med materialer, forbehold og steg. Trykk på et steg for å krysse det av. Avkryssingen lagres ikke. Pila tar deg tilbake til teknikken, eller til Painting Mode hvis du kom derfra.
+- **Erfaring:** «Registrer erfaring» i artikkelen, eller «Dette fungerte ✓» og «Må justeres» i verkstedguiden. Velg «Fungerte» eller «Trenger justering». Merknad og miniatyr er valgfritt. «Fjern» sletter en erfaring. Merket regnes ut fra erfaringene: «Ikke prøvd» (ingen), «Prøvd» (ingen som fungerte) eller «Fungerte» (minst én).
+- **Oppskrifter** er en fargerekke: malinger i rekkefølge, hver med rolle og merknad, og om du har den. Du legger til malinger ved å søke i samlingen, eller legger til en ny som ubekreftet. Oppskriften kan også ha steg med instruks, hvilke malinger fra rekken som brukes, og en teknikk. Uten steg er den en ren fargerekke. Den har også «Effekt» og et fritt «Notat».
+
+### Research til biblioteket
+
+«Bibliotek → Research» (eller «Research ny teknikk» og «Research ny oppskrift»). Beskriv hva du vil lære, og legg eventuelt ved en lenke. Agenten bruker samme nøkkel og nettsøk som i prosjektene.
+
+- Agenten leser biblioteket og malingskatalogen, ikke prosjektene. Den søker, åpner sider og lager et utkast.
+- «Fra bilde»: legg ved 1–4 bilder (for eksempel en malt figur du liker), og få forslag til oppskrifter og teknikker. Velg «Bare det jeg har» for å bruke malinger du har.
+- For oppskrifter velger du malinger: «Begge» (to utkast: med malinger du har, og beste valg), «Bare det jeg har» eller «Beste valg». Agenten velger aldri ut fra hva du eier uten at du har bedt om det.
+- Utkastet viser hver kilde, om agenten faktisk leste den, og hva den bidro med. En lenke du la ved, men som ikke kunne leses, vises med grunnen.
+- Er kildene uenige, vises fremgangsmåtene side om side. Du velger hvilken som er utgangspunktet.
+- Hvert steg er merket «Vist i kilde» eller «Forslag fra agenten».
+- En erfaring kan knyttes til en miniatyr («Miniatyr (valgfritt)»). Åpner du verkstedguiden fra Painting Mode, er miniatyren du maler, valgt på forhånd. Teknikken viser hvilken miniatyr erfaringen gjelder, med lenke dit.
+- «Lagre og foreslå forbedring» (etter en erfaring) og «Forbedre med agenten» (på en teknikk) gir et forslag til endring. Du ser hva som endres, med «Nå» og «Forslag», før du tar det i bruk. Har du endret teknikken i mellomtiden, må agenten lage et nytt forslag.
+- «Forbedre med agenten» på en oppskrift gjør det samme for oppskriften. Forslaget viser hele den nye fargerekken og stegene, med en linje om hvordan oppskriften er nå. «Ta i bruk endringene» skriver det inn i oppskriften; status, bilder og kilder blir værende.
+- Ingenting lagres i biblioteket før du trykker «Lagre i biblioteket». Da lagres det som utkast, og du kan endre alt etterpå. Malinger som ikke finnes i katalogen, kobler du til et produkt eller legger til som ubekreftet.
+
+## Agenten
+
+Hva agenten kan gjøre uten å spørre deg, står i [produktspesifikasjonen](PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre).
+
+### Agentkolonnen
+
+**Agenten er av som standard** mens kjernen gjøres ferdig. Under «⋯ → Innstillinger» slår «Vis agenten» på agentkolonnen, alle AI-knappene og «Fordel bilder». Når den er av, er alt dette skjult, men ingenting er slettet. Valget gjelder enheten du står på.
 
 Kolonnen til høyre i hvert prosjekt (miniatyrlisten, «Fordel bilder», spillsiden) og i verkstedet. Den er den samme overalt, og har tre deler, alltid i samme rekkefølge:
 
@@ -130,7 +271,17 @@ Hva agenten kan gjøre uten å spørre deg, står i [produktspesifikasjonen](PRO
 - **Det som venter på deg** står som forslag. Hvert forslag godkjennes for seg, og «Godkjenn alle» godkjenner dem som ikke trenger valg. Maling som ikke finnes i katalogen, må du koble til et produkt eller opprette som ubekreftet. Er planen endret siden forslaget ble laget, stopper godkjenningen.
 - Forslag om noe utenfor prosjektet avvises før de lagres, og panelet sier hvorfor.
 
-## Bildejakt i tre faser
+### Research på nettet
+
+Agenten bruker først **nettsøket som er bygget inn i UiB sitt API** (OpenAIs `web_search`-verktøy i Responses API). Det står på som standard under «⋯ → Innstillinger» (med «Vis agenten» på), og «Test nettsøk via UiB» viser om det virker for modellen din. Avviser UiB verktøyet, går agenten automatisk over til **Tavily** eller **Brave Search** hvis du har lagt inn en nøkkel, ellers svarer den uten nettsøk. Sidene og bildene leses uansett av Paintrest-serveren, uten nøkkel. Da kan agenten:
+
+- søke på nettet og lese sider (serveren henter dem og trekker ut tekst og bilder)
+- foreslå **miniatyrer med kilder** (`catalog_subject` med `sources`)
+- foreslå **referansebilder** (`reference_selection`) som du krysser av for. Bildene lagres som kilder med lenke tilbake til siden, og vises i Painting Mode med «Åpne kilden ↗».
+
+Panelet viser hvert søk og hver side mens agenten jobber, og du kan stoppe den. Under svaret kan du se hvordan agenten fant det. Serveren fjerner bilder og kilder agenten ikke faktisk har åpnet, og sier fra i panelet.
+
+### Bildejakt i tre faser
 
 «Let etter bilder med AI» i verkstedet går i tre faser. Paintrest styrer overgangen, og fasen vises mens agenten jobber. Det agenten finner i fase 1, bruker den i fase 2 og 3.
 
@@ -172,7 +323,7 @@ Når agenten leser en side, tas bare bildene i selve innholdet med (artikkel ell
 
 Sider som bygges med skript (typisk kampanjesider), har ofte bildene i sidedata i stedet for i HTML. Har en side færre enn fire synlige bilder, leser Paintrest også bildeadresser fra kildekoden.
 
-## Kartlegg spillet
+### Kartlegg spillet
 
 «✦ Kartlegg spillet med AI» på miniatyrlisten gjør jobben én gang for hele spillet, i stedet for at hver bildejakt finner de samme kildene på nytt. Kartleggingen har sin egen oppgave og forstyrrer ikke panelet eller verkstedet. Fremdriften vises under «Jobber nå» i agentkolonnen, med «Stopp».
 
@@ -208,7 +359,7 @@ Sider som bygges med skript (typisk kampanjesider), har ofte bildene i sidedata 
 - Alle agenter ser i `known_sources` hvilken rolle hver side har, og hvilke miniatyrer den viser.
 - Kjører du kartleggingen på nytt, åpner agenten sidene den kjenner, i stedet for å søke dem fram igjen.
 
-## Fordel bildene
+### Fordel bildene
 
 «Fordel bilder» i prosjektmenyen (og knappen på miniatyrlisten etter en kartlegging) samler alle bildene agenten har funnet for spillet på ett sted. Det gjelder funn fra kartleggingen, bildejakter og agentpanelet.
 - **Til venstre «Funn»:** hvert bilde én gang, med agentens gjetning og hvor sikker den er. Bildene agenten tror på, står først. «Usikre» og «Brukt» er brettet sammen. ⤢ viser bildet stort med begrunnelsen og kilden.
@@ -222,59 +373,16 @@ Sider som bygges med skript (typisk kampanjesider), har ofte bildene i sidedata 
 - **Gruppebilder:** Et bilde som er lagt på én miniatyr, flyttes til «Brukt». Derfra kan det dras til flere, og «→ navn» tilbyr de andre miniaturene agenten gjettet.
 - **Forslagene følger med:** Bildeforslagene lukkes ikke når du legger på ett bilde. Et forslag lukkes av seg selv når alle bildene i det er brukt eller forkastet, og det har verken videoer eller maleguider. Det samme gjelder når du lagrer i Bilder-fanen i verkstedet.
 
-## Research på nettet
+## Plattform
 
-Agenten bruker først **nettsøket som er bygget inn i UiB sitt API** (OpenAIs `web_search`-verktøy i Responses API). Det står på som standard under «⋯ → Innstillinger» (med «Vis agenten» på), og «Test nettsøk via UiB» viser om det virker for modellen din. Avviser UiB verktøyet, går agenten automatisk over til **Tavily** eller **Brave Search** hvis du har lagt inn en nøkkel, ellers svarer den uten nettsøk. Sidene og bildene leses uansett av Paintrest-serveren, uten nøkkel. Da kan agenten:
+### Toppfeltet og innstillingene
 
-- søke på nettet og lese sider (serveren henter dem og trekker ut tekst og bilder)
-- foreslå **miniatyrer med kilder** (`catalog_subject` med `sources`)
-- foreslå **referansebilder** (`reference_selection`) som du krysser av for. Bildene lagres som kilder med lenke tilbake til siden, og vises i Painting Mode med «Åpne kilden ↗».
+- **Toppfeltet** har «Prosjekter», «Malinger» og «Bibliotek». Når agenten jobber, står det der («Agenten arbeider»), og et trykk tar deg til kjøringen.
+- **«Lagret»** står øverst til høyre. Uten serveren står det «Lagret i nettleseren» eller «Lagres ikke». Stien til datamappen og når det sist ble lagret, står i verktøytipset. Feiler en lagring, står det der, og appen prøver igjen. Er dataene endret fra en annen fane, ber appen deg laste inn på nytt.
+- **«⋯ → Innstillinger»** har:
+  - «Vis agenten», som slår agentlaget av og på på denne enheten (se «Agentkolonnen»)
+  - AI-nøkkelen, modellen og nettsøket, når agenten er på
+  - «Data»: hvor dataene ligger, revisjonen, størrelsen og sikkerhetskopiene, med «Ta sikkerhetskopi nå» og hvordan du gjenoppretter
+- **«⋯ → Tilbakestill eksempeldata»** erstatter alt med eksempelprosjektet, men beholder malingssamlingen og handlelisten. Du må skrive «tilbakestill» for å bekrefte, og serveren tar en sikkerhetskopi først.
 
-Panelet viser hvert søk og hver side mens agenten jobber, og du kan stoppe den. Under svaret kan du se hvordan agenten fant det. Serveren fjerner bilder og kilder agenten ikke faktisk har åpnet, og sier fra i panelet.
-
-## Malingssamlingen
-
-«Malinger» i toppfeltet viser alle malingene i katalogen og om du har dem («Har», «Har ikke», «Ukjent»). Agenten bruker listen når den lager maleplaner og oppskrifter.
-
-- **Filtre:** eierskap, produsent og type. Typene er grunning, base, layer, shade / wash, contrast / speedpaint, teknisk / effekt, metallisk, ink, dry, air, medium / lakk og annet. Filteret for produsent og type vises når samlingen har mer enn én. Søket finner også typen («airbrush», «dry»).
-
-- **Eksempelmalingene fra testdataene** (14 Citadel-malinger og «Grønn glasur fra hylla») vises med et eget varsel og knappen «Fjern eksempelmalingene». De skjules, og eierstatusen fjernes. Planer og oppskrifter som bruker dem, beholder dem. Legger du inn den samme malingen selv senere, tas den skjulte raden i bruk igjen, og planene peker da på din.
-- **En og en:** «Legg til maling». Produsent, serie, navn, kode, type, finish, farge og om du har den. Produsent, serie og type blir stående til neste maling. «Fyll ut med AI» fyller inn tomme felt (også en omtrentlig farge), og feltene AI-en fylte inn er merket til du endrer dem. Finnes malingen fra før, sier skjemaet det, og du får ingen dobbel.
-- **Produktbilde:** trykk på en maling. «Finn med AI» lar agenten lete etter bilder av flasken hos produsenten eller en butikk. Du ser bildene, hvor de kommer fra og hvor sikker agenten er, og velger ett med «Bruk bildet». Ingenting lagres før du velger. Du kan også laste opp et bilde selv, eller fjerne det. Bildet vises i samlingen, på handlelisten og ved malingsnavnet der malingen brukes (Painting Mode, oppskrifter og agentens forslag). Kilden lagres med lenke.
-- **Oppskrifter og malekjeder:** trykk på en maling. Du ser hvilke oppskrifter i biblioteket den er med i, og hvilken rolle den har der. «Lag malekjede med AI» ber agenten om en fargerekke med shade, base, layer og høylys rundt malingen. Velg først «Bare det jeg har» eller «Beste valg». Du kommer til researchen i biblioteket, der utkastet vises. Det blir en oppskrift først når du trykker «Lagre i biblioteket».
-- **Rediger, skjul og slett:** trykk på en maling. Eierstatus endres rett i listen. Skjulte malinger kan gjenopprettes eller slettes for godt. Før en sletting viser appen hvilke planer, oppskrifter og paletter som mister malingen (stegene blir stående), og serveren tar en sikkerhetskopi av datamappen først.
-- **Import av en liste:** «Importer en liste». Lim inn tekst eller last opp en fil (tekst, CSV/TSV, Excel .xlsx, JSON eller HTML). Fra PDF eller e-post: kopier teksten og lim den inn.
-  1. AI-en leser listen i deler på opptil 40 linjer, to om gangen, og foreslår hver maling med produsent, serie, navn, kode, type, finish og omtrentlig farge. Du kan stoppe og fortsette.
-  2. Felt AI-en har fylt inn selv, og som ikke står i teksten din, er merket. Serveren merker dem også når modellen glemmer det. Hver rad viser linjen den kom fra.
-  3. Linjer som verken ble en maling eller ble hoppet over med en grunn, vises som «ikke brukt», og du kan be AI-en lese dem på nytt. Ingenting forsvinner uten at du ser det.
-  4. AI-en stiller spørsmål når noe er uklart. Svar med knappene eller med eget svar, eller gi en beskjed («alle Vallejo er Game Color»). AI-en endrer listen, og radene den endret, er markert.
-  5. Rett, kryss av og fjern rader selv. Listen viser hva lagringen vil gjøre med hver rad: ny, finnes fra før (tomme felt fylles inn), tas i bruk igjen (skjult) eller dobbel.
-  6. «Legg inn i samlingen» lagrer alt i én transaksjon. Rader uten produsent eller med tvil lagres som ubekreftet.
-- **Uten AI:** «Les uten AI» tar ett navn per linje, eller et regneark med kolonnenavn (Produsent, Serie, Navn, Kode, Type, Har). Du kan be AI-en om hjelp med resten etterpå.
-- Utkastet av importen ligger i nettleseren (localStorage) til du lagrer eller forkaster det. Det tåler at du laster siden på nytt, men følger ikke med til en annen maskin.
-
-## Handlelisten
-
-«Handleliste» øverst i malingssamlingen. Listen har én rad per maling, sortert etter prioritet: nødvendig, anbefalt og ønskeliste.
-
-- **Fra planene:** Malinger du ikke har, eller ikke vet om du har, og som den maleklare planen til en miniatyr bruker, står på listen som «nødvendig». Raden sier hvilke miniatyrer som trenger den. Ferdigmalte miniatyrer teller ikke. Når du har malingen, eller ingen plan bruker den lenger, forsvinner den fra listen.
-- **Legg til selv:** «Legg til maling». Velg en maling fra samlingen, prioritet og eventuelt et prosjekt. Finnes den ikke i samlingen, legg den inn der først, gjerne som «Har ikke».
-- **Prioritet:** endres på raden, også for malinger fra planene.
-- **Filter per prosjekt:** vises når listen har malinger fra et prosjekt.
-- **Fra Painting Mode:** «Finn fram malingene» viser hvilke malinger du mangler som står på handlelisten. «Legg … på handlelisten» setter resten på listen som «nødvendig» for prosjektet, for eksempel en annen maling fra et notat eller til en ferdigmalt miniatyr. «Åpne handlelisten» tar deg dit.
-- **«Kjøpt»** setter malingen som din, og tar den av listen. **«Fjern»** finnes bare for malinger du har lagt til selv og som ingen plan trenger.
-
-## Research til biblioteket
-
-«Bibliotek → Research» (eller «Research ny teknikk» og «Research ny oppskrift»). Beskriv hva du vil lære, og legg eventuelt ved en lenke. Agenten bruker samme nøkkel og nettsøk som i prosjektene.
-
-- Agenten leser biblioteket og malingskatalogen, ikke prosjektene. Den søker, åpner sider og lager et utkast.
-- «Fra bilde»: legg ved 1–4 bilder (for eksempel en malt figur du liker), og få forslag til oppskrifter og teknikker. Velg «Bare det jeg har» for å bruke malinger du har.
-- For oppskrifter velger du malinger: «Begge» (to utkast: med malinger du har, og beste valg), «Bare det jeg har» eller «Beste valg». Agenten velger aldri ut fra hva du eier uten at du har bedt om det.
-- Utkastet viser hver kilde, om agenten faktisk leste den, og hva den bidro med. En lenke du la ved, men som ikke kunne leses, vises med grunnen.
-- Er kildene uenige, vises fremgangsmåtene side om side. Du velger hvilken som er utgangspunktet.
-- Hvert steg er merket «Vist i kilde» eller «Forslag fra agenten».
-- En erfaring kan knyttes til en miniatyr («Miniatyr (valgfritt)»). Åpner du verkstedguiden fra Painting Mode, er miniatyren du maler, valgt på forhånd. Teknikken viser hvilken miniatyr erfaringen gjelder, med lenke dit.
-- «Lagre og foreslå forbedring» (etter en erfaring) og «Forbedre med agenten» (på en teknikk) gir et forslag til endring. Du ser hva som endres, med «Nå» og «Forslag», før du tar det i bruk. Har du endret teknikken i mellomtiden, må agenten lage et nytt forslag.
-- «Forbedre med agenten» på en oppskrift gjør det samme for oppskriften. Forslaget viser hele den nye fargerekken og stegene, med en linje om hvordan oppskriften er nå. «Ta i bruk endringene» skriver det inn i oppskriften; status, bilder og kilder blir værende.
-- Ingenting lagres i biblioteket før du trykker «Lagre i biblioteket». Da lagres det som utkast, og du kan endre alt etterpå. Malinger som ikke finnes i katalogen, kobler du til et produkt eller legger til som ubekreftet.
+Hvordan lagringen og nøklene virker, står i [ARKITEKTUR](ARKITEKTUR.md#lagring-datamappen-ved-siden-av-prosjektet).
