@@ -5,6 +5,7 @@ import { projectName } from '../../domain/shopping';
 import type { ExperienceOutcome, Id } from '../../domain/types';
 import { Button, Dialog, ErrorNote, Field, Segmented } from '../../ui/components';
 import { useAutosave } from './parts';
+import { useAgentLayer } from '../../agent/ui/agentLayer';
 import { useAiStatus } from './ResearchPage';
 import { startImprovement } from '../../agent/start';
 
@@ -35,7 +36,10 @@ export function ExperienceDialog({ techniqueId, initial, open, onClose, onSaved,
   });
   const { save, error, clearError, busy } = useAutosave();
   const app = useApp();
-  const ai = useAiStatus();
+  // «Foreslå forbedring» asks the agent, so it follows the agent switch.
+  const agentLayer = useAgentLayer();
+  const aiStatus = useAiStatus();
+  const ai = agentLayer ? aiStatus : null;
   const navigate = useNavigate();
   const [startError, setStartError] = useState<string | null>(null);
   useEffect(() => {

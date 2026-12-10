@@ -13,6 +13,7 @@ import { PieceRow } from '../../ui/Pieces';
 import type { ElementView, MaterialView, PaintingView, ReferenceView, StepView } from '../../domain/views';
 import { Logo } from '../../ui/Logo';
 import { Button, ErrorNote, FileImage, OwnershipFlag, ProductName, Stepper, Swatch } from '../../ui/components';
+import { useAgentLayer } from '../../agent/ui/agentLayer';
 import { PlanProblemDialog, PlanProblemStatus } from './PlanProblem';
 import './painting.css';
 import { DeviationDialog, FinishDialog, ProductListDialog, ROLE_LABEL } from './PaintingDialogs';
@@ -30,6 +31,8 @@ export function PaintingMode() {
   const [listOpen, setListOpen] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
   const [problemOpen, setProblemOpen] = useState(false);
+  // «Planen virker ikke» asks the agent, so it follows the agent switch like every other AI button.
+  const agentLayer = useAgentLayer();
   const [deviationFor, setDeviationFor] = useState<{ element: ElementView; step: StepView | null } | null>(null);
 
   // Reopen the part the user had open last time (datamodell v3 §14 «sist åpnede del»).
@@ -76,7 +79,7 @@ export function PaintingMode() {
               {s.in_progress ? '✓ Påbegynt' : 'Merk påbegynt'}
             </button>
           )}
-          {view.elements.length > 0 && <button type="button" className="pm-toggle" onClick={() => setProblemOpen(true)}>Planen virker ikke</button>}
+          {agentLayer && view.elements.length > 0 && <button type="button" className="pm-toggle" onClick={() => setProblemOpen(true)}>Planen virker ikke</button>}
           <Button variant="moss" onClick={() => setListOpen(true)} disabled={!view.elements.length}>Finn fram malingene</Button>
           <Button variant="primary" onClick={() => setFinishOpen(true)} disabled={left === 0 || !view.plan}>
             {left === 0 ? 'Ferdig ✓' : isGroup ? 'Marker ferdige' : 'Marker ferdig'}
@@ -89,7 +92,7 @@ export function PaintingMode() {
         <References view={view} index={refIndex} onIndex={setRefIndex} onZoom={() => setZoom(view.references[refIndex] ?? null)} />
 
         <section className="pm-plan" aria-label="Maleplan">
-          <PlanProblemStatus view={view} />
+          {agentLayer && <PlanProblemStatus view={view} />}
           {view.plan && view.elements.length > 0 && !isPlanReady(s) && (
             <p className="pm-agent" role="status">
               Planen er under arbeid, ikke maleklar. Du kan male etter den, men valgene er ikke tatt ennå. <Link to={`/p/${view.project.id}/m/${s.id}/maleplan`}>Åpne Maleplan</Link>
@@ -141,7 +144,7 @@ export function PaintingMode() {
         }}
       />
 
-      {problemOpen && view.plan && (
+      {agentLayer && problemOpen && view.plan && (
         <PlanProblemDialog view={view} part={open?.element.name ?? null} onClose={() => setProblemOpen(false)} />
       )}
 
