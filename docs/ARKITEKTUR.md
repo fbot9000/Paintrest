@@ -1,45 +1,103 @@
-# Arkitektur og drift
+# Arkitektur
 
-Hvordan koden er bygd opp, hvor dataene ligger, og hvordan AI-nøkkelen beskyttes.
+Hvordan koden er bygd opp, hvor dataene ligger, og hva agenten gjør. Skrevet på nytt etter koden 10. desember 2026 (R-3 steg 4). `server/architecture.test.ts` sjekker modulkartet, tabellene, skjemaversjonene, oppdragene og API-et mot koden, og feiler når de ikke stemmer.
 
-## Kodestruktur
+Hva appen gjør for brukeren, står i [BRUKERVEILEDNING](BRUKERVEILEDNING.md). Hva agenten får gjøre uten å spørre, står i [produktspesifikasjonen](PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre).
+
+## Oversikt
+
+Paintrest er en webapp i React og TypeScript, med en liten Node-server på samme maskin.
+
+- **Nettleseren** har skjermene og kommandolaget. Skjermene leser tabellene med lesefunksjoner og skriver bare gjennom kommandoene. Hver kommando er én transaksjon over alle tabellene i minnet.
+- **Serveren** eier dataene i datamappen, krypterer nøklene, kaller modellen hos UiB, søker på nettet, henter sider og bilder, og kjører agenten. Nettleseren får aldri en nøkkel.
+- **Agenten** kjører på serveren. Nettleseren sender et oppdrag med konteksten, og serveren sender hendelser tilbake mens agenten jobber (NDJSON). Forslagene skrives inn i dataene i nettleseren, gjennom agentens egne kommandoer.
+- **`shared/`** har typene for det som sendes mellom nettleseren og serveren, så de to sidene ikke kan skille lag.
+
+Uten serveren (for eksempel den publiserte forhåndsvisningen) lagrer appen i nettleseren (IndexedDB), og agenten er ikke tilgjengelig.
+
+## Modulkart
+
+### Serveren
 
 ```
-src/domain/types.ts      tabellene fra skjema §6 (snake_case, samme navn)
-src/domain/commands.ts   brukerkommandoene: grensesnittet skjermene skriver gjennom
-src/domain/views.ts      lesefunksjoner (skjema §9)
-src/domain/shopping.ts   handlelisten: hva som står på den, regnet ut fra planene og shopping_need
-src/domain/research.ts   kommandoene for agentens oppgaver og forslag
-src/domain/plan-versions.ts   hvilke deler og steg som er de samme i to planversjoner, og å bake inn et avvik
-src/domain/agent.ts      agentens forslag: formene, malingene de nevner, og hvordan et forslag beskrives
-src/domain/agent-normalise.ts   modellens svar sjekket for form: forslag og identifiseringer
-src/domain/agent-context.ts   det agenten får lese for en oppgave, og kildene som er kjent fra før
-src/domain/paints.ts     malingssamlingen: å kjenne igjen en maling, listene og hvor en maling brukes
-src/domain/paint-import.ts   importen av malinger: utkastet, svarene fra AI og importen uten AI
-src/data/plan-version.ts  skriver en ny planversjon (brukerens og agentens), med avvik og fremdrift
-src/data/local-*.ts      v0-implementasjon av kommandolaget, satt sammen av paint-, plan-, knowledge- og shopping-commands.ts
-src/data/research-commands.ts   brukerens kommandoer for agentens oppgaver: turer og godkjenning av forslag (kjører i nettleseren)
-src/data/research-scope.ts   hva agenten kan foreslå i en oppgave, og sjekken av omfanget
-src/data/agent-commands.ts   det agenten selv kan skrive: utkast, forslag og oppgavens logg
-src/data/research-library.ts   agentens utkast til biblioteket: teknikker og oppskrifter
-src/data/rows.ts         én skrivevei for miniatyrer, malinger, palettrader, teknikker og oppskrifter, brukt av både brukerens og agentens kommandoer
-src/data/server-persistence.ts  lagring gjennom Paintrest-serveren, med revisjon
-src/data/seed.ts         eksempeldata
-src/agent/runs.ts        agentkjøringene, som fortsetter når du bytter fane eller side
-src/agent/runner.ts      én tur med agenten: sender til serveren og lagrer forslagene gjennom agentens kommandoer
-src/agent/start.ts       ett sted å starte et oppdrag fra: bildejakt, maleplan, kartlegging, research, spillfakta og produktbilder
-src/agent/apply.ts       resultatet av spillfakta og produktbilder, og det du velger å bruke av dem
-src/agent/ui/            agentkolonnen (AgentPanel, AgentWork), forslagene og endringene i den (proposals.tsx), agentens meldinger og fremdrift (messages.tsx, også brukt av sidene) og bryteren «Vis agenten» (agentLayer)
-src/app/                 oppsettet, rutene og det flere skjermer deler: konteksten, lagringsstatusen, bilder du har limt inn (pasted.ts), dra og slipp av bilder (dragImages.ts) og det simulerte BGG-søket (bgg-fake.ts)
-src/features/*           skjermene
-src/ui/*                 komponenter og stil som flere områder bruker (også Chip og SearchBox)
-server/                  Paintrest-serveren: datamappen, nøklene, modellkall, nettsøk, sidehenting og agenten
-server/agent/            agenten på serveren (R-5): loop.ts kjører ett oppdrag steg for steg, mission.ts sier hva et oppdrag er, actions.ts leser JSON-handlingene, verify.ts sjekker kilder og bilder, instructions.ts har den felles instruksen
-server/agent/missions/   ett oppdrag per fil: images, plan, knowledge, game-survey, game-info, paint-image og panel (instruks, budsjett, faser og kontroller). index.ts er lista over oppdragene
-shared/agent.ts          meldingene mellom nettleseren og serveren for agenten (ResearchInput, ResearchEvent og fokusene)
-shared/paint-import.ts   meldingene for malingsimporten
-shared/paints.ts         malingstypene (PAINT_KINDS)
-shared/url.ts            små hjelpere for adresser (hostOf)
+server/main.ts             starter serveren: datamappen, nøklene og porten (8787, bare localhost)
+server/app.ts              API-et (se «API»)
+server/data-store.ts       datamappen: data.json med revisjon, filene og sikkerhetskopiene
+server/crypto.ts           kryptering av nøklene (AES-256-GCM) og hovednøkkelen
+server/credential-store.ts nøklene for AI og nettsøk: det eneste stedet som leser og skriver dem
+server/provider.ts         kallene til UiB (Responses API), det eneste stedet som bruker den dekrypterte nøkkelen
+server/search.ts           nettsøk og bildesøk med Tavily eller Brave
+server/fetch-page.ts       henter en side for agenten: tittel, lesbar tekst og bildene i innholdet
+server/net-guard.ts        nettvernet for alt serveren henter fra nettet
+server/vision.ts           viser bilder til modellen (look)
+server/paint-import.ts     AI-tolkningen av en malingsliste
+server/agent/index.ts      agenten utad: runResearch er det eneste resten av serveren bruker
+server/agent/loop.ts       løkka som kjører ett oppdrag steg for steg, med verktøyene
+server/agent/mission.ts    hva et oppdrag er (MissionRun), og det oppdragene deler
+server/agent/missions/     ett oppdrag per fil, og index.ts med lista (se «Agentens oppdrag»)
+server/agent/actions.ts    JSON-handlingene modellen svarer med, og hvordan de leses
+server/agent/verify.ts     sjekker at kilder og bilder i et svar kommer fra sider agenten har åpnet eller funnet
+server/agent/instructions.ts  den felles instruksen for panelet, bildejakten, kartleggingen og maleplanen
+server/agent/common.ts     det alle kjøringer deler: verktøyene, nettmodusen og regelen for malinger
+```
+
+### Det som deles
+
+```
+shared/agent.ts            meldingene mellom nettleseren og serveren for agenten (ResearchInput, ResearchEvent og fokusene)
+shared/paint-import.ts     meldingene for malingsimporten
+shared/paints.ts           malingstypene (PAINT_KINDS)
+shared/url.ts              små hjelpere for adresser (hostOf)
+```
+
+### Nettleseren
+
+```
+src/main.tsx               starter appen: lagringen, kommandolaget og rutene
+src/domain/types.ts        tabellene (snake_case, samme navn som i skjemaet) og SCHEMA_VERSION
+src/domain/commands.ts     brukerens kommandoer: grensesnittet skjermene skriver gjennom
+src/domain/views.ts        lesefunksjoner for prosjektene, miniatyrene og planene
+src/domain/library.ts      lesefunksjoner for biblioteket
+src/domain/paints.ts       malingssamlingen: å kjenne igjen en maling (findProduct), listene og hvor en maling brukes
+src/domain/paint-import.ts importen av malinger: utkastet, svarene fra AI og importen uten AI
+src/domain/shopping.ts     handlelisten, regnet ut fra planene og shopping_need
+src/domain/plan-versions.ts  hvilke deler og steg som er de samme i to versjoner, og å bake inn et notat
+src/domain/research.ts     kommandogrensesnittene for agentens oppgaver og forslag
+src/domain/tasks.ts        hvilken oppgave en kjøring i et prosjekt hører til
+src/domain/agent.ts        agentens forslag: formene, malingene de nevner, og hvordan et forslag beskrives
+src/domain/agent-normalise.ts  modellens svar sjekket for form: forslag og identifiseringer
+src/domain/agent-context.ts  det agenten får lese for en oppgave, og kildene som er kjent fra før
+src/domain/review.ts       gjennomgangen etter en kartlegging eller bildejakt
+src/domain/waiting.ts      «Venter på deg» i agentkolonnen
+src/domain/ai.ts           typene for AI fra shared/, sendt videre til skjermene
+src/domain/naming.ts       automatiske navn («Nytt spill 1»)
+src/domain/ids.ts          id-er (UUID v4), også der crypto.randomUUID mangler
+src/data/store.ts          tabellene i minnet, transaksjonene og migreringen mellom skjemaversjonene
+src/data/local-commands.ts kommandolaget, satt sammen av paint-, plan-, knowledge- og shopping-commands.ts
+src/data/paint-commands.ts malingene: opprette, endre, skjule, importere og slette
+src/data/plan-commands.ts  maleplanen og malepulten: versjoner, maleklar, fremdrift, notater og ferdig
+src/data/plan-version.ts   skriver en ny planversjon (brukerens og agentens), med notater og fremdrift
+src/data/knowledge-commands.ts  biblioteket: teknikker og oppskrifter
+src/data/shopping-commands.ts  handlelisten
+src/data/images-tx.ts      felles skriving av bilder fra nettet på en miniatyr (storeFile, coverSourceOf)
+src/data/rows.ts           én skrivevei for miniatyrer, malinger, palettrader, teknikker og oppskrifter
+src/data/tx-helpers.ts     change_record (record, recordBy) og must, brukt av alle kommandoene
+src/data/research-commands.ts  brukerens kommandoer for agentens oppgaver: turer og godkjenning av forslag
+src/data/research-scope.ts hva agenten kan foreslå i en oppgave, og sjekken av omfanget (checkScope)
+src/data/agent-commands.ts det agenten selv kan skrive: utkast, forslag og oppgavens logg
+src/data/research-library.ts  agentens utkast til biblioteket
+src/data/ai-http.ts        nettleserens kall til serverens AI-endepunkter
+src/data/server-persistence.ts  lagring gjennom serveren, med revisjon
+src/data/persistence.ts    lagring i nettleseren (IndexedDB) når serveren mangler
+src/data/seed.ts           eksempeldataene
+src/agent/start.ts         ett sted å starte et oppdrag fra
+src/agent/runner.ts        én tur med agenten: sender til serveren og lagrer forslagene gjennom agentens kommandoer
+src/agent/runs.ts          kjøringene, som fortsetter når du bytter fane eller side
+src/agent/apply.ts         resultatet av spillfakta og produktbilder, og det du velger å bruke av dem
+src/agent/ui/              agentkolonnen (AgentPanel.tsx, AgentWork.tsx), forslagene (proposals.tsx), meldingene (messages.tsx) og bryteren «Vis agenten» (agentLayer.tsx)
+src/app/                   oppsettet og rutene (App.tsx), konteksten, lagringsstatusen, AI-statusen, innlimte bilder, dra og slipp av bilder og det simulerte BGG-søket
+src/features/              skjermene, én mappe per område: projects, miniatures, game, images, workspace, painting, paints, library og settings
+src/ui/                    komponenter og stil som flere områder bruker (Chip, SearchBox, FileImage, brikkene)
 ```
 
 ### Lagene
@@ -60,23 +118,109 @@ Hvert lag importerer bare fra seg selv og lagene i tabellen. `server/layers.test
 
 Lagringen melder status gjennom en tilbakekalling (`serverPersistence(setSaveStatus)`), og `FileImage` i `ui/` får adressene til filene fra `FileUrlProvider`, som `app/context.tsx` setter. Derfor trenger ingen av dem `app/`.
 
-`shared/` brukes av både nettleseren og serveren. Typene for det som sendes mellom dem, står bare der, så de to sidene ikke kan skille lag. Filene i `shared/` importerer ikke noe utenfor `shared/`, og de skal virke både i Vite og når Node kjører serveren direkte. Derfor har importene `.ts` på slutten. `src/domain/ai.ts` og `src/domain/types.ts` sender typene videre, så skjermene importerer dem som før.
+Filene i `shared/` importerer ikke noe utenfor `shared/`, og de skal virke både i Vite og når Node kjører serveren direkte. Derfor har importene `.ts` på slutten.
 
-De fleste sidene lastes først når de åpnes (`route.lazy` i `src/app/App.tsx`, O-10). Prosjektsiden og oppsettet lastes med appen. Hovedfila er da omtrent 410 kB i stedet for 790 kB.
+De fleste sidene lastes først når de åpnes (`route.lazy` i `src/app/App.tsx`). Prosjektsiden og oppsettet lastes med appen.
 
-Skjermene skriver aldri rett til data. De kaller `Commands`. Senere erstattes `createLocalCommands` med en klient mot applikasjonslaget og PostgreSQL. Typer, kommandogrensesnitt, lesefunksjoner og skjermer kan stå som de er.
+## Datamodellen
 
-Hver kommando kjører som én transaksjon og skriver `change_record` med `initiated_by = user`. Hvis kommandoen feiler, endres ingenting. `record` og `must` i `src/data/tx-helpers.ts` brukes av alle kommandoene, også agentens (`recordBy` med `initiated_by = agent`).
+Alle tabellene står i `Tables` i `src/domain/types.ts`. Navnene følger skjemaet fra november (snake_case), så de kan flyttes til en ekte database rad for rad. Hele tilstanden er ett objekt med `schema_version` og tabellene.
 
-**Én skrivevei per ting.** En miniatyr, en maling, en palettrad, en teknikk eller en oppskrift opprettes bare i `src/data/rows.ts` (`insertSubject`, `insertProduct` og de andre). Brukerens kommandoer og agentens godkjenning kaller de samme funksjonene, så standardverdiene og kontrollene er de samme. Eneste unntak er eksempeldataene i `src/data/seed.ts`.
+| Område | Tabeller |
+|---|---|
+| Arbeidsrom og filer | `workspace`, `stored_file` |
+| Malinger og handleliste | `paint_product`, `inventory_entry`, `shopping_need`, `shopping_need_project` |
+| Spill og prosjekter | `game`, `expansion`, `project`, `project_expansion`, `miniature_subject` |
+| Palett | `palette_entry`, `palette_entry_subject` |
+| Maleplan | `paint_plan_version`, `plan_element`, `plan_step`, `step_material`, `mix_group`, `mix_component`, `plan_step_asset` |
+| Malepulten | `local_deviation`, `part_progress`, `group_progress`, `paint_completion` |
+| Kilder og bilder | `source`, `source_asset`, `source_layer`, `source_link`, `source_link_asset` |
+| Historikk | `change_record`, `agent_change_set` |
+| Agentens oppgaver | `research_task`, `task_scope`, `task_result_type`, `task_revision_target`, `research_message`, `research_proposal`, `context_ref` |
+| Biblioteket | `technique`, `technique_step`, `technique_experience`, `recipe`, `recipe_paint`, `recipe_step` |
 
-**Én regel for å kjenne igjen en maling.** `findProduct` i `src/domain/paints.ts` avgjør om to malinger er den samme: koden, produsenten med andre navn og skrivemåter, navnet og serien. `matchProduct` bruker den for planer, oppskrifter og agentens utkast, og importen bruker den direkte.
+### Skjemaversjonene
 
-## Agenten på serveren
+`SCHEMA_VERSION` i `src/domain/types.ts` er gjeldende versjon. `migrate` i `src/data/store.ts` løfter eldre data ett steg om gangen ved innlasting. Nye tabeller starter tomme, og ingenting går tapt. Data fra en nyere versjon enn appen kjenner, lastes ikke.
 
-`server/agent/index.ts` er det eneste resten av serveren bruker (`runResearch`). Løkka i `loop.ts` kjenner ingen oppdrag. Den kjører verktøyene og stegene, og spør oppdraget om resten gjennom `MissionRun` i `mission.ts`: instruksen, budsjettet (`MAX_…_STEPS`), statuslinja, fasene, påminnelsene før et svar godtas, og hvordan svaret sjekkes og sendes. Et oppdrag som ikke har en del, får det panelet gjør. `missions/index.ts` velger oppdraget ut fra fokuset, og `missions/panel.ts` er et spørsmål i panelet uten oppdrag. Instruksen som panelet, bildejakten, kartleggingen og maleplanen deler, står i `instructions.ts`.
+| Versjon | Hva som kom |
+|---|---|
+| v1 | Prosjektene, miniatyrene, malingene, maleplanene, malepulten og kildene |
+| v2 | Agentens oppgaver: `research_task`, `task_scope`, `task_result_type`, `task_revision_target`, `research_message`, `research_proposal`, `context_ref` |
+| v3 | `source_layer`: originaltekst og oversettelse for en kilde |
+| v4 | `agent_change_set`: agentens direkte endringer, med angre |
+| v5 | Biblioteket: `technique`, `technique_step`, `technique_experience`, `recipe`, `recipe_paint`, `recipe_step` |
+| v6 | Handlelisten: `shopping_need`, `shopping_need_project` |
 
-Et nytt oppdrag krever tre filer for agenten: en fil i `missions/`, én linje i `missions/index.ts` og fokuset i `shared/agent.ts`. TypeScript sier fra hvis linja i `index.ts` mangler. I appen trengs i tillegg en start i `src/agent/start.ts` (og en type i `runs.ts`), og stedet der du bruker resultatet. I nettleseren starter `src/agent/start.ts` hvert oppdrag, og `src/agent/apply.ts` lagrer det du velger fra spillfakta og produktbilder. Forslag som godkjennes i agentkolonnen, går gjennom `src/data/research-commands.ts`. Malingsimporten har sin egen kjøring i `src/features/paints/importStore.ts`.
+**Nye felt er valgfrie**, så eldre data trenger ingen migrering, og skjemaversjonen økes ikke for dem. Felt som er lagt til utover skjemaet fra november:
+
+- `paint_product`: `swatch_hex`, `swatch_estimated`, `product_code`, `image_file_id`, `image_source`
+- `game`: `website_url`, `cover_source`
+- `miniature_subject`: `identity`, `identity_rejected`
+- `source.role`, `source_asset.image_kind`, `source_link.suggested_by_task_id`
+- `research_proposal`: `ref` (F1, F2 …, så agenten kan vise til egne utkast), `last_error` (hvorfor en godkjenning stoppet), `applied_target_id`, og `dismissed` og `closed_by` i nyttelasten
+- `research_message.model_id`
+- `task_scope`: `subject_focus`, `game_focus`, `paint_choice`, `image_file_ids`
+- `paint_plan_version.summary`, og `ProductRef.product_id` i planteksten
+- `local_deviation`: `closed_as`, `closed_in_version_id`, `carried_from_id`
+- `shopping_need`: `origin`, `created_at`, `updated_at`
+- `ai_credential` (på serveren, ikke i `Tables`): `base_url`, `hosted_search`
+
+Felt og tabeller som er forsøk, er merket `PROTOTYPE` i `types.ts`. Om de skal beholdes, er D13 i [planen](rehabilitering/PLAN.md).
+
+## Tekniske regler
+
+Disse to reglene kom fra kildedokumentene (A11 og A12), og gjelder fortsatt.
+
+**A11: Nøklene er kryptert.** Nøklene for AI og nettsøk sendes én gang fra nettleseren til serveren. `server/crypto.ts` krypterer dem med AES-256-GCM og en tilfeldig IV per verdi, og `server/credential-store.ts` lagrer dem i `ai_credential.json` og `search_credential.json` i datamappen. Hovednøkkelen ligger i `master.key`, eller i miljøvariabelen `PAINTREST_MASTER_KEY` (64 heksadesimale tegn). Filene har tilgang bare for eieren. Nettleseren får aldri en nøkkel tilbake, bare de fire siste tegnene. Bare `server/provider.ts` bruker den dekrypterte AI-nøkkelen, i ett kall om gangen.
+
+**A12: Endringer har historikk.** Hver kommando er én transaksjon og skriver `change_record` med `initiated_by = user`. Feiler kommandoen, endres ingenting. Agentens kommandoer skriver med `initiated_by = agent` (`recordBy` i `src/data/tx-helpers.ts`), med oppgaven og forslaget. Agentens direkte endringer lagres i tillegg som et endringssett (`agent_change_set`) med før- og etterbildet av hver rad, så de kan angres samlet.
+
+**Én skrivevei per ting.** En miniatyr, en maling, en palettrad, en teknikk eller en oppskrift opprettes bare i `src/data/rows.ts`. Brukerens kommandoer og agentens godkjenning kaller de samme funksjonene. Eneste unntak er eksempeldataene i `src/data/seed.ts`.
+
+**Én regel for å kjenne igjen en maling.** `findProduct` i `src/domain/paints.ts` avgjør om to malinger er den samme. `matchProduct` bruker den for planer, oppskrifter og agentens utkast, og importen bruker den direkte.
+
+## Agentens oppdrag
+
+Hvert oppdrag har sin fil i `server/agent/missions/`, og `missions/index.ts` velger oppdraget ut fra fokuset (`focus.kind` i `shared/agent.ts`). Uten fokus er det panelet: et spørsmål i agentkolonnen. I nettleseren starter `src/agent/start.ts` oppdragene, unntatt panelet, som `src/agent/ui/AgentPanel.tsx` starter.
+
+| Fokus | Fil | Startes fra | Verktøysteg | Gir |
+|---|---|---|---|---|
+| ingen (panelet) | `panel.ts` | agentkolonnen | 12 | forslag i prosjektet, tatt i bruk direkte |
+| `images` | `images.ts` | bildejakten i verkstedet (`startImageHunt`) | 30 | `reference_selection` og figuren |
+| `plan` | `plan.ts` | «Lag maleplan med AI» og «Planen virker ikke» (`startPlan`) | 16 | `paint_plan` eller `plan_revision` |
+| `game` | `game-survey.ts` | kartleggingen (`startGameSurvey`) | 50 | `reference_selection`, `catalog_subject` og kildene for spillet |
+| `knowledge` | `knowledge.ts` | research til biblioteket (`startRun`) | 16 | `technique` eller `recipe` |
+| `game_info` | `game-info.ts` | spillfakta (`startGameLookup`) | 10 | fakta og bilder, ingen oppgave |
+| `paint_image` | `paint-image.ts` | produktbilder (`startProductImageSearch`) | 8 | bilder, ingen oppgave |
+
+Løkka i `loop.ts` kjenner ingen oppdrag. Den kjører verktøyene og stegene, og spør oppdraget om resten gjennom `MissionRun` i `mission.ts`: instruksen, budsjettet, statuslinja, fasene, påminnelsene før et svar godtas, og hvordan svaret sjekkes og sendes. Et oppdrag som ikke har en del, får det panelet gjør. Utover verktøystegene får et oppdrag 4 runder til påminnelser og faseskift (`extraRounds`). Bildejakten og kartleggingen får 14.
+
+Et nytt oppdrag krever tre filer for agenten: en fil i `missions/`, én linje i `missions/index.ts` og fokuset i `shared/agent.ts`. TypeScript sier fra hvis linja i `index.ts` mangler. I appen trengs i tillegg en start i `src/agent/start.ts` (og en type i `runs.ts`), og stedet der du bruker resultatet. Forslag som godkjennes i agentkolonnen, går gjennom `src/data/research-commands.ts`. Malingsimporten er ikke et oppdrag, men en egen kjøring (`POST /api/paints/interpret`, `src/features/paints/importStore.ts`).
+
+## API
+
+`server/app.ts` har alle endepunktene. Serveren lytter bare på 127.0.0.1. Vite sender `/api` videre til den.
+
+| Endepunkt | Hva det gjør |
+|---|---|
+| `GET /api/health` | om serveren svarer |
+| `GET /api/data/info` | datamappen: stien, revisjonen og antall sikkerhetskopier og filer |
+| `GET /api/data` | hele tilstanden, med revisjon |
+| `PUT /api/data` | lagrer hele tilstanden. Avvises (409) hvis revisjonen er gammel |
+| `POST /api/data/backup` | tar en sikkerhetskopi nå |
+| `GET`, `PUT`, `DELETE /api/files/:id` | et bilde i datamappen. `DELETE` flytter det til `files/trash/` |
+| `GET`, `PUT`, `DELETE /api/ai/credential` | AI-nøkkelen (bare de fire siste tegnene ut) |
+| `GET /api/ai/models` | modellene hos UiB |
+| `POST /api/ai/test` | prøver tilkoblingen |
+| `POST /api/ai/test-search` | prøver om UiB tar imot nettsøket for modellen |
+| `GET`, `PUT`, `DELETE /api/search/credential` | nøkkelen for Tavily eller Brave |
+| `POST /api/search/test` | prøver nettsøket |
+| `GET /api/research/image` | henter et bilde fra nettet gjennom nettvernet |
+| `POST /api/research/page-images` | tittelen og bildene på en side, uten agenten |
+| `POST /api/paints/interpret` | AI-tolkningen av en malingsliste |
+| `POST /api/agent/run` | kjører ett oppdrag, og sender hendelsene tilbake underveis |
+| `POST /api/agent/hint` | en beskjed til en kjøring som pågår (merkede kilder) |
 
 ## Maleplan: nye versjoner
 
@@ -84,16 +228,18 @@ En lagret planversjon endres aldri. En endring blir en ny versjon, og den forrig
 
 Om den gjeldende versjonen er maleklar, står på miniatyren: `plan_state = 'approved'` er maleklar, `'draft'` er under arbeid (navnene er beholdt fra før, så dataene ikke måtte endres). Les det med `isPlanReady` i `src/domain/views.ts`, og endre det med `setPlanReady` eller `ready` i `savePlanVersion`. Brikkene og handlelisten bruker `isPlanReady`.
 
-Notatene ved malepulten er `local_deviation` (R-7: «avvik» heter «notat» i appen, men ikke i koden). Nye notater er `note` eller `swap_product`. `change_instruction` og `extra_step` lages ikke lenger, men vises og bakes inn som før.
+Notatene ved malepulten er `local_deviation` (R-7: «avvik» heter «notat» i appen, men ikke i koden). Ved malepulten lages nye notater som `note` eller `swap_product`. `change_instruction` og `extra_step` kan ikke velges der lenger, men vises og bakes inn som før. Kommandoen `addDeviation` tar fortsatt imot alle fire.
 
 Et steg kan vise ett av miniatyrens bilder (`plan_step_asset`, R-7). I planteksten heter det `image_asset_id` på steget, og det følger samme regel som teknikken og oppskriften: utelatt betyr at et steg som finnes i forrige versjon, beholder sitt. `stepImage` i `src/domain/plan-versions.ts` leser det, og `writePlanVersion` skriver det.
 
 - **Samme del i to versjoner:** delen den ble redigert fra (`from_element_id`), ellers samme type og samme navn. **Samme steg:** steget det ble redigert fra (`from_step_id`), ellers samme instruks i samme del. Regelen står i `matchVersion` i `src/domain/plan-versions.ts`.
 - **Det som følger med:** åpne avvik du ikke baker inn (kopieres, med `carried_from_id`), avkrysninger (`part_progress`) og gruppetall (`group_progress`).
 - **Det som ikke endres:** den gamle versjonens deler og steg, forseglede avvik og `paint_completion`.
-- Detaljene står under «Maleplan» i «Reglene i koden, per område».
+- Detaljene står under «Maleplan» i «Reglene i koden, per område» under.
 
 ## Lagring: datamappen ved siden av prosjektet
+
+Hvordan lagringen virker, står bare her. Beslutningene bak er [fast datamappe](beslutninger/2026-11-10-fast-datamappe.md), [utenfor prosjektet](beslutninger/2026-12-05-datamappen-utenfor-prosjektet.md) og [samlemappen](beslutninger/2026-12-05-samlemappe-for-kode-og-data.md).
 
 Paintrest-serveren eier dataene. De ligger i en fast mappe på maskinen, ikke i nettleseren. Derfor ser du de samme dataene uansett port, nettleser eller fane.
 
@@ -113,29 +259,16 @@ Paintrest-serveren eier dataene. De ligger i en fast mappe på maskinen, ikke i 
 - Serveren nekter å starte hvis datamappen ligger i prosjektmappen, slik at nøklene og dataene ikke havner i git ([beslutningen](beslutninger/2026-12-05-datamappen-utenfor-prosjektet.md)).
 - Første gang serveren finner en tom datamappe og nettleseren har data fra før, tilbyr appen å flytte dem. Kopien i nettleseren blir liggende urørt.
 - Nøkler fra den gamle mappen `.paintrest-data/` i prosjektet kopieres til datamappen ved oppstart.
-- Øverst til høyre står det hvor dataene er lagret og når. Feiler en lagring, står det der, og appen prøver igjen hvert 5. sekund.
+- Øverst til høyre står «Lagret» («Lagret i nettleseren» eller «Lagres ikke» uten serveren). Stien og tidspunktet står i verktøytipset og i innstillingene. Feiler en lagring, står det der, og appen prøver igjen hvert 5. sekund.
 - Hver lagring sier hvilken revisjon den bygger på. Har en annen fane lagret i mellomtiden, avviser serveren lagringen, og appen ber deg laste inn på nytt. Ingenting overskrives i stillhet.
 - Sikkerhetskopi tas ved oppstart, omtrent hvert 10. minutt med endringer, før tilbakestilling og når du trykker «Ta sikkerhetskopi nå» under «⋯ → Innstillinger».
 - **Gjenoppretting:** stopp appen, kopier ønsket fil fra `backups/` til `data.json`, og start på nytt.
 - Uten server (for eksempel den publiserte forhåndsvisningen) lagrer appen i nettleseren (IndexedDB) og sier det i toppfeltet.
-
-## AI-nøkkel (UiB)
-
-Appen virker fullt ut uten AI. Nøkkelen legges inn under «⋯ → Innstillinger». Adressen er fylt ut med UiB sin: `https://models.api.uib.no/v1`.
-
-- Nøkkelen sendes én gang fra nettleseren til Paintrest-serveren (`server/`). Serveren krypterer den med AES-256-GCM og lagrer den i `data/ai_credential.json`.
-- Hovednøkkelen ligger i `data/master.key`, eller i miljøvariabelen `PAINTREST_MASTER_KEY` (64 heksadesimale tegn). Begge filene har tilgang bare for eieren. Datamappen ligger utenfor prosjektet og kommer aldri med i git.
-- Nettleseren får aldri nøkkelen tilbake, bare de fire siste tegnene.
-- Bare `server/provider.ts` bruker den dekrypterte nøkkelen, i ett kall om gangen (`GET /models` og `POST /responses`, `Authorization: Bearer …`).
-- Den publiserte forhåndsvisningen på claude.ai har ingen server. Der står det at nøkkelen må legges inn i en lokal kjøring.
-
-```bash
-npm test   # også serveren: kryptering, at nøkkelen ikke lekker, feilmeldinger
-```
+- **AI-nøkkelen** legges inn under «⋯ → Innstillinger». Adressen er fylt ut med UiB sin: `https://models.api.uib.no/v1`. Appen virker fullt ut uten AI. Den publiserte forhåndsvisningen har ingen server, og der står det at nøkkelen må legges inn i en lokal kjøring. Hvordan nøkkelen er beskyttet, står under «Tekniske regler».
 
 ## Reglene i koden, per område
 
-Flyttet fra AVVIK.md 9. desember 2026 (R-3 steg 2), med teksten nesten uendret. Avsnittene sjekkes mot koden når ARKITEKTUR skrives på nytt i R-3 steg 4. Valgene agentene tok selv, og som du ikke har godtatt, står i [testversjoner/neste.md](testversjoner/neste.md).
+Flyttet fra AVVIK.md 9. desember 2026 (R-3 steg 2), og sjekket mot koden 10. desember (R-3 steg 4). Valgene agentene tok selv, og som du ikke har godtatt, står i [testversjoner/neste.md](testversjoner/neste.md).
 
 ### Data og transaksjoner
 
@@ -143,32 +276,20 @@ Flyttet fra AVVIK.md 9. desember 2026 (R-3 steg 2), med teksten nesten uendret. 
 - **Enkeltfigur betyr én figur.** Når `grouping = single`, settes `physical_count` til 1.
 - **`openPart` skriver ikke `change_record`.** «Sist åpnede del» er et minne for grensesnittet, ikke en endring av innhold.
 - **Kobling til BGG** matcher utvidelser på navn: en manuell utvidelse med samme navn som en utvidelse fra BGG får thing-id i stedet for at det lages en ny rad.
-- **Nye felt er valgfrie**, så eldre data trenger ingen migrering, og skjemaversjonen økes ikke for dem. Felt som er lagt til utover skjemaet fra november:
-  - `paint_product`: `swatch_hex`, `swatch_estimated`, `product_code`, `image_file_id`, `image_source`
-  - `game`: `website_url`, `cover_source`
-  - `ai_credential`: `base_url`, `hosted_search`
-  - `miniature_subject`: `identity`, `identity_rejected`
-  - `source.role`, `source_asset.image_kind` (konseptillustrasjon, offisielt bilde, malt eksempel eller annet), `source_link.suggested_by_task_id`
-  - `research_proposal`: `ref` (F1, F2 …, så agenten kan vise til egne utkast), `last_error` (hvorfor en godkjenning stoppet), `applied_target_id`, og `dismissed` og `closed_by` i nyttelasten
-  - `research_message.model_id` (hvilken modell som svarte)
-  - `task_scope`: `subject_focus`, `game_focus`, `paint_choice`, `image_file_ids`
-  - `paint_plan_version.summary`, `ProductRef.product_id` i planteksten
-  - `local_deviation`: `closed_as`, `closed_in_version_id`, `carried_from_id`
-  - `shopping_need`: `origin`, `created_at`, `updated_at`
-- **Testbrytere på serveren:** `PAINTREST_ALLOW_LOCAL_FETCH=1` og `PAINTREST_SEARCH_BASE_URL` brukes bare i tester mot simulerte tjenester. De skal ikke settes ved vanlig bruk.
+- **Testbrytere på serveren:** `PAINTREST_ALLOW_LOCAL_FETCH=1`, `PAINTREST_SEARCH_BASE_URL` og `PAINTREST_OEMBED_URL` (bare sammen med den første) brukes bare i tester mot simulerte tjenester. De skal ikke settes ved vanlig bruk.
 
 ### Agentens oppgaver
 
 - **Hvilke oppgaver som finnes:**
-  - Agentpanelet har én åpen oppgave per prosjekt, uten merke. «Ny oppgave» lukker den åpne og starter en ny. En åpen oppgave fra før merkene kom, blir panelets.
+  - Agentpanelet har én åpen oppgave per prosjekt, uten merke. «Ny oppgave» lukker den åpne (`closeTask`), og neste melding starter en ny. En åpen oppgave fra før merkene kom, blir panelets.
   - Bildejakt og maleplan har hver sin `research_task` per miniatyr, merket med `task_scope.subject_focus` (`{ subject_id, kind: 'images' | 'plan' }`) ([beslutningen](beslutninger/2026-11-11-egne-oppgaver-for-verkstedet.md)). En tur i panelet deler da aldri samtale med en kjøring i verkstedet, og de kan gå samtidig.
   - Kartleggingen har `task_scope.game_focus`, med resultattypene `reference_selection` og `catalog_subject`. Eldre kartleggingsoppgaver får `catalog_subject` når de kjøres igjen.
   - Research til biblioteket har `area_kind = new_knowledge`, `work_project_id = null`, `allow_new_knowledge = true` og resultattypen `technique` eller `recipe` (begge for «Fra bilde»).
   - Spillfakta (`focus.kind = 'game_info'`, høyst 10 steg) og produktbilder (`focus.kind = 'paint_image'`, høyst 8 steg) lager ingen oppgave, meldinger eller forslag. Svaret ligger i kjøringen i nettleseren til du bruker det eller lukker panelet. Sidene agenten leser der, lagres derfor ikke som kilder.
-- **Resultattypene:** Prosjektoppgaver får `catalog_subject`, `paint_plan`, `reference_selection`, `catalog_change` og `plan_revision` (`IMPLEMENTED_TYPES`). `game_identity`, `palette_entry` og `project_method` fra skjemaet brukes ikke. Når Paintrest får en ny type, legges den til på åpne prosjektoppgaver i det øyeblikket du starter en runde (`syncResultTypes`), med `change_record` og `initiated_by = user`. Agenten kan ikke gjøre det selv. Kartleggingen får ikke nye typer automatisk.
+- **Resultattypene:** Prosjektoppgaver får `catalog_subject`, `paint_plan`, `reference_selection`, `catalog_change` og `plan_revision` (`IMPLEMENTED_TYPES`). `game_identity`, `palette_entry` og `project_method` fra skjemaet brukes ikke. Når Paintrest får en ny type, legges den til på åpne prosjektoppgaver i det øyeblikket du starter en runde (`syncResultTypes`), med `change_record` og `initiated_by = user`. Agenten kan ikke gjøre det selv. Kartleggingen får bare sine egne typer (`reference_selection` og `catalog_subject`).
 - **Omfanget sjekkes i nettleseren.** Kommandolaget kjører i nettleseren, så sjekken av omfanget og godkjenningen kjører der (`src/data/research-scope.ts` og `src/data/research-commands.ts`). Serveren lagrer hele tilstanden og sjekker bare revisjonen, ikke innholdet. Den kontrollerer agentens svar (kilder og bilder) før nettleseren får dem. Når databasen kommer, flyttes sjekkene til serveren, med samme regler.
 - **Agenten endrer direkte i prosjektet, med angre.** Hva som tas i bruk med en gang og hva som venter, står i [produktspesifikasjonen](PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre). Slik er det bygget:
-  - Endringene fra en runde i agentpanelet blir ett endringssett (`agent_change_set`, skjemaversjon 4) med før- og etterbildet av hver rad. «Angre» fører alt tilbake samlet, og nektes uten å endre noe hvis en rad er endret etterpå. Forslagene ligger igjen som logg (`change_set_id`), og `change_record` skrives som før, med `undo` ved angre.
+  - Endringene fra en runde i agentpanelet blir ett endringssett (`agent_change_set`, tabellen kom i skjemaversjon 4) med før- og etterbildet av hver rad. «Angre» fører alt tilbake samlet, og nektes uten å endre noe hvis en rad er endret etterpå. Forslagene ligger igjen som logg (`change_set_id`), og `change_record` skrives som før, med `undo` ved angre.
   - Hvert forslag godkjennes i én transaksjon. En ny planversjon stopper hvis planen er endret siden forslaget ble laget. Sletting skjuler bare. Deling og sammenslåing lager nye miniatyrer og skjuler originalene.
   - `checkScope` avviser forslag utenfor arbeidsprosjektet, og `needsUser` holder igjen det som krever ditt valg (for eksempel nye malinger i katalogen).
   - Sonen «ferdig» fra [beslutningen](beslutninger/2026-11-10-agenten-endrer-direkte-med-angre.md) er ikke i bruk.
@@ -231,7 +352,7 @@ Flyttet fra AVVIK.md 9. desember 2026 (R-3 steg 2), med teksten nesten uendret. 
 
 [Biblioteket er ikke låst](beslutninger/2026-11-11-biblioteket-er-ikke-last.md). Planen bak står i [arkivet](arkiv/BIT7-KUNNSKAP.md).
 
-- **Tabellene** (skjemaversjon 5) er `technique`, `technique_step`, `technique_experience`, `recipe`, `recipe_paint` og `recipe_step`. De har ingen versjoner. Du endrer dem direkte, og `change_record` tar vare på historikken.
+- **Tabellene** (kom i skjemaversjon 5) er `technique`, `technique_step`, `technique_experience`, `recipe`, `recipe_paint` og `recipe_step`. De har ingen versjoner. Du endrer dem direkte, og `change_record` tar vare på historikken.
 - **«Godkjent» er et merke** (`status: draft | approved`), ikke en lås.
 - **En oppskrift er en fargerekke** (`recipe_paint`), og kan ha en fremgangsmåte (`recipe_step`) der hvert steg kan bruke malinger fra fargerekken og peke på en teknikk.
 - **Merkelapper er fritekst** (`tags`). **Kildegrunnlaget kan være tomt** (`evidence: null`, og `basis` på teknikkens steg), som betyr ikke vurdert.

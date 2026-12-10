@@ -2,7 +2,7 @@
  * Paintrest's data on disk, in one fixed folder (default ../data next to the project):
  *   data.json   all tables, with a revision number (written atomically)
  *   files/      images and other files, one file per id (+ .type with the media type)
- *   backups/    snapshots of data.json: at start-up and at most once a minute on change; 30 kept
+ *   backups/    snapshots of data.json: at start-up and about every 10 minutes with changes; 30 kept
  * The browser loads and saves through this; the port the web app runs on does not matter.
  * A step towards the database the schema describes (skjema §4); the API can stay the same.
  */

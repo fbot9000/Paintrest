@@ -74,7 +74,7 @@ Stegene, i denne rekkefølgen. Hvert steg pushes for seg:
 | 1 | Arkivet: kildedokumentene, VURDERING og BIT7-KUNNSKAP til `docs/arkiv/`, lenkene rettet, og de 16 valgene fra AVVIK til `testversjoner/neste.md`. **Ferdig 9. desember** |
 | 2 | AVVIK fordeles: funksjonene til BRUKERVEILEDNING og ARKITEKTUR, antakelsene om tjenestene til ARKITEKTUR, produktvalgene til produktspesifikasjonen. Så arkiveres AVVIK.md. **Ferdig 9. desember.** Funksjonene og antakelsene står i ARKITEKTUR («Reglene i koden, per område» og «Ubekreftet mot de ekte tjenestene»). Produktvalgene står i beslutningene og BRUKERVEILEDNING, og samles i produktspesifikasjonen i steg 6 |
 | 3 | Hver regel ett sted: godkjenningsmodellen, lagringen og språket. Motsigelsene i revisjonen, del 2.5, rettes, og foreldede beslutninger merkes «erstattet av …». **Ferdig 9. desember.** Godkjenningsmodellen står i produktspesifikasjonen, lagringen i ARKITEKTUR og språket i CLAUDE.md. De andre stedene viser dit. Sju beslutninger har fått en merknad i «Status» |
-| 4 | ARKITEKTUR skrives på nytt etter koden: modulkart, datamodell med skjemaversjonene, agentens oppdrag, API, lagring, og A11 og A12. En test binder den til koden |
+| 4 | ARKITEKTUR skrives på nytt etter koden: modulkart, datamodell med skjemaversjonene, agentens oppdrag, API, lagring, og A11 og A12. En test binder den til koden. **Ferdig 10. desember.** `server/architecture.test.ts` sjekker modulkartet, tabellene, skjemaversjonene, oppdragene og API-et. Reglene som kom fra AVVIK, er sjekket mot koden, og fire feil er rettet |
 | 5 | BRUKERVEILEDNING og STATUS ordnes etter de seks områdene, uten bitnumre |
 | 6 | Produktvalgene og ordlisten samles i produktspesifikasjonen. Ord som D9 ikke har avgjort, merkes «forslag» |
 
@@ -127,8 +127,8 @@ Del A av `kilder/VURDERING.md` var et forslag fra 24. november. Brukeren bekreft
 | A8 minst mulig administrasjon | Prinsipp 10 |
 | A9 gjenbruk er en grunnverdi | Prinsipp 7 |
 | A10 research på stor skjerm, maling på iPad | «To øyeblikk» |
-| A11 API-nøkkelen er kryptert | Teknisk regel. Flyttes til ARKITEKTUR (R-3) og gjelder fortsatt |
-| A12 endringer har historikk | Teknisk regel. Flyttes til ARKITEKTUR (R-3) og gjelder fortsatt |
+| A11 API-nøkkelen er kryptert | Teknisk regel. Står i ARKITEKTUR, «Tekniske regler» (10. des), og gjelder fortsatt |
+| A12 endringer har historikk | Teknisk regel. Står i ARKITEKTUR, «Tekniske regler» (10. des), og gjelder fortsatt |
 | A13 nye objekter kan være ufullstendige | Prinsipp 4 |
 
 ## Når rehabiliteringen er ferdig

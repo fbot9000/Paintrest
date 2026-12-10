@@ -46,4 +46,4 @@ Hvert tema har ett dokument. Står noe to steder, er det en feil.
 | [docs/beslutninger/](docs/beslutninger/) | Brukerens beslutninger, én fil per beslutning |
 | [docs/arkiv/](docs/arkiv/README.md) | Det opprinnelige grunnlaget (produktspesifikasjon, datamodell og databaseskjema), vurderingen av det, byggeplanen for biblioteket og AVVIK.md. Referanse, ikke målestokk |
 | [docs/BRUKERVEILEDNING.md](docs/BRUKERVEILEDNING.md) | Slik virker appen |
-| [docs/ARKITEKTUR.md](docs/ARKITEKTUR.md) | Kodestruktur, lagring og AI-nøkkel |
+| [docs/ARKITEKTUR.md](docs/ARKITEKTUR.md) | Modulkart, datamodell, agentens oppdrag, API, lagring og nøkler. En test sjekker den mot koden |

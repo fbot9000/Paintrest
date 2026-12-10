@@ -64,7 +64,7 @@ Dokumentene oppdateres i samme push som koden. Hvert tema har ett dokument:
 | Brukeren bestemmer noe | Ny fil i [beslutninger/](beslutninger/), se malen under |
 | Du har tatt et lite valg selv | Én linje i [testversjoner/neste.md](testversjoner/neste.md) |
 | Noe er antatt om en ekstern tjeneste | «Ubekreftet mot de ekte tjenestene» i [ARKITEKTUR.md](ARKITEKTUR.md) |
-| Kodestruktur, lagring eller nøkler endres | [ARKITEKTUR.md](ARKITEKTUR.md) |
+| Filer, tabeller, skjemaversjoner, oppdrag, endepunkter, lagring eller nøkler endres | [ARKITEKTUR.md](ARKITEKTUR.md). `server/architecture.test.ts` feiler til den er rettet |
 | Et produktvalg er tatt eller foreslått | [PRODUKTSPESIFIKASJON.md](PRODUKTSPESIFIKASJON.md), merket «bestemt» eller «forslag» |
 
 Står noe to steder, eller motsier et dokument koden, er dokumentet feil. Rett det.
