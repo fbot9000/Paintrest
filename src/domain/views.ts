@@ -278,8 +278,8 @@ export function paintingView(t: Tables, subject_id: Id): PaintingView | undefine
                 : null;
               return {
                 step, materials, mix, deviations: stepDevs,
-                technique: step.technique_version_id ? t.technique[step.technique_version_id] ?? null : null,
-                recipe: step.recipe_version_id ? t.recipe[step.recipe_version_id] ?? null : null,
+                technique: step.technique_id ? t.technique[step.technique_id] ?? null : null,
+                recipe: step.recipe_id ? t.recipe[step.recipe_id] ?? null : null,
                 image: stepReference(t, step.id),
               };
             });

@@ -277,7 +277,7 @@ describe('research til biblioteket (bit 7.4)', () => {
     const recipe = Object.values(store.getTables().recipe).find((r) => !r.deleted_at && Object.values(store.getTables().recipe_paint).some((x) => x.recipe_id === r.id))!;
     await cmd.setRecipeStatus(recipe.id, 'approved');
     const usedBy = Object.values(store.getTables().plan_step)[0]!;
-    store.transaction((t) => { t.plan_step[usedBy.id]!.recipe_version_id = recipe.id; });
+    store.transaction((t) => { t.plan_step[usedBy.id]!.recipe_id = recipe.id; });
     const task = await research.startRecipeRevision(recipe.id);
     const { ai, seen } = fakeAi((ctx) => {
       const cur = ctx.recipe_to_improve as { name: string; paints: { product: unknown; role: string }[] };
@@ -308,7 +308,7 @@ describe('research til biblioteket (bit 7.4)', () => {
     const steps = Object.values(t.recipe_step).filter((x) => x.recipe_id === recipe.id).sort((a, b) => a.position - b.position);
     expect(steps.map((x) => x.paint_ids)).toEqual([[rows[0]!.id], [rows.at(-1)!.id]]);
     // A plan step that uses the recipe keeps pointing to it.
-    expect(t.plan_step[usedBy.id]!.recipe_version_id).toBe(recipe.id);
+    expect(t.plan_step[usedBy.id]!.recipe_id).toBe(recipe.id);
   });
 
   it('forbedring av en oppskrift stopper hvis den er endret etter forslaget, og kan ikke startes for en slettet', async () => {

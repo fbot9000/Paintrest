@@ -4,4 +4,4 @@
  * version (server/data-store.ts). Raise it with every change of shape, with a step
  * in `migrate` and a test.
  */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;

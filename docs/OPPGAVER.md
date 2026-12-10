@@ -52,10 +52,10 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-6 Datamodellen
 
-- **Status:** pågår (10. desember 2026, Claude Code-økt på Macen)
+- **Status:** ferdig (10. desember 2026, Claude Code-økt på Macen)
 - **Avhenger av:** D4 og D13 i planen, begge besvart 10. desember. Stegene står i planen
 - **Berører:** `src/domain/types.ts`, `src/data/store.ts`, `server/data-store.ts`
-- **I dag:** migreringen legger bare til tabeller. Steg 1 og 2 er ferdige (10. desember): merket `PROTOTYPE` er fjernet, og serveren lagrer bare gjeldende skjemaversjon.
+- **I dag:** skjemaversjon 7. Merket `PROTOTYPE` er fjernet, serveren lagrer bare gjeldende skjemaversjon, og v7 er den første migreringen som endrer felt. Den er prøvd på en kopi av dataene dine.
 - **Ferdig når:** kriteriene for datamodellen i planen er oppfylt.
 
 ### R-7 Kjernen virker helt

@@ -56,11 +56,11 @@ export function writePlanVersion(t: Tables, { subject: s, payload: plan, product
       const oldStep = match.steps[ei]![si];
       const old = oldStep ? t.plan_step[oldStep] : undefined;
       // O-2: links to the library. Left out (the agent's proposals): a step found in the earlier version keeps its own.
-      const technique = st.technique_id !== undefined ? st.technique_id ?? null : old?.technique_version_id ?? null;
-      const recipe = st.recipe_id !== undefined ? st.recipe_id ?? null : old?.recipe_version_id ?? null;
+      const technique = st.technique_id !== undefined ? st.technique_id ?? null : old?.technique_id ?? null;
+      const recipe = st.recipe_id !== undefined ? st.recipe_id ?? null : old?.recipe_id ?? null;
       if (technique && !t.technique[technique]) throw new CommandError('Teknikken i steget finnes ikke i biblioteket');
       if (recipe && !t.recipe[recipe]) throw new CommandError('Oppskriften i steget finnes ikke i biblioteket');
-      t.plan_step[sid] = { id: sid, element_id: eid, position: si, instruction: st.instruction, technique_version_id: technique, recipe_version_id: recipe };
+      t.plan_step[sid] = { id: sid, element_id: eid, position: si, instruction: st.instruction, technique_id: technique, recipe_id: recipe };
       // R-7: the step's image. An image removed from the app since is left out, not refused.
       const image = st.image_asset_id !== undefined ? st.image_asset_id ?? null : oldStep ? stepImage(t, oldStep) : null;
       const asset = image ? t.source_asset[image] : undefined;

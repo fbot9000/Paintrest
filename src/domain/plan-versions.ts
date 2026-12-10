@@ -52,7 +52,7 @@ export function payloadFromVersion(t: Tables, version_id: Id): PaintPlanPayload 
       steps: elementSteps(t, e.id).map((s): PlanStepPayload => {
         const mg = Object.values(t.mix_group).find((g) => g.step_id === s.id);
         return {
-          instruction: s.instruction, from_step_id: s.id, technique_id: s.technique_version_id, recipe_id: s.recipe_version_id,
+          instruction: s.instruction, from_step_id: s.id, technique_id: s.technique_id, recipe_id: s.recipe_id,
           image_asset_id: stepImage(t, s.id),
           materials: Object.values(t.step_material).filter((m) => m.step_id === s.id).sort(byPosition)
             .map((m) => ({ product: ref(m.product_id), role: m.role, role_label: m.role_label })),
@@ -232,8 +232,8 @@ export function inheritLinks(t: Tables, prev_version_id: Id | null, p: PaintPlan
         const old = m.steps[ei]![si] ? t.plan_step[m.steps[ei]![si]!] : undefined;
         return {
           ...s,
-          technique_id: s.technique_id !== undefined ? s.technique_id : old?.technique_version_id ?? null,
-          recipe_id: s.recipe_id !== undefined ? s.recipe_id : old?.recipe_version_id ?? null,
+          technique_id: s.technique_id !== undefined ? s.technique_id : old?.technique_id ?? null,
+          recipe_id: s.recipe_id !== undefined ? s.recipe_id : old?.recipe_id ?? null,
           image_asset_id: s.image_asset_id !== undefined ? s.image_asset_id : old ? stepImage(t, old.id) : null,
         };
       }),

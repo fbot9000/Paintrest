@@ -103,7 +103,33 @@ export function migrate(s: DbState | undefined): DbState | undefined {
     // v6: the shopping list (shopping_need, shopping_need_project). New tables start empty.
     state = { ...state, schema_version: 6, tables: { ...emptyTables(), ...state.tables } };
   }
+  if (state.schema_version === 6) {
+    // v7: plan_step.technique_version_id and recipe_version_id become technique_id and recipe_id
+    // (the library has no versions), also in the undo snapshots; never used result types are dropped.
+    state = { ...state, schema_version: 7, tables: renameLibraryLinks(state.tables) };
+  }
   return state.schema_version === SCHEMA_VERSION ? state : undefined;
+}
+
+/** v7 result types that were in the old schema but never used. */
+const DROPPED_RESULT_TYPES = new Set(['game_identity', 'palette_entry', 'project_method']);
+
+/** v6 → v7: the plan step's links to the library get the names of what they point to. */
+function renameLibraryLinks(tables: Tables): Tables {
+  type OldStep = Record<string, unknown>;
+  const step = (row: unknown): unknown => {
+    if (!row || typeof row !== 'object') return row;
+    const { technique_version_id, recipe_version_id, ...rest } = row as OldStep;
+    if (technique_version_id === undefined && recipe_version_id === undefined) return row;
+    return { ...rest, technique_id: technique_version_id ?? null, recipe_id: recipe_version_id ?? null };
+  };
+  const plan_step = Object.fromEntries(Object.entries(tables.plan_step).map(([id, row]) => [id, step(row)])) as Tables['plan_step'];
+  const agent_change_set = Object.fromEntries(Object.entries(tables.agent_change_set).map(([id, set]) => [id, {
+    ...set,
+    patches: set.patches.map((p) => (p.table === 'plan_step' ? { ...p, before: step(p.before), after: step(p.after) } : p)),
+  }]));
+  const task_result_type = tables.task_result_type.filter((r) => !DROPPED_RESULT_TYPES.has(r.result_type));
+  return { ...tables, plan_step, agent_change_set, task_result_type };
 }
 
 export class Store {

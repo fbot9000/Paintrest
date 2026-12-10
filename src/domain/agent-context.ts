@@ -58,8 +58,8 @@ export function buildAgentContext(t: Tables, task_id: Id): AgentContext {
                   return { product: p ? fullName(p) : '?', role: m.role };
                 }),
                 // O-2: the technique and recipe from the library the step uses.
-                ...(st.technique_version_id && t.technique[st.technique_version_id] ? { technique: t.technique[st.technique_version_id]!.name } : {}),
-                ...(st.recipe_version_id && t.recipe[st.recipe_version_id] ? { recipe: t.recipe[st.recipe_version_id]!.name } : {}),
+                ...(st.technique_id && t.technique[st.technique_id] ? { technique: t.technique[st.technique_id]!.name } : {}),
+                ...(st.recipe_id && t.recipe[st.recipe_id] ? { recipe: t.recipe[st.recipe_id]!.name } : {}),
               })),
             })),
             // What the user changed while painting (Painting Mode). A new version lets the user choose which become part of the plan.

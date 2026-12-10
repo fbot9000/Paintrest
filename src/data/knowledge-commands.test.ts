@@ -239,7 +239,7 @@ describe('migrering til v6', () => {
     delete tables.shopping_need;
     delete tables.shopping_need_project;
     const m = migrate({ ...s, schema_version: 5, tables: tables as typeof s.tables })!;
-    expect(m.schema_version).toBe(6);
+    expect(m.schema_version).toBe(SCHEMA_VERSION);
     expect(m.tables.shopping_need).toEqual({});
     expect(m.tables.shopping_need_project).toEqual([]);
     expect(m.tables.paint_product).toEqual(s.tables.paint_product);

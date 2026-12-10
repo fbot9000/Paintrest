@@ -264,10 +264,10 @@ export interface PlanStep {
   element_id: Id;
   position: number;
   instruction: string;
-  /** Points to technique.id: the library has no versions. */
-  technique_version_id: Id | null;
-  /** Points to recipe.id: the library has no versions. */
-  recipe_version_id: Id | null;
+  /** The library technique this step uses (technique.id). Named technique_version_id before schema v7. */
+  technique_id: Id | null;
+  /** The library recipe this step uses (recipe.id). Named recipe_version_id before schema v7. */
+  recipe_id: Id | null;
 }
 
 export type MaterialRole =
@@ -610,8 +610,9 @@ export interface AgentChangeSet {
 
 export type AreaKind = 'new_project' | 'new_knowledge' | 'revision_only';
 
+/** What a research task may give. `game_identity`, `palette_entry` and `project_method` from the old schema were never used and went in v7. */
 export type ResultType =
-  | 'game_identity' | 'catalog_subject' | 'palette_entry' | 'project_method'
+  | 'catalog_subject'
   | 'reference_selection' | 'paint_plan' | 'recipe' | 'technique' | 'plan_revision'
   /** Changes to existing miniatures in the work project (update, split, merge, delete). */
   | 'catalog_change';

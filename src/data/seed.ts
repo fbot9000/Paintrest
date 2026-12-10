@@ -165,7 +165,7 @@ export async function buildSampleData(persistence: Persistence, opts: { exampleP
       t.plan_element[eid] = { id: eid, plan_version_id: pv, kind: el.kind, position: ei, name: el.name };
       el.steps.forEach((st, si) => {
         const sid = newId();
-        t.plan_step[sid] = { id: sid, element_id: eid, position: si, instruction: st.text, technique_version_id: null, recipe_version_id: null };
+        t.plan_step[sid] = { id: sid, element_id: eid, position: si, instruction: st.text, technique_id: null, recipe_id: null };
         if (!withPaints) return;
         st.materials?.forEach(([key, role, label], mi) => {
           const mid = newId();

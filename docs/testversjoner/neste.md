@@ -76,6 +76,7 @@ De 16 avsnittene merket «Antatt av agenten» som du ikke har godtatt før, flyt
 
 - Serveren nekter også en eldre skjemaversjon, ikke bare en nyere. Den kommer bare fra en fane som kjører gammel kode, og den skal lastes inn på nytt.
 - Svaret er 422. Appen prøver ikke igjen, men viser serverens melding og ber deg laste inn på nytt, som ved en konflikt.
+- Skjemaversjon 7 (R-6 steg 3): feltene heter `technique_id` og `recipe_id`. Dataene dine går over til versjon 7 første gang appen lagrer noe etter oppdateringen, ikke når den bare åpnes.
 - Data appen ikke kjenner, gir skjermen «Paintrest kjenner ikke disse dataene» med knappen «Last inn på nytt». Det gjelder også data i nettleseren når serveren ikke kjører.
 
 **Tre små valg inne i eldre avsnitt**

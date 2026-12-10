@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 10. desember 2026, etter R-6 steg 2 (serveren sjekker skjemaversjonen).
+**Sist oppdatert:** 10. desember 2026, etter R-6 (datamodellen, skjemaversjon 7).
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 
@@ -10,7 +10,7 @@ Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste s
 
 | Sjekk | Resultat |
 |---|---|
-| `npm test` | 290 tester i 26 filer går gjennom. To av filene sjekker koden mot seg selv: lagene, og at ARKITEKTUR stemmer med koden (også at ingen kode er merket `PROTOTYPE`) |
+| `npm test` | 294 tester i 27 filer går gjennom. To av filene sjekker koden mot seg selv: lagene, og at ARKITEKTUR stemmer med koden (også at ingen kode er merket `PROTOTYPE`) |
 | `npm run build` | Typesjekk og bygg går gjennom. Hovedfila er 387 kB (116 kB gzip), og sidene lastes når de åpnes |
 | Ekte tjenester | **Ikke testet.** UiB, Brave, Tavily, YouTube, Kickstarter, Gamefound og Naver er bare testet mot etterligninger, fordi skymiljøet stenger dem ute. Se «Ubekreftet mot de ekte tjenestene» i [ARKITEKTUR](ARKITEKTUR.md#ubekreftet-mot-de-ekte-tjenestene) |
 | BoardGameGeek | Simulert. Navn og id-er er oppdiktet |
@@ -27,7 +27,7 @@ Slik virker funksjonene: [BRUKERVEILEDNING.md](BRUKERVEILEDNING.md). Hva som ska
 | Malinger | Samlingen med søk og filtre, en og en eller importert fra en liste, rediger, skjul og slett for godt, fjern eksempelmalingene. Produktbilder og malekjeder med AI. Handlelisten fra de maleklare planene og det du legger til selv, med prioritet, filter per prosjekt og «Kjøpt» | – |
 | Bibliotek | Teknikker og oppskrifter, søk og merkelapper, teknikken som artikkel, verkstedguiden for iPad, og erfaring, også knyttet til en miniatyr. Research med agenten, og forbedring av teknikker og oppskrifter | «Bruk i prosjekt» fra biblioteket. Teknikken og oppskriften velges fra steget i maleplanen |
 | Agenten | Agentkolonnen (Jobber nå, Venter på deg, Samtale) i prosjektet og i verkstedet, med endringer som kan angres. Bildejakt i tre faser, kartlegging av spillet, maleplan og «Planen virker ikke», spillfakta, produktbilder, research til biblioteket og AI-import av malinger. «Fordel bilder» og kildelisten i verkstedet. Av til du slår den på | En egen side for kildene. En felles bildeinnboks er bestemt og kommer etter rehabiliteringen |
-| Plattform | Paintrest-serveren og datamappen ved siden av prosjektet, med revisjon og sikkerhetskopier. Uten server lagres dataene i nettleseren (IndexedDB). Nøklene er kryptert på serveren. Se [ARKITEKTUR.md](ARKITEKTUR.md) | Ekte database. Innlogging |
+| Plattform | Paintrest-serveren og datamappen ved siden av prosjektet, med revisjon og sikkerhetskopier. Serveren lagrer bare gjeldende skjemaversjon (7). Uten server lagres dataene i nettleseren (IndexedDB). Nøklene er kryptert på serveren. Se [ARKITEKTUR.md](ARKITEKTUR.md) | Ingenting: Paintrest er en lokal app uten database og innlogging ([D4](beslutninger/2026-12-10-paintrest-er-en-lokal-app.md)) |
 
 ## Kjente risikoer
 

@@ -35,7 +35,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  ├── R-3  Dokumentene: ett sted for hver ting            ferdig 10. des
  ├── R-4  Arbeidsprosessen                               venter på D6
  ├── R-5  Kodegrensene                                   ferdig 6. des
- └── R-6  Datamodellen                                   klar (D4 og D13 besvart 10. des)
+ └── R-6  Datamodellen                                   ferdig 10. des
 ```
 
 R-3, R-5 og R-6 skal være ferdige før R-8. R-7 bygger på det R-2 og R-5 har ryddet.
@@ -98,7 +98,7 @@ Revisjonen, del 4.5, med svarene på D4 og D13 (10. desember). Stegene pushes hv
 |---|---|
 | 1 | Forsøksfeltene blir faste: merket `PROTOTYPE` fjernes, og kommentarene sier hva feltet er. En test nekter nye `PROTOTYPE`-merker. Kommentarene om PostgreSQL rettes. Ingen data endres. **Ferdig 10. desember.** Testen står i `server/architecture.test.ts`. ARKITEKTUR sier nå at hver ny endring av formen øker skjemaversjonen |
 | 2 | Serveren nekter å lagre en skjemaversjon den ikke kjenner, med en test. **Ferdig 10. desember.** `SCHEMA_VERSION` står i `shared/schema.ts`, og serveren lagrer bare den versjonen. Appen lager heller ikke lenger eksempeldata over data den ikke kjenner. Prøvd i nettleseren med en testmappe |
-| 3 | Restene etter databasen: `technique_version_id` og `recipe_version_id` får navn etter det de peker på, og resultattypene som aldri er brukt, fjernes. Skjemaversjon 7, med migrering og test. Migreringen prøves på en kopi av dataene på Macen (jeg spør før jeg tar kopien) |
+| 3 | Restene etter databasen: `technique_version_id` og `recipe_version_id` får navn etter det de peker på, og resultattypene som aldri er brukt, fjernes. Skjemaversjon 7, med migrering og test. Migreringen prøves på en kopi av dataene på Macen (jeg spør før jeg tar kopien). **Ferdig 10. desember.** Prøvd på en kopi av `data.json` (43 plansteg): stegene fikk de nye navnene, alle andre tabeller var like, og appen viste prosjektene og maleplanene og lagret kopien som versjon 7. Ingen av de fjernede resultattypene fantes i dataene |
 
 ## Avklaringer
 

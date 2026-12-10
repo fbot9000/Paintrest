@@ -334,7 +334,7 @@ describe('teknikk eller oppskrift i et plansteg (O-2)', () => {
     hud.steps[0]!.recipe_id = recipe.id;
     await cmd.savePlanVersion(merlin.id, { base_version_id: v1, payload, baked_deviation_ids: [] });
     const step = paintingView(store.getTables(), merlin.id)!.elements.find((e) => e.element.name === 'Hud')!.steps[0]!;
-    expect(step.step).toMatchObject({ technique_version_id: technique.id, recipe_version_id: recipe.id });
+    expect(step.step).toMatchObject({ technique_id: technique.id, recipe_id: recipe.id });
     expect(step.technique?.name).toBe(technique.name);
 
     // The agent does not state links: a step with the same text keeps them, a rewritten one does not.
@@ -347,8 +347,8 @@ describe('teknikk eller oppskrift i et plansteg (O-2)', () => {
     if (!w.ok) throw new Error(w.reason);
     await research.approveProposal(w.id);
     const steps = paintingView(store.getTables(), merlin.id)!.elements[0]!.steps;
-    expect(steps[0]!.step.technique_version_id).toBe(technique.id);
-    expect(steps[1]!.step.technique_version_id).toBeNull();
+    expect(steps[0]!.step.technique_id).toBe(technique.id);
+    expect(steps[1]!.step.technique_id).toBeNull();
 
     const v3 = store.getTables().miniature_subject[merlin.id]!.current_plan_version_id!;
     const bad = payloadFromVersion(store.getTables(), v3);
