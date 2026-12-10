@@ -35,7 +35,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  ├── R-3  Dokumentene: ett sted for hver ting            ferdig 10. des
  ├── R-4  Arbeidsprosessen                               venter på D6
  ├── R-5  Kodegrensene                                   ferdig 6. des
- └── R-6  Datamodellen                                   venter på D4 og D13
+ └── R-6  Datamodellen                                   klar (D4 og D13 besvart 10. des)
 ```
 
 R-3, R-5 og R-6 skal være ferdige før R-8. R-7 bygger på det R-2 og R-5 har ryddet.
@@ -90,16 +90,26 @@ Revisjonen, del 4.3–4.5. Ingen steg endrer det brukeren ser. Der testene mangl
 | 4 | Lagdelingen, en test som sjekker importene, og felles komponenter og CSS. **Ferdig 6. desember:** `server/layers.test.ts`, lagene i ARKITEKTUR.md, og Chip, SearchBox og CSS-en for filtre og søk i `src/ui/`. To kriterier for koden er ikke oppfylt: seks filer er over 600 linjer, og et nytt oppdrag krever fem filer |
 | 5 | De to kriteriene for koden som står igjen etter steg 4. Løkka og instruksene på serveren får ingen kode for enkeltoppdrag: hvert oppdrag sier selv hvilke instrukser det har, hvor mange steg det får, hva som sjekkes og hvordan svaret avsluttes. Målet er at et nytt oppdrag krever endringer i høyst tre filer. Deretter deles de seks filene over 600 linjer etter område, uten at koden endres: `research-commands.ts`, `domain/agent.ts`, `local-commands.ts`, `domain/paints.ts`, `PaintingMode.tsx` og `AgentPanel.tsx`. Oppdragene og filene pushes hver for seg. Lagt til 6. desember etter avtale med deg. **Ferdig 6. desember:** løkka kjenner ingen oppdrag, og et nytt oppdrag krever tre filer for agenten (se ARKITEKTUR.md). De seks filene er delt etter område, og ingen fil i `src/` eller `server/` er over 600 linjer, utenom `types.ts` og testene |
 
+### R-6 Datamodellen
+
+Revisjonen, del 4.5, med svarene på D4 og D13 (10. desember). Stegene pushes hver for seg:
+
+| Steg | Innhold |
+|---|---|
+| 1 | Forsøksfeltene blir faste: merket `PROTOTYPE` fjernes, og kommentarene sier hva feltet er. En test nekter nye `PROTOTYPE`-merker. Kommentarene om PostgreSQL rettes. Ingen data endres |
+| 2 | Serveren nekter å lagre en skjemaversjon den ikke kjenner, med en test |
+| 3 | Restene etter databasen: `technique_version_id` og `recipe_version_id` får navn etter det de peker på, og resultattypene som aldri er brukt, fjernes. Skjemaversjon 7, med migrering og test. Migreringen prøves på en kopi av dataene på Macen (jeg spør før jeg tar kopien) |
+
 ## Avklaringer
 
-D1–D14 står i revisjonen, del 7. Status 6. desember:
+D1–D14 står i revisjonen, del 7. Status 10. desember:
 
 | | Spørsmål | Status |
 |---|---|---|
 | D1 | Prinsippene | **Besvart:** [PRINSIPPER.md](../PRINSIPPER.md) |
 | D2 | Hvor sentral er agenten? | **Besvart:** grensesnittet først, og agenten hjelper (prinsipp 9) |
 | D3 | Godkjenningsmodellen, per område | Delvis: prinsipp 9 gir rammen, og for planer er «maleklar» det du merker selv ([6. des](../beslutninger/2026-12-06-kjerneflyten-maleklar-og-malepulten.md)). Det som er bestemt, står samlet i [produktspesifikasjonen](../PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre). Resten er åpent |
-| D4 | Er PostgreSQL, flere brukere eller flere enheter et mål? | Åpen |
+| D4 | Er PostgreSQL, flere brukere eller flere enheter et mål? | **Besvart 10. des:** nei. Paintrest er en lokal app for én bruker, med Mac og iPad på samme nett ([beslutningen](../beslutninger/2026-12-10-paintrest-er-en-lokal-app.md)) |
 | D5 | Arkivere kildedokumentene og avslutte AVVIK? | **Besvart 9. des:** ja, og O-11 strykes. Agentenes små valg føres i `testversjoner/neste.md` ([beslutningen](../beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)) |
 | D6 | Arbeidsprosessen | Åpen. Til den er avgjort: én agent om gangen, som i OPPGAVER |
 | D7 | Uferdige funksjoner (O-3, O-4, «Maleklar» og andre) | Åpen. «Maleklar» har nå en betydning: prinsipp 5 |
@@ -108,7 +118,7 @@ D1–D14 står i revisjonen, del 7. Status 6. desember:
 | D10 | Testversjon 1: de 15 agentvalgene | Åpen |
 | D11 | Bildejakten | Delvis: en felles bildeinnboks kommer etter R-7, og agentens funn kan havne der ([6. des](../beslutninger/2026-12-06-bildene-agentlaget-og-biblioteket.md)). Resten er åpent |
 | D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |
-| D13 | Forsøkene i datamodellen (`PROTOTYPE`) | Åpen |
+| D13 | Forsøkene i datamodellen (`PROTOTYPE`) | **Besvart 10. des:** alle blir faste ([beslutningen](../beslutninger/2026-12-10-forsoksfeltene-blir-faste.md)) |
 | D14 | Hvor verifiseringen skjer | Delvis: R-7 er prøvd på Macen med en kopi av dataene (6. des). En ekte iPad prøves i R-8 |
 
 ## Fra del A av VURDERING til prinsippene

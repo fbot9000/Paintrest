@@ -120,7 +120,8 @@ Dette er godkjenningsmodellen. Den står bare her. Brukerveiledningen sier hvord
 |---|---|---|
 | Bestemt | Toppen viser bare «Lagret» eller en feilmelding. Stien til datamappen står i innstillingene | 6. des |
 | Bestemt | Paintrest er en webapp i nettleseren ([beslutningen](beslutninger/2026-11-09-klient-react-og-typescript.md)) | 9. nov |
-| Bestemt | Dataene ligger i én fast mappe på maskinen, `data` ved siden av koden og utenfor git, så du ser de samme dataene uansett nettleser ([fast mappe](beslutninger/2026-11-10-fast-datamappe.md), [samlemappen](beslutninger/2026-12-05-samlemappe-for-kode-og-data.md)). Hvilken database som kommer etter, er D4 i planen | 10. nov og 5. des |
+| Bestemt | Paintrest er en lokal app for én bruker: serveren og dataene er på Macen, og iPad-en bruker appen over samme nett. PostgreSQL, flere brukere og bruk utenfor hjemmenettet er ikke mål ([beslutningen](beslutninger/2026-12-10-paintrest-er-en-lokal-app.md)) | 10. des |
+| Bestemt | Dataene ligger i én fast mappe på maskinen, `data` ved siden av koden og utenfor git, så du ser de samme dataene uansett nettleser ([fast mappe](beslutninger/2026-11-10-fast-datamappe.md), [samlemappen](beslutninger/2026-12-05-samlemappe-for-kode-og-data.md)). Det kommer ingen database etter ([D4](beslutninger/2026-12-10-paintrest-er-en-lokal-app.md)) | 10. nov og 5. des |
 
 ## Prioritert ned
 

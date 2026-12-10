@@ -53,7 +53,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 ### R-6 Datamodellen
 
 - **Status:** ledig
-- **Avhenger av:** D4 og D13 i planen
+- **Avhenger av:** D4 og D13 i planen, begge besvart 10. desember. Stegene står i planen
 - **Berører:** `src/domain/types.ts`, `src/data/store.ts`, `server/data-store.ts`
 - **I dag:** migreringen legger bare til tabeller, og 35 felt er merket `PROTOTYPE`.
 - **Ferdig når:** kriteriene for datamodellen i planen er oppfylt.

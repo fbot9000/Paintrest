@@ -1,7 +1,7 @@
 # Koden og dataene ligger i én samlemappe, ~/Skunkworks/Paintrest
 
 - **Dato:** 5. desember 2026
-- **Status:** gjelder til en ekte database er valgt
+- **Status:** gjelder. Det kommer ingen database ([Paintrest er en lokal app](2026-12-10-paintrest-er-en-lokal-app.md), 10. des)
 
 ## Beslutning
 

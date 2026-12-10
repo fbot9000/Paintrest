@@ -124,7 +124,7 @@ De fleste sidene lastes først når de åpnes (`route.lazy` i `src/app/App.tsx`)
 
 ## Datamodellen
 
-Alle tabellene står i `Tables` i `src/domain/types.ts`. Navnene følger skjemaet fra november (snake_case), så de kan flyttes til en ekte database rad for rad. Hele tilstanden er ett objekt med `schema_version` og tabellene.
+Alle tabellene står i `Tables` i `src/domain/types.ts`. Navnene følger skjemaet fra november (snake_case). Det kommer ingen database ([D4](beslutninger/2026-12-10-paintrest-er-en-lokal-app.md)), men navnene beholdes. Hele tilstanden er ett objekt med `schema_version` og tabellene.
 
 | Område | Tabeller |
 |---|---|
@@ -166,7 +166,7 @@ Alle tabellene står i `Tables` i `src/domain/types.ts`. Navnene følger skjemae
 - `shopping_need`: `origin`, `created_at`, `updated_at`
 - `ai_credential` (på serveren, ikke i `Tables`): `base_url`, `hosted_search`
 
-Felt og tabeller som er forsøk, er merket `PROTOTYPE` i `types.ts`. Om de skal beholdes, er D13 i [planen](rehabilitering/PLAN.md).
+Felt og tabeller som var forsøk, er merket `PROTOTYPE` i `types.ts`. Alle blir faste ([D13](beslutninger/2026-12-10-forsoksfeltene-blir-faste.md)), og merket fjernes i R-6.
 
 ## Tekniske regler
 
@@ -253,7 +253,7 @@ Paintrest-serveren eier dataene. De ligger i en fast mappe på maskinen, ikke i 
     master.key, ai_credential.json, search_credential.json   krypterte nøkler
 ```
 
-- **Datamappen er et filbasert mellomsteg** før en ekte database. Hele tilstanden lagres hver gang. Tabellene og radformatet følger skjemaet fra november, så overgangen til SQLite eller PostgreSQL blir en flytting av rader, ikke en ny modell. Valget av database og tilgang fra iPad utenfor maskinen er ikke tatt. Skjemaets `content_revision` per rad er uendret, og samtidighet styres med revisjonen av hele fila.
+- **Datamappen er løsningen**, ikke et mellomsteg før en database ([D4](beslutninger/2026-12-10-paintrest-er-en-lokal-app.md)). Hele tilstanden lagres hver gang. iPad-en bruker appen over samme nett (`npm run dev -- --host`, se README). Skjemaets `content_revision` per rad er uendret, og samtidighet styres med revisjonen av hele fila.
 - Serveren bruker mappen `data` ved siden av prosjektmappen. Flyttes samlemappen, følger dataene med ([beslutningen](beslutninger/2026-12-05-samlemappe-for-kode-og-data.md)).
 - En annen mappe velges med `PAINTREST_DATA_DIR=/annen/mappe npm run dev`.
 - Serveren nekter å starte hvis datamappen ligger i prosjektmappen, slik at nøklene og dataene ikke havner i git ([beslutningen](beslutninger/2026-12-05-datamappen-utenfor-prosjektet.md)).
@@ -287,7 +287,7 @@ Flyttet fra AVVIK.md 9. desember 2026 (R-3 steg 2), og sjekket mot koden 10. des
   - Research til biblioteket har `area_kind = new_knowledge`, `work_project_id = null`, `allow_new_knowledge = true` og resultattypen `technique` eller `recipe` (begge for «Fra bilde»).
   - Spillfakta (`focus.kind = 'game_info'`, høyst 10 steg) og produktbilder (`focus.kind = 'paint_image'`, høyst 8 steg) lager ingen oppgave, meldinger eller forslag. Svaret ligger i kjøringen i nettleseren til du bruker det eller lukker panelet. Sidene agenten leser der, lagres derfor ikke som kilder.
 - **Resultattypene:** Prosjektoppgaver får `catalog_subject`, `paint_plan`, `reference_selection`, `catalog_change` og `plan_revision` (`IMPLEMENTED_TYPES`). `game_identity`, `palette_entry` og `project_method` fra skjemaet brukes ikke. Når Paintrest får en ny type, legges den til på åpne prosjektoppgaver i det øyeblikket du starter en runde (`syncResultTypes`), med `change_record` og `initiated_by = user`. Agenten kan ikke gjøre det selv. Kartleggingen får bare sine egne typer (`reference_selection` og `catalog_subject`).
-- **Omfanget sjekkes i nettleseren.** Kommandolaget kjører i nettleseren, så sjekken av omfanget og godkjenningen kjører der (`src/data/research-scope.ts` og `src/data/research-commands.ts`). Serveren lagrer hele tilstanden og sjekker bare revisjonen, ikke innholdet. Den kontrollerer agentens svar (kilder og bilder) før nettleseren får dem. Når databasen kommer, flyttes sjekkene til serveren, med samme regler.
+- **Omfanget sjekkes i nettleseren.** Kommandolaget kjører i nettleseren, så sjekken av omfanget og godkjenningen kjører der (`src/data/research-scope.ts` og `src/data/research-commands.ts`). Serveren lagrer hele tilstanden og sjekker bare revisjonen, ikke innholdet. Den kontrollerer agentens svar (kilder og bilder) før nettleseren får dem. Sjekkene blir der: det var bare planlagt å flytte dem når en database kom ([D4](beslutninger/2026-12-10-paintrest-er-en-lokal-app.md)).
 - **Agenten endrer direkte i prosjektet, med angre.** Hva som tas i bruk med en gang og hva som venter, står i [produktspesifikasjonen](PRODUKTSPESIFIKASJON.md#hva-agenten-kan-gjøre-uten-å-spørre). Slik er det bygget:
   - Endringene fra en runde i agentpanelet blir ett endringssett (`agent_change_set`, tabellen kom i skjemaversjon 4) med før- og etterbildet av hver rad. «Angre» fører alt tilbake samlet, og nektes uten å endre noe hvis en rad er endret etterpå. Forslagene ligger igjen som logg (`change_set_id`), og `change_record` skrives som før, med `undo` ved angre.
   - Hvert forslag godkjennes i én transaksjon. En ny planversjon stopper hvis planen er endret siden forslaget ble laget. Sletting skjuler bare. Deling og sammenslåing lager nye miniatyrer og skjuler originalene.
