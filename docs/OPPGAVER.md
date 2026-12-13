@@ -89,7 +89,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-9 Spillsiden og figursiden i det nye utseendet
 
-- **Status:** ledig
+- **Status:** pågår (økta «Nytt grensesnitt for Paintrest», 13. des)
 - **Avhenger av:** R-7. D15 avgjør hvordan kategoriene foreslås, men steg 1 kan starte med kategoriene som står i dataene
 - **Berører:** `src/features/projects/`, `src/features/game/`, `src/features/miniatures/`, `src/features/workspace/`, `src/features/images/`, `src/ui/`, ruten for prosjektet og figuren i `src/app/App.tsx`
 - **I dag:** spillsiden, miniatyrgalleriet og verkstedet (fanene Bilder, Maleplan og Palett) er ryddige, men ser ut som skjemaer og kort. Brukeren godkjente et nytt utseende 13. desember ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md), skissene 4b og 4c i lerretet som beslutningen lenker til).
