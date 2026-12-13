@@ -1,17 +1,22 @@
 /**
- * Miniatyrverkstedet: one page per miniature, using the whole screen.
- * Left: the miniature's pictures. Middle: Bilder · Maleplan · Palett.
- * Right: the agent column, the same as in the project (O-17): what the agent is doing, what waits
- * for you, and the conversation. The sources for the game are on the Bilder tab.
+ * The figure page (R-9, beslutning 13. desember 2026, skisse 4c): one page per miniature, in the
+ * style of the game page. On top the pictures and the figure: name, pieces, «Maleklar», «Til
+ * malepulten» and the paints of the plan as blobs. Below, the plan as part cards, the palette, and
+ * finding more pictures with the sources for the game. The tabs Bilder, Maleplan and Palett are gone;
+ * their addresses lead to their part of the page.
+ * Right: the agent column, the same as in the project (O-17), when the agent layer is on.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useCommand, useView } from '../../app/context';
 import { useRuns } from '../../agent/runs';
 import { knownSources } from '../../domain/agent-context';
 import type { Id, Tables } from '../../domain/types';
-import { attachedExpansions, linkedSources, liveSubjects, subjectReferences, suggestedSources } from '../../domain/views';
-import { Button, ErrorNote, FileImage } from '../../ui/components';
+import { STATION_LABEL, attachedExpansions, isPlanReady, linkedSources, liveSubjects, piecesOf, stationOf, subjectReferences, suggestedSources } from '../../domain/views';
+import { figurePaints } from '../../domain/shelves';
+import { PieceRow } from '../../ui/Pieces';
+import type { ChosenPart } from './PartCards';
+import { Button, ErrorNote, FileImage, useFileUrl } from '../../ui/components';
 import { AgentPanel, AgentPanelProvider, useAgentPanel } from '../../agent/ui/AgentPanel';
 import { useAgentLayer } from '../../agent/ui/agentLayer';
 import { useImageDrop } from '../../app/dragImages';
@@ -25,6 +30,7 @@ import { PlanTab } from './PlanTab';
 import { closeMenu } from './PlanDoc';
 import './plan.css';
 import './workspace.css';
+import './figure.css';
 
 export type Tab = 'bilder' | 'maleplan' | 'palett';
 
@@ -49,33 +55,34 @@ function view(t: Tables, project_id: Id, subject_id: Id) {
     likely: new Set(suggestedSources(t, s.id).map((x) => x.url!)),
     queue: reviewQueue(t, project_id),
     order: siblings.map((x) => x.id),
+    station: stationOf(t, s),
+    pieces: piecesOf(t, s),
+    paints: figurePaints(t, s),
   };
 }
 
-const COLLAPSE_KEY = 'paintrest.ws.refsCollapsed';
 /** Tagged first, then the survey's suggestions, then the rest. */
 const TAG_ORDER = { on: 0, likely: 1, off: 2 } as const;
 const ROLE_LABEL = { official: 'Offisiell', painted: 'Malt', guide: 'Guide', other: '' } as const;
-function readCollapsed(): boolean {
-  try { return localStorage.getItem(COLLAPSE_KEY) === '1'; } catch { return false; }
-}
 
 export function Workspace() {
   return <AgentPanelProvider><WorkspacePage /></AgentPanelProvider>;
 }
 
+const SECTION: Record<Tab, string> = { bilder: 'bilder', maleplan: 'planen', palett: 'paletten' };
+
 function WorkspacePage() {
   const { projectId = '', subjectId = '', tab: tabParam } = useParams();
   const { open: agentOpen } = useAgentPanel();
   const agentLayer = useAgentLayer();
-  const tab: Tab = tabParam === 'maleplan' || tabParam === 'palett' ? tabParam : 'bilder';
+  const tab: Tab | null = tabParam === 'maleplan' || tabParam === 'palett' || tabParam === 'bilder' ? tabParam : null;
   const data = useView((t) => view(t, projectId, subjectId), [projectId, subjectId]);
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const reviewing = params.has('gjennomgang');
   const app = useApp();
   const { run, error, clearError } = useCommand();
-  // O-17: a found picture dragged from «Venter på deg» onto the workspace goes on this miniature.
+  // O-17: a found picture dragged from «Venter på deg» onto the page goes on this miniature.
   const drop = useImageDrop(app, projectId, () => data?.s.name ?? 'miniatyren');
   const imagesRun = useRuns((r) => r.get(subjectId, 'images'));
   const planRun = useRuns((r) => r.get(subjectId, 'plan'));
@@ -83,20 +90,23 @@ function WorkspacePage() {
   // pictures: the illustration and up to three more, also when new pictures are saved.
   const [chosenRefs, setChosenRefs] = useState<Set<Id> | null>(null);
   const [viewing, setViewing] = useState<Id | null>(null);
+  const [part, setPart] = useState<ChosenPart | null>(null);
   const [zoom, setZoom] = useState(false);
   const [browseUrl, setBrowseUrl] = useState<string | null>(null);
-  const [collapsed, setCollapsedState] = useState(readCollapsed);
-  const setCollapsed = (v: boolean) => {
-    setCollapsedState(v);
-    try { localStorage.setItem(COLLAPSE_KEY, v ? '1' : '0'); } catch { /* only a convenience */ }
-  };
 
-  useEffect(() => { setChosenRefs(null); setViewing(null); setBrowseUrl(null); }, [subjectId]);
+  useEffect(() => { setChosenRefs(null); setViewing(null); setBrowseUrl(null); setPart(null); }, [subjectId]);
+  // The old tab addresses (…/bilder, …/maleplan, …/palett) lead to their part of the page.
+  useEffect(() => {
+    if (!tab || reviewing) { window.scrollTo(0, 0); return; }
+    const id = window.setTimeout(() => document.getElementById(SECTION[tab])?.scrollIntoView({ block: 'start' }), 50);
+    return () => window.clearTimeout(id);
+  }, [tab, subjectId, reviewing]);
   const planRefs = useMemo(() => chosenRefs
     ?? new Set([...(data?.refs ?? [])].sort((a, b) => Number(b.cover) - Number(a.cover)).slice(0, 4).map((r) => r.asset.id)), [chosenRefs, data]);
   const setPlanRefs = (fn: (cur: Set<Id>) => Set<Id>) => setChosenRefs(fn(planRefs));
 
   const current = useMemo(() => data?.refs.find((r) => r.asset.id === viewing) ?? data?.refs.find((r) => r.cover) ?? data?.refs[0], [data, viewing]);
+  const coverUrl = useFileUrl(data?.refs.find((r) => r.cover)?.file_id ?? data?.refs[0]?.file_id ?? null);
 
   if (!data) {
     return <main className="page"><h1>Fant ikke miniatyren</h1><Link to={`/p/${projectId}/spill`}>Til spillet</Link></main>;
@@ -104,157 +114,196 @@ function WorkspacePage() {
   const { s } = data;
   const base = `/p/${projectId}/m`;
   // In a walkthrough the walkthrough follows along, also with the header's previous and next.
-  const to = (id: Id, t: Tab = tab) => `${base}/${id}/${t}${reviewing ? '?gjennomgang=1' : ''}`;
+  const to = (id: Id) => `${base}/${id}${reviewing ? '/bilder?gjennomgang=1' : ''}`;
   const review = reviewing ? reviewPosition(data.queue, data.order, s.id) : null;
+  // A chosen part with a picture shows its picture; otherwise the picture you chose.
+  const big = part?.image ? { file_id: part.image.file_id, label: `${part.name}: ${part.image.label}` } : current ? { file_id: current.file_id, label: current.label } : null;
+  const ready = isPlanReady(s);
+  const done = Math.min(s.finished_count, s.physical_count);
+  const lit = (name: string) => !part || part.paints.has(name);
+
+  const images = (
+    <section id="bilder" className="fp-section" aria-label="Finn flere bilder">
+      <h2 className="fp-h2">{reviewing ? 'Bildeforslag' : 'Finn flere bilder'}</h2>
+      <ImagesTab subject={s} game={data.game} run={imagesRun} browseUrl={browseUrl} setBrowseUrl={setBrowseUrl} referenceFileId={data.refs.find((r) => r.cover)?.file_id ?? data.refs[0]?.file_id ?? null} hasRefs={data.refs.length > 0}
+        review={review ? { next: review.next ? () => navigate(`${base}/${review.next!.subject_id}/bilder?gjennomgang=1`) : () => navigate(`/p/${projectId}/miniatyrer`), nextName: review.next?.name ?? null } : null} />
+      {data.sources.length > 0 && (
+        <section className="ws-sources" aria-label="Kilder for spillet">
+          <h3 className="eyebrow">Kilder for spillet ({data.sources.length})</h3>
+          <ul>
+            {[...data.sources].sort((a, b) => TAG_ORDER[tagState(data, a.source.url!)] - TAG_ORDER[tagState(data, b.source.url!)]).map((k) => (
+              <li key={k.source.id} className={`${browseUrl === k.source.url ? 'on' : ''} ${data.tagged.has(k.source.url!) ? 'tagged' : data.likely.has(k.source.url!) ? 'likely' : ''}`}>
+                <button type="button" onClick={() => { setBrowseUrl(k.source.url); document.getElementById('bilder')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                  title={[k.source.creator, k.source.language && languageName(k.source.language), k.status === 'kept' ? `lagret, ${k.asset_count} bilder` : 'funnet av agenten', k.summary].filter(Boolean).join(' · ')}>
+                  <span className="ws-src-head">
+                    <strong>{k.source.title}</strong>
+                    {k.source.role && k.source.role !== 'other' && <span className="ws-src-role">{ROLE_LABEL[k.source.role]}</span>}
+                  </span>
+                </button>
+                <span className="ws-src-actions">
+                  <TagButton state={tagState(data, k.source.url!)} onToggle={(on) => run(() => tagPage(app, s.id, { url: k.source.url!, title: k.source.title }, on))} />
+                  <a className="small" href={k.source.url!} target="_blank" rel="noreferrer" aria-label="Åpne siden">↗</a>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </section>
+  );
 
   return (
-    <div className="ws">
-      <header className="ws-head">
-        <Link to={`/p/${projectId}/spill?figur=${subjectId}`} className="ws-back">← Spillet</Link>
-        <div className="ws-title">
-          <span className="eyebrow" title={data.position}>{data.game}{data.expansion !== 'Grunnspill' ? ` · ${data.expansion}` : ''}</span>
-          <h1>{s.name}{s.grouping === 'group' && <span className="ws-count"> ×{s.physical_count}</span>}</h1>
-        </div>
-        <nav className="ws-tabs" aria-label="Arbeid med miniatyren">
-          <NavLink to={to(s.id, 'bilder')} className={tab === 'bilder' ? 'active' : ''}>Bilder {imagesRun?.status === 'running' && <span className="ws-dot" aria-label="agenten jobber" />}</NavLink>
-          <NavLink to={`${base}/${s.id}/maleplan`} className={tab === 'maleplan' ? 'active' : ''}>Maleplan {planRun?.status === 'running' && <span className="ws-dot" aria-label="agenten jobber" />}</NavLink>
-          <NavLink to={`${base}/${s.id}/palett`} className={tab === 'palett' ? 'active' : ''}>Palett</NavLink>
-        </nav>
-        <div className="ws-head-actions">
-          <Button variant="ghost" disabled={!data.prev} onClick={() => data.prev && navigate(to(data.prev.id))} aria-label="Forrige miniatyr">‹ {data.prev?.name ?? ''}</Button>
-          <Button variant="ghost" disabled={!data.next} onClick={() => data.next && navigate(to(data.next.id))} aria-label="Neste miniatyr">{data.next?.name ?? ''} ›</Button>
-          {s.current_plan_version_id && <Button variant="primary" onClick={() => navigate(`/male/${s.id}`)} title="Åpne planen i Painting Mode">Mal</Button>}
-        </div>
-      </header>
-      <ErrorNote error={error} onClose={clearError} />
-      {review && (
-        <ReviewBar review={review} name={s.name}
-          onGo={(id) => navigate(`${base}/${id}/bilder?gjennomgang=1`)}
-          onEnd={() => navigate(`${base}/${s.id}/${tab}`)}
-          onList={() => navigate(`/p/${projectId}/miniatyrer`)} />
-      )}
+    <div className="fp">
+      <div className={`fp-layout ${!agentLayer ? 'no-agent' : agentOpen ? 'agent-open' : 'agent-closed'} ${drop.over === s.id ? 'drop-over' : ''}`} {...drop.dropOn(s.id)}>
+        <div className="fp-page">
+          <div className="fp-hero">
+            {coverUrl && <div className="fp-hero-blur" aria-hidden style={{ backgroundImage: `url(${JSON.stringify(coverUrl)})` }} />}
+            <div className="fp-hero-fade" aria-hidden />
+            <header className="fp-head">
+              <nav className="fp-crumbs" aria-label="Du er her">
+                <Link to={`/p/${projectId}/spill?figur=${s.id}`}>← {data.game}</Link>
+                {s.category_label && <><span aria-hidden>/</span><Link to={`/p/${projectId}/spill?kategori=${encodeURIComponent(s.category_label)}`}>{s.category_label}</Link></>}
+              </nav>
+              <div className="fp-nav">
+                <Button variant="ghost" disabled={!data.prev} onClick={() => data.prev && navigate(to(data.prev.id))} aria-label="Forrige miniatyr">‹ {data.prev?.name ?? ''}</Button>
+                <span className="small muted">{data.position}</span>
+                <Button variant="ghost" disabled={!data.next} onClick={() => data.next && navigate(to(data.next.id))} aria-label="Neste miniatyr">{data.next?.name ?? ''} ›</Button>
+              </div>
+            </header>
+            <ErrorNote error={error} onClose={clearError} />
+            {review && (
+              <ReviewBar review={review} name={s.name}
+                onGo={(id) => navigate(`${base}/${id}/bilder?gjennomgang=1`)}
+                onEnd={() => navigate(`${base}/${s.id}`)}
+                onList={() => navigate(`/p/${projectId}/miniatyrer`)} />
+            )}
+            <ErrorNote error={drop.error} onClose={drop.clearError} />
+            {drop.note && (
+              <p className="drop-note" role="status">
+                {drop.note.text}. <button type="button" className="link" onClick={() => { const u = drop.note!.undo; drop.clearNote(); void run(u); }}>Angre</button>
+                <button type="button" className="link small" onClick={drop.clearNote} aria-label="Lukk">×</button>
+              </p>
+            )}
 
-      <ErrorNote error={drop.error} onClose={drop.clearError} />
-      {drop.note && (
-        <p className="drop-note" role="status">
-          {drop.note.text}. <button type="button" className="link" onClick={() => { const u = drop.note!.undo; drop.clearNote(); void run(u); }}>Angre</button>
-          <button type="button" className="link small" onClick={drop.clearNote} aria-label="Lukk">×</button>
-        </p>
-      )}
-
-      <div className={`ws-body ${!agentLayer ? 'no-agent' : agentOpen ? 'agent-open' : 'agent-closed'} ${collapsed ? 'refs-collapsed' : ''} ${data.refs.length && tab !== 'bilder' ? '' : 'no-refs'} ${drop.over === s.id ? 'drop-over' : ''}`} {...drop.dropOn(s.id)}>
-        {data.refs.length > 0 && tab !== 'bilder' && <aside className="ws-refs" aria-label="Bilder av miniatyren">
-          <button type="button" className="ws-refs-toggle" onClick={() => setCollapsed(!collapsed)} aria-expanded={!collapsed}
-            aria-label={collapsed ? 'Vis bildekolonnen' : 'Skjul bildekolonnen'} title={collapsed ? 'Vis bildene' : 'Skjul bildene'}>{collapsed ? '›' : '‹'}</button>
-          {collapsed ? (
-            <div className="ws-refs-mini">
-              {data.refs.map((r) => (
-                <button key={r.asset.id} type="button" onClick={() => { setViewing(r.asset.id); setZoom(true); }} aria-label={`Forstørr ${r.label}`}>
-                  <FileImage fileId={r.file_id} alt="" className="ws-thumb-img" />
-                </button>
-              ))}
-            </div>
-          ) : current ? (
-            <>
-              <button type="button" className="ws-ref-main" onClick={() => setZoom(true)} aria-label={`Forstørr ${current.label}`}>
-                <FileImage fileId={current.file_id} alt={current.label} className="ws-ref-img" />
-              </button>
-              <div className="ws-ref-meta">
-                <span className="small" title={[current.label, current.source.title, current.source.creator].filter(Boolean).join(' · ')}>{current.source.creator ?? current.source.title}</span>
-                <details className="pd-more">
-                  <summary aria-label="Valg for bildet">⋯</summary>
-                  <div className="pd-menu">
-                    {!current.cover && <button type="button" onClick={(e) => { closeMenu(e); run((c) => c.setSubjectCover(s.id, current.asset.id)); }}>Gjør til illustrasjon</button>}
-                    {current.source.url && <button type="button" onClick={(e) => { closeMenu(e); window.open(current.source.url!, '_blank', 'noreferrer'); }}>Åpne kilden ↗</button>}
-                    <button type="button" className="danger" onClick={(e) => { closeMenu(e); run((c) => c.detachSubjectImage(s.id, current.asset.id)); }}>Fjern bildet</button>
+            <section className="fp-top">
+              <div className="fp-gallery">
+                <div className="fp-big">
+                  {big
+                    ? <button type="button" className="fp-big-btn" onClick={() => setZoom(true)} aria-label={`Forstørr ${big.label}`}><FileImage fileId={big.file_id} alt={big.label} className="fp-blend" /></button>
+                    : (
+                      <label className="fp-drop">
+                        <span className="fp-drop-title">Hvordan skal {s.name} se ut?</span>
+                        <span className="small muted">Velg et bilde, slipp det her, eller lim det inn</span>
+                        <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => {
+                          const files = [...(e.target.files ?? [])]; e.target.value = '';
+                          if (files.length) void run((c) => c.addSubjectImages(s.id, files.map((f) => ({ blob: f, title: f.name }))));
+                        }} />
+                      </label>
+                    )}
+                </div>
+                {(data.refs.length > 0) && (
+                  <div className="fp-thumbs" role="group" aria-label="Bildene">
+                    {data.refs.map((r) => {
+                      const on = !part?.image && current?.asset.id === r.asset.id;
+                      const inPlan = planRefs.has(r.asset.id);
+                      return (
+                        <div key={r.asset.id} className={`fp-thumb ${on ? 'on' : ''}`}>
+                          <button type="button" className="lift" onClick={() => { setViewing(r.asset.id); setPart(null); }} aria-pressed={on} aria-label={`Vis ${r.label}`} title={r.label}>
+                            <FileImage fileId={r.file_id} alt="" className="fp-thumb-img" />
+                            {r.cover && <span className="ws-star" title="Bildet på spillsiden" aria-label="Bildet på spillsiden">★</span>}
+                          </button>
+                          {agentLayer && (
+                            <button type="button" className={`ws-inplan ${inPlan ? 'on' : ''}`} aria-pressed={inPlan}
+                              title={inPlan ? 'Agenten ser på dette bildet når den lager maleplanen' : 'Ta med når agenten lager maleplanen (høyst 4)'}
+                              aria-label={`${r.label}: med når agenten lager maleplanen`}
+                              onClick={() => setPlanRefs((cur) => {
+                                const n = new Set(cur);
+                                if (!inPlan) { if (n.size < 4) n.add(r.asset.id); } else n.delete(r.asset.id);
+                                return n;
+                              })}>✓</button>
+                          )}
+                        </div>
+                      );
+                    })}
+                    <label className="fp-thumb-add lift">
+                      <span aria-hidden>+</span>Bilde
+                      <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => {
+                        const files = [...(e.target.files ?? [])]; e.target.value = '';
+                        if (files.length) void run((c) => c.addSubjectImages(s.id, files.map((f) => ({ blob: f, title: f.name }))));
+                      }} />
+                    </label>
                   </div>
-                </details>
-              </div>
-              <div className="ws-thumbs">
-                {data.refs.map((r) => {
-                  const inPlan = planRefs.has(r.asset.id);
-                  return (
-                    <div key={r.asset.id} className={`ws-thumb ${current.asset.id === r.asset.id ? 'on' : ''}`}>
-                      <button type="button" onClick={() => setViewing(r.asset.id)} aria-label={`Vis ${r.label}`}>
-                        <FileImage fileId={r.file_id} alt="" className="ws-thumb-img" />
-                        {r.cover && <span className="ws-star" title="Illustrasjon" aria-label="Illustrasjon">★</span>}
-                      </button>
-                      {tab === 'maleplan' && (
-                        <button type="button" className={`ws-inplan ${inPlan ? 'on' : ''}`} aria-pressed={inPlan}
-                          title={inPlan ? 'Agenten ser på dette bildet når den lager maleplanen' : 'Ta med i maleplanen (høyst 4)'}
-                          aria-label={`${r.label}: med i maleplanen`}
-                          onClick={() => setPlanRefs((cur) => {
-                            const n = new Set(cur);
-                            if (!inPlan) { if (n.size < 4) n.add(r.asset.id); } else n.delete(r.asset.id);
-                            return n;
-                          })}>✓</button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </>
-          ) : null}
-        </aside>}
-
-        <main className="ws-main">
-          {tab === 'bilder' && data.refs.length > 0 && (
-            <section className="ws-board" aria-label="Bildene du har valgt">
-              {data.refs.map((r) => (
-                <figure key={r.asset.id} className="ws-board-item">
-                  <button type="button" className="ws-board-pic" onClick={() => { setViewing(r.asset.id); setZoom(true); }} aria-label={`Forstørr ${r.label}`}>
-                    <FileImage fileId={r.file_id} alt={r.label} className="ws-board-img" />
-                    {r.cover && <span className="ws-star" title="Illustrasjon" aria-label="Illustrasjon">★</span>}
-                  </button>
-                  <figcaption>
-                    <span className="small" title={[r.label, r.source.title, r.source.creator].filter(Boolean).join(' · ')}>{r.source.creator ?? r.source.title ?? r.label}</span>
+                )}
+                {current && !part?.image && (
+                  <div className="fp-big-meta">
+                    <span className="small muted" title={[current.label, current.source.title, current.source.creator].filter(Boolean).join(' · ')}>{current.source.creator ?? current.source.title ?? current.label}</span>
                     <details className="pd-more">
                       <summary aria-label="Valg for bildet">⋯</summary>
                       <div className="pd-menu">
-                        {!r.cover && <button type="button" onClick={(e) => { closeMenu(e); run((c) => c.setSubjectCover(s.id, r.asset.id)); }}>Gjør til illustrasjon</button>}
-                        {r.source.url && <button type="button" onClick={(e) => { closeMenu(e); window.open(r.source.url!, '_blank', 'noreferrer'); }}>Åpne kilden ↗</button>}
-                        <button type="button" className="danger" onClick={(e) => { closeMenu(e); run((c) => c.detachSubjectImage(s.id, r.asset.id)); }}>Fjern bildet</button>
+                        {!current.cover && <button type="button" onClick={(e) => { closeMenu(e); run((c) => c.setSubjectCover(s.id, current.asset.id)); }}>Bruk på spillsiden</button>}
+                        {current.source.url && <button type="button" onClick={(e) => { closeMenu(e); window.open(current.source.url!, '_blank', 'noreferrer'); }}>Åpne kilden ↗</button>}
+                        <button type="button" className="danger" onClick={(e) => { closeMenu(e); run((c) => c.detachSubjectImage(s.id, current.asset.id)); }}>Fjern bildet</button>
                       </div>
                     </details>
-                  </figcaption>
-                </figure>
-              ))}
+                  </div>
+                )}
+                {part?.image && <p className="fp-big-meta small muted">{part.name} · <button type="button" className="link small" onClick={() => setPart(null)}>Vis hele figuren</button></p>}
+              </div>
+
+              <div className="fp-info">
+                <p className="fp-where">{[s.category_label, data.expansion].filter(Boolean).join(' · ')}</p>
+                <h1 className="fp-name">{s.name}</h1>
+                <div className="fp-state">
+                  <span>{s.physical_count > 1 ? `Gruppe · ${s.physical_count} figurer` : 'Enkeltfigur'}</span>
+                  <PieceRow pieces={data.pieces} />
+                  <span>{s.physical_count > 1 ? `${done} av ${s.physical_count} malt` : STATION_LABEL[data.station]}</span>
+                </div>
+                <div className="fp-actions">
+                  <button type="button" className="fp-switch" role="switch" aria-checked={ready} disabled={!s.current_plan_version_id}
+                    title={s.current_plan_version_id ? 'Du er trygg på at du kan følge planen uten nye vurderinger. Det kreves ikke at alt er fylt ut.' : 'Lag en maleplan først'}
+                    onClick={() => run((c) => c.setPlanReady(s.id, !ready))}>
+                    <span className="fp-switch-track" aria-hidden><span className="fp-switch-knob" /></span>Maleklar
+                  </button>
+                  {s.current_plan_version_id
+                    ? <button type="button" className="fp-btn" onClick={() => navigate(`/male/${s.id}`)}>Til malepulten</button>
+                    : <button type="button" className="fp-btn" onClick={() => document.getElementById('planen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Lag maleplan</button>}
+                </div>
+                {data.paints.length > 0 ? (
+                  <div>
+                    <p className="eyebrow fp-pal-label">{part ? `Malingene i ${part.name}` : s.current_plan_version_id ? 'Malingene i planen' : 'Paletten'}</p>
+                    <ul className="fp-pal">
+                      {data.paints.map((p) => (
+                        <li key={p.id} className={lit(p.name) ? '' : 'dim'}>
+                          <span className="fp-blob" style={{ background: p.swatch_hex ?? undefined }} aria-hidden /><span className="small">{p.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : <p className="muted">Ingen malinger ennå. Lag en maleplan under, så står malingene her.</p>}
+              </div>
             </section>
-          )}
-          {tab === 'bilder' && <ImagesTab subject={s} game={data.game} run={imagesRun} browseUrl={browseUrl} setBrowseUrl={setBrowseUrl} referenceFileId={data.refs.find((r) => r.cover)?.file_id ?? data.refs[0]?.file_id ?? null} hasRefs={data.refs.length > 0}
-            review={review ? { next: review.next ? () => navigate(`${base}/${review.next!.subject_id}/bilder?gjennomgang=1`) : () => navigate(`/p/${projectId}/miniatyrer`), nextName: review.next?.name ?? null } : null} />}
-          {tab === 'bilder' && data.sources.length > 0 && (
-            <section className="ws-sources" aria-label="Kilder for spillet">
-              <h2 className="eyebrow">Kilder for spillet ({data.sources.length})</h2>
-              <ul>
-                {[...data.sources].sort((a, b) => TAG_ORDER[tagState(data, a.source.url!)] - TAG_ORDER[tagState(data, b.source.url!)]).map((k) => (
-                  <li key={k.source.id} className={`${browseUrl === k.source.url ? 'on' : ''} ${data.tagged.has(k.source.url!) ? 'tagged' : data.likely.has(k.source.url!) ? 'likely' : ''}`}>
-                    <button type="button" onClick={() => { setBrowseUrl(k.source.url); document.querySelector('.ws-main')?.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                      title={[k.source.creator, k.source.language && languageName(k.source.language), k.status === 'kept' ? `lagret, ${k.asset_count} bilder` : 'funnet av agenten', k.summary].filter(Boolean).join(' · ')}>
-                      <span className="ws-src-head">
-                        <strong>{k.source.title}</strong>
-                        {k.source.role && k.source.role !== 'other' && <span className="ws-src-role">{ROLE_LABEL[k.source.role]}</span>}
-                      </span>
-                    </button>
-                    <span className="ws-src-actions">
-                      <TagButton state={tagState(data, k.source.url!)} onToggle={(on) => run(() => tagPage(app, s.id, { url: k.source.url!, title: k.source.title }, on))} />
-                      <a className="small" href={k.source.url!} target="_blank" rel="noreferrer" aria-label="Åpne siden">↗</a>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+          </div>
+
+          <main className="fp-main">
+            {reviewing && images}
+            <section id="planen" className="fp-section" aria-label="Planen">
+              <h2 className="fp-h2">Planen{planRun?.status === 'running' && <span className="ws-dot" aria-label="agenten jobber" />}</h2>
+              <PlanTab subject={s} game={data.game} run={planRun} planFileIds={data.refs.filter((r) => planRefs.has(r.asset.id)).map((r) => r.file_id)}
+                part={part?.key ?? null} onPart={setPart} />
             </section>
-          )}
-          {tab === 'maleplan' && <PlanTab subject={s} game={data.game} run={planRun} planFileIds={data.refs.filter((r) => planRefs.has(r.asset.id)).map((r) => r.file_id)} />}
-          {tab === 'palett' && <PaletteTab subject={s} />}
-        </main>
+            <section id="paletten" className="fp-section" aria-label="Paletten">
+              <PaletteTab subject={s} />
+            </section>
+            {!reviewing && images}
+          </main>
+        </div>
 
         {agentLayer && <AgentPanel projectId={projectId} subjectId={s.id} />}
       </div>
 
-      {zoom && current && (
+      {zoom && big && (
         <div className="pm-zoom" role="dialog" aria-label="Forstørret bilde" onClick={() => setZoom(false)}>
-          <FileImage fileId={current.file_id} alt={current.label} className="pm-zoom-img" />
+          <FileImage fileId={big.file_id} alt={big.label} className="pm-zoom-img" />
           <button type="button" className="pm-zoom-close">Lukk</button>
         </div>
       )}

@@ -1,4 +1,4 @@
-/* Miniatyrverkstedet: full screen, three columns (references · work · agent and sources). */
+/* Figure page pieces that outlived the old three-column workshop: plan, palette, sources and walkthrough. Layout is in figure.css. */
 .ws { flex: 1; display: flex; flex-direction: column; min-height: 0; height: calc(100vh - 60px); }
 .ws > .error-note { margin: 8px 20px 0; }
 

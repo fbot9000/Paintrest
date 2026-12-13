@@ -44,7 +44,7 @@ export function PaletteTab({ subject: s }: { subject: MiniatureSubject }) {
         </div>
       </div>
       <ErrorNote error={error} onClose={clearError} />
-      {data.pendingPalette > 0 && <p className="ws-note">Forslaget i Maleplan-fanen har {data.pendingPalette} malinger. De legges i paletten når du tar forslaget i bruk.</p>}
+      {data.pendingPalette > 0 && <p className="ws-note">Forslaget til maleplan har {data.pendingPalette} malinger. De legges i paletten når du tar forslaget i bruk.</p>}
 
       {data.own.length === 0 ? (
         <div className="ws-empty"><p>Paletten er tom.</p><p className="small muted">Legg til malinger fra samlingen nedenfor, eller lag maleplanen først.</p></div>

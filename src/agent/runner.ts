@@ -146,8 +146,8 @@ run_id: string | null = null): Promise<TurnSummary> {
     ...(library && (summary.created.length || summary.updated.length)
       ? [focus?.kind === 'knowledge' && focus.revision ? 'Endringen er ikke tatt i bruk før du godtar den.' : 'Utkastet er ikke lagret i biblioteket før du godkjenner det.']
       : []),
-    ...(identified ? [`Agenten identifiserte figuren som «${identified}». Si om det stemmer i Bilder-fanen («Riktig figur» eller «Feil figur»).`] : []),
-    ...(surveyed.length ? [`Agenten identifiserte ${surveyed.length} ${surveyed.length === 1 ? 'miniatyr' : 'miniatyrer'}: ${surveyed.slice(0, 6).join(', ')}${surveyed.length > 6 ? ' …' : ''}. Si om det stemmer i hver miniatyrs Bilder-fane.`] : []),
+    ...(identified ? [`Agenten identifiserte figuren som «${identified}». Si om det stemmer under «Finn flere bilder» på figursiden («Riktig figur» eller «Feil figur»).`] : []),
+    ...(surveyed.length ? [`Agenten identifiserte ${surveyed.length} ${surveyed.length === 1 ? 'miniatyr' : 'miniatyrer'}: ${surveyed.slice(0, 6).join(', ')}${surveyed.length > 6 ? ' …' : ''}. Si om det stemmer på hver miniatyrs figurside.`] : []),
     ...(focus?.kind === 'game' && newMiniatures.length ? [`Kartleggingen fant ${newMiniatures.length} ${newMiniatures.length === 1 ? 'miniatyr' : 'miniatyrer'} som mangler i listen: ${newMiniatures.slice(0, 8).join(', ')}${newMiniatures.length > 8 ? ' …' : ''}. Legg dem til fra miniatyrlisten.`] : []),
     ...(gameSources && (gameSources.sources || gameSources.links) ? [`Kartleggingen lagret ${gameSources.sources} nye kilder for spillet, og koblet sider til miniatyrer ${gameSources.links} ganger («Trolig figuren», ikke bekreftet).`] : []),
     // Nothing is stored out of sight: say which pages were kept as sources for the game.

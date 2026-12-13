@@ -210,7 +210,7 @@ function MiniCard({ s, status, station, pieces, fileId, expansion, onEdit, onPai
           <p className="mini-found small">
             {s.identity && (
               <button type="button" className="link" onClick={review ? onReview : onImages}
-                title={s.identity.status === 'confirmed' ? 'Bekreftet av deg' : 'Forslag fra agenten. Bekreft eller avvis i Bilder-fanen.'}>
+                title={s.identity.status === 'confirmed' ? 'Bekreftet av deg' : 'Forslag fra agenten. Bekreft eller avvis under «Finn flere bilder» på figursiden.'}>
                 {s.identity.status === 'confirmed' ? '✓ ' : ''}{s.identity.official_name ?? 'Identifisert'}{s.identity.status === 'proposed' ? '?' : ''}
               </button>
             )}

@@ -18,3 +18,14 @@ R-9 steg 1, spillsiden ([beslutningen](../beslutninger/2026-12-13-spillsiden-og-
 - Bildene av figurene blandes inn i siden med myk kant, som i skissen. Bilder med mørk bakgrunn blir mørkere enn i lista.
 - Siden bruker appens egne skrifter (DM Serif Display og DM Sans), ikke skrifttypene i skissen. Bakgrunnen er den lyse gråtonen fra skissen.
 - Tilbake fra verkstedet og malepulten kommer du til spillsiden med den samme figuren valgt.
+
+R-9 steg 2, figursiden:
+
+- Fanene Bilder, Maleplan og Palett er blitt deler av én side: bildene og malingene øverst, så planen, paletten og til sist «Finn flere bilder». De gamle adressene (…/bilder, …/maleplan, …/palett) virker fortsatt og ruller til riktig del.
+- Bryteren «Maleklar» står ved figuren, ikke i planen. Den kan ikke slås på før figuren har en plan.
+- Å gjøre et bilde til forsidebildet heter «Bruk på spillsiden», under ⋯ på bildet.
+- Bildet av en del er bildet i det første steget som har et bilde. Uten et slikt bilde viser kortet forbokstaven i delen.
+- Klikker du en del, viser det store bildet delens bilde, og malingene som ikke brukes i delen, blir svakere.
+- Malingene ved figuren er malingene i planen, i den rekkefølgen planen bruker dem, og så resten av paletten.
+- I gjennomgangen av bildene står bildene øverst på figursiden.
+- «+ Bilde» legger bildet til figuren uten å bytte forsidebildet, med mindre figuren ikke har et. Lim inn virker hvor som helst på siden, utenom i tekstfelt.

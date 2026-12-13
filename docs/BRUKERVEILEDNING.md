@@ -60,7 +60,7 @@ Siden viser ett kort per miniatyr i prosjektet. Her står også filtrene, kartle
 
 - Øverst står brikkene for alle figurene, med forklaring (se «Brikkene» under).
 - Hvert kort har bilde, navn, «Enkeltfigur» eller «Malegruppe · N figurer», og «Grunnspill» eller navnet på utvidelsen. Under står brikkene og hvor figuren er: «Ikke startet», «Maleklar», «Under maling» eller «Ferdig».
-- Trykk på bildet eller navnet for å åpne verkstedet (se «Miniatyrverkstedet»).
+- Trykk på bildet eller navnet for å åpne verkstedet (se «Figursiden»).
 - **Filtre:** «Alle», «Grunnspill», en knapp per utvidelse i prosjektet, og «Under maling».
 - **«Legg til miniatyr»** åpner et skjema. Lar du navnet stå tomt, heter figuren «Ny miniatyr» (med nummer).
 - **«Rediger»** åpner det samme skjemaet:
@@ -82,7 +82,7 @@ Hver figur er en brikke, på forsiden, på spillsiden, i miniatyrlisten, på kor
 
 Det står ingen tall eller fremdriftsstolper. Tallene leses opp for skjermlesere.
 
-Knappen på kortet følger planen: «Mal» åpner Painting Mode når planen er maleklar. «Fortsett planen» åpner Maleplan-fanen når planen er under arbeid, og «Lag maleplan» når miniatyren ikke har noen plan.
+Knappen på kortet følger planen: «Mal» åpner Painting Mode når planen er maleklar. «Fortsett planen» åpner planen på figursiden når den er under arbeid, og «Lag maleplan» når miniatyren ikke har noen plan.
 
 ### Om spillet: finn bilde og fakta med AI
 
@@ -110,27 +110,36 @@ Bildet hentes gjennom serveren (det lille bildet fra bildesøket hvis originalsi
 
 ## Maleplan og Painting Mode
 
-### Miniatyrverkstedet
+### Figursiden
 
-Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for miniatyren, som bruker hele skjermen:
+Trykk «Åpne figuren» eller på bildet på spillsiden, eller på bildet eller navnet på et kort i lista. Da åpnes figursiden. Den er én side i samme stil som spillsiden, uten faner ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md)). Ordet «verkstedet» brukes fortsatt om den noen steder.
 
-- **Venstre: bildene av miniatyren** (på Maleplan og Palett). Bildet du har valgt vises stort, og du kan zoome. Her gjør du et bilde til illustrasjon, fjerner bilder, åpner kilden og krysser av for hvilke bilder (høyst 4) maleplanen skal bygge på.
-- **Midten: faner.**
-  - **Bilder:**
-    - **Tavla** øverst viser bildene du har valgt, store, som på Pinterest. Trykk på et bilde for å zoome. «⋯» under bildet gjør det til illustrasjon, åpner kilden eller fjerner det. På denne fanen er tavla i stedet for bildekolonnen til venstre.
-    - Under tavla limer du inn et bilde eller en lenke fra nettet, eller laster opp.
+- **Øverst** står spillet og kategorien som lenker tilbake til spillsiden, og «Forrige» og «Neste» mellom miniatyrene i prosjektet. Bakgrunnen er figurens bilde, uskarpt.
+- **Bildene** står til venstre: ett stort og resten små under. Trykk på et lite bilde for å vise det stort, og på det store for å zoome. «+ Bilde» legger til ett eller flere bilder. Uten bilder står det «Hvordan skal … se ut?», der du velger et bilde eller slipper det. «⋯» under det store bildet bruker det på spillsiden (★), åpner kilden eller fjerner det. Når agenten er på, krysser du av på de små bildene for hvilke (høyst 4) agenten skal se på når den lager maleplan.
+- **Figuren** står til høyre: kategorien og utvidelsen, navnet, «Enkeltfigur» eller «Gruppe · N figurer», brikkene og hvor mange som er malt.
+  - **«Maleklar»** er en bryter. Den er av når miniatyren ikke har noen plan (se «Maleklar» under).
+  - **«Til malepulten»** åpner Painting Mode. Uten plan står det «Lag maleplan», som går ned til planen.
+  - **Malingene i planen** står som store klatter, i den rekkefølgen planen bruker dem. Uten plan står malingene i paletten.
+- **Planen** står under, med en del per kort. Kortet har bildet til delen (bildet fra det første steget som har et), navnet og stegene. Hvert steg viser malingene som klatter, hva hver maling brukes til, og teksten. En maling du ikke har, er markert. Trykk på en del, så viser det store bildet delens bilde, og bare malingene i delen lyser. Trykk igjen for å vise hele figuren.
+- **Paletten** og **«Finn flere bilder»** står nederst på siden.
+- De gamle adressene til fanene (…/bilder, …/maleplan og …/palett) går til sin del av siden.
+
+Det du kunne gjøre på fanene, gjør du nå på figursiden:
+
+  - **Finn flere bilder:**
+    - Her limer du inn et bilde eller en lenke fra nettet, eller laster opp.
     - «Let etter bilder med AI» (når agenten er på) starter en bildejakt på flere språk.
     - Bilder fra sidene agenten leser, dukker opp underveis, og du kan velge med en gang.
     - Agentens forslag kommer med sikkerhet, norsk begrunnelse og originaltekst.
-    - Du kan også velge en kilde i kildelisten nederst i fanen og hente bilder fra den uten AI, eller laste opp et bilde.
-    - Kryss av, velg én illustrasjon og trykk «Lagre». Den forrige illustrasjonen blir liggende som et vanlig bilde av miniatyren.
+    - Du kan også velge en kilde i kildelisten nederst og hente bilder fra den uten AI.
+    - Kryss av, velg ett bilde for spillsiden og trykk «Lagre». Det forrige blir liggende som et vanlig bilde av miniatyren.
   - **Maleplan:**
     - «Lag maleplan med AI» bruker bildene du har krysset av. Agenten foreslår arbeidsmåte, deler og steg med eksakte malinger, og en palett.
-    - Planen leses som tekst: sammendrag, en rad med fargene i paletten, en oversikt over delene (trykk for å hoppe) og stegene med malingene som små merker. Eierskap vises bare når noe mangler.
+    - Et forslag og en redigering vises som tekst: sammendrag, en rad med fargene i paletten, en oversikt over delene (trykk for å hoppe) og stegene med malingene som små merker. Eierskap vises bare når noe mangler.
     - Et forslag har en statuslinje øverst med «Ta i bruk», «Rediger alt» og «Forkast». For en ny versjon står det hva som er endret, nye og endrede steg er markert, og du kan bytte til den gjeldende versjonen.
     - Du redigerer ett steg om gangen med «Rediger» (vises når du holder over steget), eller alt med «Rediger alt». Navn, flytting og sletting av deler ligger i «⋯»-menyen.
-    - Paletten fra forslaget legges i Palett-fanen når du tar forslaget i bruk, og redigeres der.
-    - Uten forslag vises den gjeldende planen, med «Maleklar» eller «Under arbeid», versjonsnummer og antall notater fra malepulten.
+    - Paletten fra forslaget legges i paletten når du tar forslaget i bruk, og redigeres der.
+    - Uten forslag vises den gjeldende planen som kort, med «Maleklar» eller «Under arbeid», versjonsnummer, antall deler og antall notater fra malepulten.
     - **«Rediger planen»** gjør den gjeldende planen om til et utkast du redigerer på samme måte som et forslag. «Lagre under arbeid» og «Lagre som maleklar» lagrer en ny versjon. Den forrige versjonen blir liggende uendret. «Avbryt» lagrer ingenting. Har planen fått en ny versjon mens du redigerte, kan du ikke lagre.
     - **«Skriv planen selv»** står ved siden av «Lag maleplan med AI» når miniatyren ikke har noen plan. Malingene velger du fra katalogen.
     - **Notater fra malepulten:** Har du skrevet notater i Painting Mode, ser du dem øverst før en ny versjon lagres, både når du redigerer selv og når du tar i bruk et forslag fra agenten. Kryss av for dem som skal bli en del av planen. Et byttet produkt byttes i steget, en endret instruks erstatter teksten, et ekstra steg legges til etter steget, og en merknad skrives på slutten av steget. Du ser det i utkastet og kan rette det. Fjerner du haken før du har endret noe annet, blir utkastet som før. Finner Paintrest ikke steget, står det, og du skriver det inn selv.
@@ -138,16 +147,15 @@ Trykk på bildet eller navnet på et miniatyrkort. Da åpnes verkstedet for mini
     - Hører et notat til en del som ikke finnes i den nye versjonen, står det i Painting Mode under «Notater for hele planen».
     - Ferdigstillinger («Marker ferdig») og notatene som ble lagret med dem, endres aldri.
     - **Dra og slipp:** Når du redigerer planen, eller et forslag, har hver del og hvert steg et håndtak (⠿). Dra en del eller et steg til der den skal stå. Et steg kan også dras til en annen del. Over planen står malingene fra paletten (eller de planen bruker, hvis paletten er tom). Dra en maling til et steg for å legge den inn. Rollen tas fra paletten når den sier det, for eksempel «skygge». På iPad trykker du på malingen og så «+ Navn» på steget. Steg flyttes med pilene i «Rediger alt» eller med «Flytt opp» og «Flytt ned» når du redigerer steget. En del uten steg tas ikke med når du lagrer.
-    - **Bilde per steg:** Når du redigerer et steg, står miniatyrens bilder under «Slik ser det ut». Trykk på ett for å vise hvordan steget ser ut når det er riktig, og trykk igjen for å fjerne det. Et steg har høyst ett bilde. Bildene er de du har valgt på Bilder-fanen, så legg til bildet der først. Planen viser bildet ved steget, og i Painting Mode forstørres det når du trykker. Bildet følger steget til neste versjon. Fjerner du bildet fra miniatyren, står det fortsatt i steget. Er bildet slettet fra appen, faller det bort.
+    - **Bilde per steg:** Når du redigerer et steg, står miniatyrens bilder under «Slik ser det ut». Trykk på ett for å vise hvordan steget ser ut når det er riktig, og trykk igjen for å fjerne det. Et steg har høyst ett bilde. Bildene er de du har lagt på miniatyren, så legg til bildet med «+ Bilde» først. Planen viser bildet ved steget, og i Painting Mode forstørres det når du trykker. Bildet følger steget til neste versjon. Fjerner du bildet fra miniatyren, står det fortsatt i steget. Er bildet slettet fra appen, faller det bort.
     - **Teknikk og oppskrift i et steg:** Når du redigerer et steg, kan du velge en teknikk og en oppskrift fra biblioteket. Steget viser dem med lenke til biblioteket. I Painting Mode lenker steget til verkstedguiden for teknikken og til oppskriften. ← i verkstedguiden tar deg tilbake til Painting Mode. Lager agenten en ny versjon, beholder steg den ikke skriver om, teknikken og oppskriften sin.
     - **«Planen virker ikke»** står i toppfeltet i Painting Mode. Skriv hva som er galt, og velg hvilken del det gjelder (den delen du har åpen, er valgt). Velg så «Malinger jeg har» eller «Beste valg». Agenten lager et forslag til en ny versjon av akkurat denne planen og bygger på bildene av miniatyren (illustrasjonen først, høyst fire).
-    - Mens agenten jobber, og når forslaget venter, står det øverst i planen i Painting Mode, med en lenke til Maleplan. Du maler videre etter den gjeldende versjonen. Forslaget ser du og tar i bruk i verkstedet, der du også velger hvilke notater som skal bakes inn. Painting Mode viser ikke selve forslaget.
-  - **Palett:** malingene miniatyren males med, gruppert per del. Du kan legge til malinger, endre rolle og del, og fjerne rader.
-- **Bildekolonnen kan skjules** med ‹ øverst. Da står bare små bilder igjen, og valget huskes. «I planen» vises bare i Maleplan-fanen.
-- **Høyre: agenten.** Den samme kolonnen som i prosjektet (se «Agentkolonnen» under). Bildejakten og maleplanen for miniatyren viser stegene sine der, med «Stopp», og resultatet når de er ferdige. Drar du et bildefunn fra kolonnen inn i verkstedet, legges det på miniatyren.
-- **Kildene for spillet** ligger nederst i Bilder-fanen, både lagrede og funnet av agenten, med språk og norsk sammendrag i verktøytipset. Trykk på en kilde for å hente bilder fra den. Med «Viser figuren?» merker du kilder som viser miniatyren. De står da først, og agenten åpner dem først.
-- **Forrige og neste** øverst flytter deg mellom miniatyrene i prosjektet og beholder fanen du står på.
-- **Agenten fortsetter mens du gjør noe annet.** Du kan bytte fane eller gå tilbake til galleriet. Miniatyrkortet viser «Agenten jobber …». Kjøringen lever i nettleserfanen, så laster du siden på nytt, stopper den.
+    - Mens agenten jobber, og når forslaget venter, står det øverst i planen i Painting Mode, med en lenke til planen. Du maler videre etter den gjeldende versjonen. Forslaget ser du og tar i bruk i verkstedet, der du også velger hvilke notater som skal bakes inn. Painting Mode viser ikke selve forslaget.
+  - **Paletten:** malingene miniatyren males med, gruppert per del. Du kan legge til malinger, endre rolle og del, og fjerne rader.
+- **Høyre: agenten.** Den samme kolonnen som i prosjektet (se «Agentkolonnen» under). Bildejakten og maleplanen for miniatyren viser stegene sine der, med «Stopp», og resultatet når de er ferdige. Drar du et bildefunn fra kolonnen inn på figursiden, legges det på miniatyren.
+- **Kildene for spillet** ligger nederst under «Finn flere bilder», både lagrede og funnet av agenten, med språk og norsk sammendrag i verktøytipset. Trykk på en kilde for å hente bilder fra den. Med «Viser figuren?» merker du kilder som viser miniatyren. De står da først, og agenten åpner dem først.
+- **Forrige og neste** øverst flytter deg mellom miniatyrene i prosjektet. I en gjennomgang følger gjennomgangen med.
+- **Agenten fortsetter mens du gjør noe annet.** Du kan gå til en annen figur eller tilbake til spillsiden. Miniatyrkortet viser «Agenten jobber …». Kjøringen lever i nettleserfanen, så laster du siden på nytt, stopper den.
 - **På iPad** ligger agenten bak knappen «Agenten» nederst til høyre.
 
 Alle sider agenten leser, lagres automatisk som kilder for spillet («Funnet av agenten»). Da slipper agenten å finne dem på nytt.
@@ -156,11 +164,11 @@ Alle sider agenten leser, lagres automatisk som kilder for spillet («Funnet av 
 
 En plan er *maleklar* når du er trygg på at du kan følge den uten nye vurderinger. Det er du som avgjør det, og det kreves ikke at alt er fylt ut ([prinsipp 5](PRINSIPPER.md)).
 
-- En plan du lagrer, ligger **under arbeid** til du sier at den er maleklar. I Maleplan-fanen står «Under arbeid» eller «Maleklar» ved versjonsnummeret.
-- **«Merk som maleklar»** gjør den gjeldende planen maleklar. **«Ikke maleklar likevel»** setter den tilbake til under arbeid.
+- En plan du lagrer, ligger **under arbeid** til du sier at den er maleklar. På figursiden står bryteren «Maleklar» ved figuren, og «Under arbeid» eller «Maleklar» ved versjonsnummeret i planen.
+- **Bryteren «Maleklar»** gjør den gjeldende planen maleklar, eller setter den tilbake til under arbeid.
 - Når du redigerer planen, velger du mellom «Lagre under arbeid» og «Lagre som maleklar».
 - Et forslag fra agenten tar du i bruk med «Ta i bruk». Da ligger planen under arbeid til du merker den maleklar.
-- Du kan male etter en plan som er under arbeid. Painting Mode sier da at valgene ikke er tatt ennå, med en lenke til Maleplan.
+- Du kan male etter en plan som er under arbeid. Painting Mode sier da at valgene ikke er tatt ennå, med en lenke til planen.
 - Handlelisten tar bare med malinger fra maleklare planer. Brikken viser prikk (maleklar) først når planen er maleklar.
 - Planer som var godkjent før 6. desember 2026, er maleklare.
 
@@ -180,7 +188,7 @@ Painting Mode er skjermen ved malepulten. Valgene er tatt. Du følger planen, ma
 - **Malegruppe:** i stedet for krysset står en teller, «Figurer som har fått denne delen» av antall figurer.
 - **«Merk påbegynt»** øverst setter miniatyren som under maling.
 - **«Marker ferdig»** («Marker ferdige» for en malegruppe): velg hvor mange figurer som er ferdige nå. Planversjonen som ble brukt, lagres, og notatene lagres med og låses. Når alle er ferdige, står det «Ferdig ✓». Nederst i oversikten viser «Ferdigstilt» hver gang du markerte ferdig.
-- **«Finn fram malingene»** viser alle malingene for hele planen eller delen du har åpen, med delene de brukes i, og hvilke du mangler (se «Handlelisten»). **«Planen virker ikke»** ber agenten om en ny versjon (se «Miniatyrverkstedet»).
+- **«Finn fram malingene»** viser alle malingene for hele planen eller delen du har åpen, med delene de brukes i, og hvilke du mangler (se «Handlelisten»). **«Planen virker ikke»** ber agenten om en ny versjon (se «Figursiden»).
 
 ### Notater ved malepulten
 
@@ -273,7 +281,7 @@ Kolonnen til høyre i hvert prosjekt (spillsiden, «Om spillet», miniatyrlisten
   - **Bilder funnet:** de første bildene står som små bilder. Dra et bilde til et miniatyrkort eller inn i verkstedet for å legge det på miniatyren, eller trykk «Fordel bilder» for tavlen. Du kan angre rett etterpå.
   - **Miniatyrer å gå gjennom:** «Gå gjennom» åpner verkstedet i gjennomgang. Antallet som venter på «Riktig figur», står på samme linje.
   - **Miniatyrer som mangler i listen** (fra kartleggingen): «Legg til alle», eller «Vis hvilke» for å legge til én og én eller ta ut en med ×.
-  - **Maleplaner som venter:** «Se forslaget» åpner Maleplan-fanen.
+  - **Maleplaner som venter:** «Se forslaget» åpner planen på figursiden.
 - **Samtale:** samtalen med agenten. Den bruker nøkkelen og standardmodellen fra innstillingene.
 
 Med × skjules kolonnen til en smal stripe. Stripen viser om agenten jobber, og hvor mange ting som venter.
@@ -313,16 +321,16 @@ Panelet viser hvert søk og hver side mens agenten jobber, og du kan stoppe den.
 
 Svarer agenten med et ferdig forslag allerede i fase 2, tar Paintrest vare på det og sender agenten videre til maleguidene. De to svarene slås sammen.
 
-**Figuren lagres og brukes videre.** Identifiseringen lagres på miniatyren som et forslag, og panelet sier fra. I Bilder-fanen står den øverst under «Figuren», med navn, andre navn, beskrivelse, offisielle bilder og kilder.
+**Figuren lagres og brukes videre.** Identifiseringen lagres på miniatyren som et forslag, og panelet sier fra. Under «Finn flere bilder» står den øverst under «Figuren», med navn, andre navn, beskrivelse, offisielle bilder og kilder.
 - **«Riktig figur»** bekrefter den. Neste bildejakt hopper da over fase 1 og bruker figuren direkte. Maleplanen og agentpanelet får også navnet og beskrivelsen.
 - **«Feil figur»** fjerner den. Agenten får beskjed om å ikke velge den igjen, verken navnet eller bildene.
 - Er figuren ikke bekreftet, får neste jakt den med som et forslag å kontrollere.
 
-**«Viser figuren»: hjelp agenten.** Viser en kilde riktig miniatyr, trykker du «Viser figuren?» på den. Det går i kildelisten nederst i Bilder-fanen, på sidene agenten leser, og på en side du åpner. Kilden lagres, og agenten åpner merkede sider først. Merker du en side mens agenten jobber, får agenten beskjed før neste steg, og panelet viser «Agenten fikk beskjed …». Fjerner du merket, får agenten også vite det.
+**«Viser figuren»: hjelp agenten.** Viser en kilde riktig miniatyr, trykker du «Viser figuren?» på den. Det går i kildelisten nederst under «Finn flere bilder», på sidene agenten leser, og på en side du åpner. Kilden lagres, og agenten åpner merkede sider først. Merker du en side mens agenten jobber, får agenten beskjed før neste steg, og panelet viser «Agenten fikk beskjed …». Fjerner du merket, får agenten også vite det.
 
-Bilder-fanen viser figuren øverst. Deretter kommer forslagene, delt i «Offisielle og konsept» og «Malt av andre», så videoene og maleguidene. «Lagre» på en video eller guide lagrer en lenke på miniatyren, uten å laste ned noe. Lagrede guider leser agenten først når den lager maleplan.
+«Finn flere bilder» viser figuren øverst. Deretter kommer forslagene, delt i «Offisielle og konsept» og «Malt av andre», så videoene og maleguidene. «Lagre» på en video eller guide lagrer en lenke på miniatyren, uten å laste ned noe. Lagrede guider leser agenten først når den lager maleplan.
 
-**Lim inn fra Google Bilder.** Feltet øverst i Bilder-fanen tar imot det du kopierer fra Google Bilder eller andre steder. Du kan også lime inn hvor som helst i fanen.
+**Lim inn fra Google Bilder.** Feltet øverst under «Finn flere bilder» tar imot det du kopierer fra Google Bilder eller andre steder. Du kan også lime inn hvor som helst på figursiden, utenfor skrivefelt.
 - **Kopiert bilde** («Kopier bilde» i nettleseren): lagres med en gang. Det virker også for bilder fra Instagram og Facebook, der Paintrest ikke kan hente bildet selv.
 - **Lenke fra Google Bilder** (lenken til et treff, `google.com/imgres?…`): Paintrest leser ut bildet og siden det står på. Bildet legges under «Limt inn», allerede valgt. Trykk «Lagre».
 - **Bildelenke** («Kopier bildeadresse»): som over, uten side.
@@ -353,7 +361,7 @@ Sider som bygges med skript (typisk kampanjesider), har ofte bildene i sidedata 
 
 **Dette lagres for spillet:**
 - **Hvem hver miniatyr er:** som forslag på miniatyren, akkurat som etter en bildejakt. Kortet på listen viser navnet med «?» til du har bekreftet det.
-- **Bildeforslag til hver miniatyr:** i Bilder-fanen. Kortet viser «N bildeforslag».
+- **Bildeforslag til hver miniatyr:** under «Finn flere bilder» på figursiden. Kortet viser «N bildeforslag».
 - **Kildene for spillet:** med rolle (Offisiell, Malt, Guide) og hvilke miniatyrer hver side viser. Kildelisten i verkstedet viser dette som «Trolig figuren». Ett trykk gjør det til ditt eget merke, og × sier at siden ikke viser figuren. Ingen av delene foreslås på nytt.
 
 **Miniatyrer som mangler.** Kartleggingen sammenligner listen med komponentlisten, regelboka og kampanjen.
@@ -387,7 +395,7 @@ Sider som bygges med skript (typisk kampanjesider), har ofte bildene i sidedata 
 - **Illustrasjon:** Mangler miniatyren illustrasjon, blir første bilde illustrasjon.
 - **Forkast og angre:** × forkaster et bilde. Alt kan angres fra meldingen nederst til venstre.
 - **Gruppebilder:** Et bilde som er lagt på én miniatyr, flyttes til «Brukt». Derfra kan det dras til flere, og «→ navn» tilbyr de andre miniaturene agenten gjettet.
-- **Forslagene følger med:** Bildeforslagene lukkes ikke når du legger på ett bilde. Et forslag lukkes av seg selv når alle bildene i det er brukt eller forkastet, og det har verken videoer eller maleguider. Det samme gjelder når du lagrer i Bilder-fanen i verkstedet.
+- **Forslagene følger med:** Bildeforslagene lukkes ikke når du legger på ett bilde. Et forslag lukkes av seg selv når alle bildene i det er brukt eller forkastet, og det har verken videoer eller maleguider. Det samme gjelder når du lagrer under «Finn flere bilder» på figursiden.
 
 ## Plattform
 

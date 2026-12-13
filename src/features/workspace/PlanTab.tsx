@@ -7,7 +7,6 @@
  * A saved plan is under arbeid until the user says it is maleklar (beslutning 6.12.2026).
  */
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { useApp, useView } from '../../app/context';
 import type { Run } from '../../agent/runs';
 import { planProductRefs, productKey } from '../../domain/agent';
@@ -26,6 +25,8 @@ import type { Drag } from './PlanDnd';
 import { addPaint, moveElement, moveStep } from './planMoves';
 import { Outline, PaletteStrip, PlanRead, docFromPayload, docFromView, markChanges } from './PlanDoc';
 import { useAgentLayer } from '../../agent/ui/agentLayer';
+import { PartCards } from './PartCards';
+import type { ChosenPart } from './PartCards';
 
 function view(t: Tables, s: MiniatureSubject) {
   const proposal = pendingPlanProposal(t, s);
@@ -53,10 +54,13 @@ const emptyPlan = (subject_id: Id): PaintPlanPayload => ({
   elements: [{ kind: 'part', name: 'Del 1', steps: [{ instruction: '', materials: [], mix: null }] }],
 });
 
-export function PlanTab({ subject: s, game, run, planFileIds }: { subject: MiniatureSubject; game: string; run: Run | null; planFileIds: (Id | null)[] }) {
+export function PlanTab({ subject: s, game, run, planFileIds, part, onPart }: {
+  subject: MiniatureSubject; game: string; run: Run | null; planFileIds: (Id | null)[];
+  /** R-9: the part chosen on the figure page, and choosing one. */
+  part: string | null; onPart: (p: ChosenPart | null) => void;
+}) {
   const agentLayer = useAgentLayer();
   const app = useApp();
-  const navigate = useNavigate();
   const data = useView((t) => view(t, s), [s]);
   const [edit, setEdit] = useState<Edit | null>(null);
   const [draft, setDraft] = useState<PaintPlanPayload | null>(null);
@@ -80,16 +84,6 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
 
   const running = run?.status === 'running';
   const ready = isPlanReady(s);
-  const markReady = async (on: boolean) => {
-    setBusy('ready'); setError(null);
-    try {
-      await app.cmd.setPlanReady(s.id, on);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(null);
-    }
-  };
   const current = data.current;
   const hasPlan = !!current?.elements.length;
   const currentDoc = useMemo(() => (current && hasPlan ? docFromView(current) : []), [current, hasPlan]);
@@ -102,7 +96,7 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
   const missing = refs.filter((r) => !matchProduct(data.t, r));
   const unresolved = missing.filter((r) => !choices[productKey(r)]);
   const dirty = !!draft && (edit ? JSON.stringify(draft) !== JSON.stringify(edit.start) : !!proposal && JSON.stringify(draft) !== JSON.stringify(inheritLinks(data.t, s.current_plan_version_id, proposal.payload as PaintPlanPayload)));
-  const openPalette = () => navigate(`/p/${s.project_id}/m/${s.id}/palett`);
+  const openPalette = () => document.getElementById('paletten')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   // Deviations belong to the version the draft replaces.
   const baseVersion = edit ? edit.base : s.current_plan_version_id;
   const deviations = baseVersion === s.current_plan_version_id ? data.deviations : [];
@@ -187,7 +181,7 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
   const shown = diff && rewritten
     ? diff.elements.map((e) => ({ ...e, change: null, steps: e.steps.map((x) => ({ ...x, change: null })) }))
     : diff?.elements ?? [];
-  const agentHelp = `Agenten ser på ${n ? `${n} ${n === 1 ? 'valgt bilde' : 'valgte bilder'}` : 'miniatyren'}, leser maleguider og foreslår arbeidsmåte, steg med eksakte malinger og en palett. Velg bilder med hakene i bildekolonnen.`;
+  const agentHelp = `Agenten ser på ${n ? `${n} ${n === 1 ? 'valgt bilde' : 'valgte bilder'}` : 'miniatyren'}, leser maleguider og foreslår arbeidsmåte, steg med eksakte malinger og en palett. Velg bilder med hakene på de små bildene øverst.`;
   const changes = diff && revision
     ? (rewritten ? 'Planen er skrevet om'
       : [diff.changed && `${diff.changed} ${diff.changed === 1 ? 'endret steg' : 'endrede steg'}`, diff.added && `${diff.added} ${diff.added === 1 ? 'nytt steg' : 'nye steg'}`, diff.removed.length && `${diff.removed.length} ${diff.removed.length === 1 ? 'del fjernet' : 'deler fjernet'}`].filter(Boolean).join(', ') || 'Ingen endrede steg')
@@ -298,19 +292,13 @@ export function PlanTab({ subject: s, game, run, planFileIds }: { subject: Minia
           <div className="pd-plan-head">
             <span className="pd-ready">
               <span className={`pd-ready-mark ${ready ? 'on' : ''}`}>{ready ? 'Maleklar' : 'Under arbeid'}</span>
-              <span className="small muted">Versjon {current.plan?.version_number}{data.deviations.length ? ` · ${data.deviations.length} ${data.deviations.length === 1 ? 'notat' : 'notater'} fra malepulten` : ''}</span>
+              <span className="small muted">Versjon {current.plan?.version_number} · {currentDoc.length} {currentDoc.length === 1 ? 'del' : 'deler'} · klikk en del for å se bildet og fargene{data.deviations.length ? ` · ${data.deviations.length} ${data.deviations.length === 1 ? 'notat' : 'notater'} fra malepulten` : ''}</span>
             </span>
-            {ready
-              ? <button type="button" className="link small" disabled={!!busy} onClick={() => markReady(false)}>Ikke maleklar likevel</button>
-              : <Button variant="primary" disabled={!!busy || running} onClick={() => markReady(true)}
-                  title="Du er trygg på at du kan følge planen uten nye vurderinger. Det kreves ikke at alt er fylt ut.">Merk som maleklar</Button>}
             <Button variant="secondary" onClick={startEdit} disabled={running}>Rediger planen</Button>
             {running ? <span className="small muted">Agenten jobber …</span> : startButtons('Ny versjon med AI:', 'secondary', false)}
           </div>
           {current.plan?.summary && <p className="pd-summary">{current.plan.summary}</p>}
-          <PaletteStrip items={data.palette} onOpen={openPalette} />
-          <Outline elements={currentDoc} />
-          <PlanRead elements={currentDoc} />
+          <PartCards elements={currentDoc} chosen={part} onChoose={onPart} />
         </>
       ) : (
         <div className="ws-empty">

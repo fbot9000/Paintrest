@@ -276,7 +276,7 @@ function StepImage({ st, t, images, onChange }: { st: PlanStepPayload; t: Tables
   const chosen = st.image_asset_id ?? null;
   const kept = chosen && !images.some((r) => r.asset.id === chosen) ? assetReference(t, chosen) : null;
   const list = kept ? [kept, ...images] : images;
-  if (!list.length) return <p className="small muted plan-step-img-none">Legg bilder til på Bilder-fanen for å vise hvordan steget skal se ut.</p>;
+  if (!list.length) return <p className="small muted plan-step-img-none">Legg til bilder med «+ Bilde» øverst på figursiden for å vise hvordan steget skal se ut.</p>;
   return (
     <div className="plan-step-img" role="group" aria-label="Bilde av steget">
       <span className="small muted">Slik ser det ut:</span>
