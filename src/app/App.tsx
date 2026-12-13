@@ -52,7 +52,8 @@ const routes = [
         element: <ProjectLayout />,
         children: [
           { index: true, element: <Navigate to="spill" replace /> },
-          { path: 'spill', ...page(() => import('../features/game/GamePage'), 'GamePage') },
+          { path: 'spill', ...page(() => import('../features/game/ShelfPage'), 'ShelfPage') },
+          { path: 'om-spillet', ...page(() => import('../features/game/GamePage'), 'GamePage') },
           { path: 'miniatyrer', ...page(() => import('../features/miniatures/MiniaturesPage'), 'MiniaturesPage') },
           { path: 'bilder', ...page(() => import('../features/images/DistributePage'), 'DistributePage') },
           { path: 'kilder', ...page(() => import('../features/images/DistributePage'), 'DistributePage') },

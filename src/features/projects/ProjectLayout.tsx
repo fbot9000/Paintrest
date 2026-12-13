@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NavLink, Outlet, useParams } from 'react-router';
+import { NavLink, Outlet, useMatch, useParams } from 'react-router';
 import { useView } from '../../app/context';
 import { projectSummary } from '../../domain/views';
 import { imagePool } from '../../domain/review';
@@ -27,8 +27,9 @@ export function ProjectLayout() {
           <h2>{p.game.primary_name}</h2>
           {p.project.deleted_at && <Badge tone="warn">Slettet</Badge>}
         </div>
-        <NavLink to="spill">Spill og illustrasjon</NavLink>
-        <NavLink to="miniatyrer">Miniatyrer <span className="small">{p.subject_count || ''}</span></NavLink>
+        <NavLink to="spill">Spillet</NavLink>
+        <NavLink to="om-spillet">Om spillet</NavLink>
+        <NavLink to="miniatyrer">Miniatyrene som liste <span className="small">{p.subject_count || ''}</span></NavLink>
         {agentLayer && <NavLink to="bilder">Fordel bilder <span className="small">{p.pool || ''}</span></NavLink>}
         <NavLink to="palett">Palett og prosess <span className="soon">snart</span></NavLink>
       </nav>
@@ -43,8 +44,10 @@ export function ProjectLayout() {
 function ProjectGrid({ projectId, children }: { projectId: string; children: ReactNode }) {
   const { open } = useAgentPanel();
   const agentLayer = useAgentLayer();
+  // R-9: the game page is the whole width, like the board game itself; its links lead to the other pages.
+  const bare = !!useMatch('/p/:projectId/spill');
   return (
-    <div className={`project ${!agentLayer ? 'no-agent' : open ? 'with-agent' : 'agent-closed'}`}>
+    <div className={`project ${!agentLayer ? 'no-agent' : open ? 'with-agent' : 'agent-closed'} ${bare ? 'project-bare' : ''}`}>
       {children}
       {agentLayer && <AgentPanel projectId={projectId} />}
     </div>

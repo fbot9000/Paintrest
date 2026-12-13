@@ -94,7 +94,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 - **Berører:** `src/features/projects/`, `src/features/game/`, `src/features/miniatures/`, `src/features/workspace/`, `src/features/images/`, `src/ui/`, ruten for prosjektet og figuren i `src/app/App.tsx`
 - **I dag:** spillsiden, miniatyrgalleriet og verkstedet (fanene Bilder, Maleplan og Palett) er ryddige, men ser ut som skjemaer og kort. Brukeren godkjente et nytt utseende 13. desember ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md), skissene 4b og 4c i lerretet som beslutningen lenker til).
 - **Steg**, i denne rekkefølgen. Hvert steg pushes for seg:
-  1. Spillsiden: spillet øverst, kategoriene som innganger, figurene på hyller med bilde, navn og farger, og den valgte figuren stort. Legg til én eller mange, lag en kategori og flytt en figur
+  1. Spillsiden: spillet øverst, kategoriene som innganger, figurene på hyller med bilde, navn og farger, og den valgte figuren stort. Legg til én eller mange, lag en kategori og flytt en figur. **Ferdig 13. desember.** Prøvd i nettleseren med eksempeldataene, i full bredde og på iPad-bredde
   2. Figursiden: bildene, malingene i planen som klatter, og delene som kort med bilde og steg. Fanene i verkstedet blir borte, uten at noe du kan gjøre i dag, forsvinner
   3. Fargene fra bildene uten AI: forslag til palett, og «I bildene, men ikke i planen»
   4. Hele flyten prøvd på Macen med en kopi av dine data, fra spillsiden til malepulten

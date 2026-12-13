@@ -46,7 +46,7 @@ export function GamePage() {
     <main className="page">
       <div className="page-head">
         <div>
-          <h1>Spill og illustrasjon</h1>
+          <h1>Om spillet</h1>
           <p className="muted">Prosjektet kan brukes med en gang. Knytt det til BoardGameGeek når du vil.</p>
         </div>
       </div>
@@ -166,7 +166,7 @@ export function GamePage() {
       </Card>
 
       <div className="page-foot">
-        <Button variant="primary" onClick={() => navigate('../miniatyrer')} icon="→">Til miniatyrene</Button>
+        <Button variant="primary" onClick={() => navigate('../spill')} icon="→">Til spillet</Button>
         <Button variant="danger" onClick={() => setConfirmDelete(true)}>Slett prosjekt</Button>
       </div>
 

@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 10. desember 2026, etter R-6 (datamodellen, skjemaversjon 7). [Testversjon 2](testversjoner/2-2026-12-10.md) er klar.
+**Sist oppdatert:** 13. desember 2026, etter R-9 steg 1 (spillsiden i det nye utseendet). [Testversjon 2](testversjoner/2-2026-12-10.md) er klar.
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 
@@ -22,7 +22,7 @@ Slik virker funksjonene: [BRUKERVEILEDNING.md](BRUKERVEILEDNING.md). Hva som ska
 
 | Område | Bygget | Mangler |
 |---|---|---|
-| Prosjekter | Nytt prosjekt med en gang («Nytt spill N»). Spillet med navn, år, utgiver, nettside og illustrasjon, og «Finn bilde og fakta med AI». Utvidelser med kobling og løsning. Galleriet med brikker for hvor hver figur står, filtre, og miniatyrer som legges til, endres, slettes og gjenopprettes | Ekte BGG-oppslag (det er simulert). Siden «Palett og prosess» for prosjektet er en plassholder |
+| Prosjekter | Nytt prosjekt med en gang («Nytt spill N»). Spillet med navn, år, utgiver, nettside og illustrasjon, og «Finn bilde og fakta med AI». Utvidelser med kobling og løsning. Spillsiden i det nye utseendet (R-9 steg 1): kategoriene som innganger, figurene på hyller med farger, den valgte figuren stort, én eller mange nye miniatyrer, ny kategori og flytting. Lista med brikker, filtre, og miniatyrer som legges til, endres, slettes og gjenopprettes | Ekte BGG-oppslag (det er simulert). Siden «Palett og prosess» for prosjektet er en plassholder |
 | Maleplan og Painting Mode | Miniatyrverkstedet med Bilder, Maleplan og Palett. Planen skrives eller redigeres som en ny versjon, under arbeid eller maleklar, med dra og slipp av deler, steg og malinger. Et steg kan ha et bilde, en teknikk og en oppskrift. Notater fra malepulten kan bakes inn i neste versjon, og fremdriften følger med. Painting Mode for iPad med deler, steg, malinger med eierstatus, blandinger, notater, «Finn fram malingene», delen ferdig, gruppeteller, «Marker ferdig» og historikk | – |
 | Malinger | Samlingen med søk og filtre, en og en eller importert fra en liste, rediger, skjul og slett for godt, fjern eksempelmalingene. Produktbilder og malekjeder med AI. Handlelisten fra de maleklare planene og det du legger til selv, med prioritet, filter per prosjekt og «Kjøpt» | – |
 | Bibliotek | Teknikker og oppskrifter, søk og merkelapper, teknikken som artikkel, verkstedguiden for iPad, og erfaring, også knyttet til en miniatyr. Research med agenten, og forbedring av teknikker og oppskrifter | «Bruk i prosjekt» fra biblioteket. Teknikken og oppskriften velges fra steget i maleplanen |

@@ -228,7 +228,7 @@ export function startGameLookup(app: App, project_id: Id, game: Game) {
         expansions: attachedExpansions(t, project_id).map((e) => e.name), known_pages: officialPages(t, project_id),
       },
     }, onEvent, signal);
-  }, { label: `Fakta og illustrasjon for ${game.primary_name}`, href: `/p/${project_id}/spill` });
+  }, { label: `Fakta og illustrasjon for ${game.primary_name}`, href: `/p/${project_id}/om-spillet` });
 }
 
 // The paint collection.

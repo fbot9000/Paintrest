@@ -107,6 +107,20 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 }
 
 /** Loads a stored file as an object URL. Shows `fallback` when there is no file. */
+/** The address of a stored file, for a background picture. Null until it is ready. */
+export function useFileUrl(fileId: Id | null | undefined): string | null {
+  const getFileUrl = useContext(FileUrlCtx);
+  if (!getFileUrl) throw new Error('FileUrlProvider mangler');
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    setUrl(null);
+    if (fileId) getFileUrl(fileId).then((u) => { if (live) setUrl(u); });
+    return () => { live = false; };
+  }, [fileId, getFileUrl]);
+  return url;
+}
+
 export function FileImage({ fileId, alt, className = '', fallback }:
   { fileId: Id | null | undefined; alt: string; className?: string; fallback?: ReactNode }) {
   const getFileUrl = useContext(FileUrlCtx);

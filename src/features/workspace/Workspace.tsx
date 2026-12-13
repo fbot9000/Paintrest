@@ -99,7 +99,7 @@ function WorkspacePage() {
   const current = useMemo(() => data?.refs.find((r) => r.asset.id === viewing) ?? data?.refs.find((r) => r.cover) ?? data?.refs[0], [data, viewing]);
 
   if (!data) {
-    return <main className="page"><h1>Fant ikke miniatyren</h1><Link to={`/p/${projectId}/miniatyrer`}>Til miniatyrene</Link></main>;
+    return <main className="page"><h1>Fant ikke miniatyren</h1><Link to={`/p/${projectId}/spill`}>Til spillet</Link></main>;
   }
   const { s } = data;
   const base = `/p/${projectId}/m`;
@@ -110,7 +110,7 @@ function WorkspacePage() {
   return (
     <div className="ws">
       <header className="ws-head">
-        <Link to={`/p/${projectId}/miniatyrer`} className="ws-back">← Miniatyrer</Link>
+        <Link to={`/p/${projectId}/spill?figur=${subjectId}`} className="ws-back">← Spillet</Link>
         <div className="ws-title">
           <span className="eyebrow" title={data.position}>{data.game}{data.expansion !== 'Grunnspill' ? ` · ${data.expansion}` : ''}</span>
           <h1>{s.name}{s.grouping === 'group' && <span className="ws-count"> ×{s.physical_count}</span>}</h1>

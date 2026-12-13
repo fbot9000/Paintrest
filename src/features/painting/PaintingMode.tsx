@@ -60,7 +60,7 @@ export function PaintingMode() {
   return (
     <div className="pm">
       <header className="pm-bar">
-        <Link to={`/p/${view.project.id}/miniatyrer`} className="pm-back" aria-label="Tilbake til miniatyrene">
+        <Link to={`/p/${view.project.id}/spill?figur=${view.subject.id}`} className="pm-back" aria-label="Tilbake til spillet">
           <Logo size={20} /> <span>←</span>
         </Link>
         <div className="pm-title">

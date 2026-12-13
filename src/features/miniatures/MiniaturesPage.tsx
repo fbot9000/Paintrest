@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { useApp, useCommand, useView } from '../../app/context';
-import type { SubjectPatch } from '../../domain/commands';
-import type { Expansion, Grouping, Id, MiniatureSubject, Tables } from '../../domain/types';
+import type { Expansion, Id, MiniatureSubject, Tables } from '../../domain/types';
 import type { ReferenceSelectionPayload } from '../../domain/agent';
 import { STATION_LABEL, assetFileId, isPlanReady, attachedExpansions, deletedSubjects, liveSubjects, physicalStatus, piecesOf, stationOf } from '../../domain/views';
 import type { PhysicalStatus, Station } from '../../domain/views';
-import { Button, Dialog, ErrorNote, Field, FileImage, ImagePicker, Segmented, Stepper } from '../../ui/components';
+import { Button, ErrorNote, FileImage } from '../../ui/components';
+import { SubjectDialog } from './SubjectDialog';
 import { useRuns } from '../../agent/runs';
 import { useImageDrop } from '../../app/dragImages';
 import type { DragEvent } from 'react';
@@ -230,69 +230,5 @@ function MiniCard({ s, status, station, pieces, fileId, expansion, onEdit, onPai
         </button></AgentOnly>
       </div>
     </article>
-  );
-}
-
-function SubjectDialog({ subject, expansions, onClose, onSave, onDelete }: {
-  subject: MiniatureSubject | null;
-  expansions: Expansion[];
-  onClose: () => void;
-  onSave: (patch: SubjectPatch, image: File | null) => Promise<void>;
-  onDelete?: () => Promise<void>;
-}) {
-  const [name, setName] = useState(subject?.name ?? '');
-  const [grouping, setGrouping] = useState<Grouping>(subject?.grouping ?? 'single');
-  const [count, setCount] = useState(subject?.physical_count ?? 1);
-  const [expansion, setExpansion] = useState(subject?.expansion_id ?? '');
-  const [image, setImage] = useState<File | null>(null);
-  return (
-    <Dialog
-      open
-      onClose={onClose}
-      title={subject ? 'Rediger miniatyr' : 'Legg til miniatyr'}
-      footer={<>
-        {onDelete && <Button variant="danger" onClick={onDelete} className="push-left">Slett</Button>}
-        <Button onClick={onClose}>Avbryt</Button>
-        <Button variant="primary" onClick={() => onSave({
-          name: subject ? name : name || undefined,
-          grouping,
-          physical_count: grouping === 'single' ? 1 : count,
-          expansion_id: expansion || null,
-        }, image)}>Lagre</Button>
-      </>}
-    >
-      <Field label="Navn i prosjektet" hint={subject ? undefined : 'Tomt felt gir et automatisk navn.'}>
-        {(id) => <input id={id} value={name} placeholder="Ny miniatyr" onChange={(e) => setName(e.target.value)} />}
-      </Field>
-      <div className="field">
-        <span className="field-label">Gruppering</span>
-        <Segmented
-          label="Gruppering"
-          value={grouping}
-          onChange={(g) => { setGrouping(g); if (g === 'group' && count < 2) setCount(2); }}
-          options={[{ value: 'single', label: 'Enkeltfigur' }, { value: 'group', label: 'Malegruppe' }]}
-        />
-      </div>
-      {grouping === 'group' && (
-        <div className="field-row">
-          <span className="field-label">Fysiske figurer</span>
-          <Stepper label="Fysiske figurer" value={count} min={Math.max(1, subject?.finished_count ?? 1)} onChange={setCount} />
-        </div>
-      )}
-      <Field label="Hører til">
-        {(id) => (
-          <select id={id} value={expansion} onChange={(e) => setExpansion(e.target.value)}>
-            <option value="">Grunnspill</option>
-            {expansions.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
-          </select>
-        )}
-      </Field>
-      <div className="field-row">
-        <span className="field-label">Bilde</span>
-        <span className="small muted">{image ? image.name : subject?.official_asset_id ? 'Har bilde' : 'Ingen bilde'}</span>
-        <ImagePicker onPick={setImage}>Velg bilde</ImagePicker>
-      </div>
-      {subject && <p className="small muted">Se også <Link to={`/male/${subject.id}`}>malevisningen</Link>.</p>}
-    </Dialog>
   );
 }

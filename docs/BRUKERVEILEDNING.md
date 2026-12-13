@@ -17,9 +17,25 @@ Agenten og alt som bruker AI, er skjult til du slår på «Vis agenten» under �
 - Har prosjektet ingen figurer, står det «Ingen miniatyrer ennå».
 - Slettede prosjekter ligger bak «Vis slettede prosjekter (N)». «Gjenopprett» henter dem tilbake.
 
-Inne i et prosjekt har menyen til venstre «Spill og illustrasjon», «Miniatyrer» og «Palett og prosess». «Fordel bilder» vises når agenten er på. «Palett og prosess» er ikke bygget ennå og er merket «snart».
+Et prosjekt åpner på spillsiden. Den bruker hele bredden, uten menyen til venstre. Lenkene nederst på siden går til «Om spillet» og «Alle miniatyrene som liste». På de andre sidene i prosjektet har menyen til venstre «Spillet», «Om spillet», «Miniatyrene som liste» og «Palett og prosess». «Fordel bilder» vises når agenten er på. «Palett og prosess» er ikke bygget ennå og er merket «snart».
 
 ### Spillsiden
+
+Siden er en forlengelse av brettspillet: spillet øverst, kategoriene som innganger, og figurene på hyller ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md)).
+
+- **Øverst** står boksen, navnet, utgiveren, hvor mange miniatyrer og kategorier spillet har, og brikkene for alle figurene. Bakgrunnen er bildet av spillet, uskarpt. Har spillet ikke noe bilde, trykker du på «+ Bilde av spillet».
+- **Kategoriene** er knapper med et bilde, navnet, antallet og fargene i kategorien. Bildet er det første figurbildet i kategorien. Fargene er de første malingene i figurenes planer, høyst seks. Kategoriene står i alfabetisk rekkefølge. Figurer uten kategori står sist, under «Uten kategori».
+- **«+ Ny kategori»:** skriv navnet og trykk «Lag». Hylla er tom, og skjemaet for å legge inn mange står åpent. Kategorien lagres når den første figuren er lagt på hylla. Navnet kan ikke være det samme som en kategori som finnes.
+- **Den valgte figuren** står stort: bildet, navnet, «Enkeltfigur» eller «Gruppe · N figurer», hvor figuren står, brikkene og malingene i planen som store klatter. Uten plan står malingene i paletten. Uten noen av delene står det «Ingen farger ennå».
+  - **Kategori:** velg en annen i lista for å flytte figuren. Siden følger figuren dit.
+  - **Uten bilde** står en silhuett med «Hvordan skal … se ut?». Trykk for å velge et bilde, eller slipp et bilde der. «Bytt bilde» bytter et bilde som finnes.
+  - Knappen følger planen: «Til malepulten» når planen er maleklar, «Fortsett planen» når den er under arbeid, og «Lag maleplan» uten plan. «Åpne figuren» og et trykk på bildet åpner verkstedet. «Rediger» åpner det samme skjemaet som i lista.
+- **Hylla** viser figurene i kategorien med bilde, en håndfull farger, navnet og «× N» for en gruppe. Er det mange, går hylla over flere rader. Trykk på en figur for å velge den.
+- **«Ny miniatyr»** på den tomme sokkelen åpner et skjema med navn og antall figurer. Flere enn én figur blir en malegruppe.
+  - **«Legg inn mange på én gang»:** én per linje, og «× 6» (eller «x 6») bak en gruppe. «Legg N på hylla» legger dem i kategorien du står i.
+- Gå tilbake fra verkstedet eller malepulten, så står du på samme figur.
+
+### Om spillet
 
 Prosjektet kan brukes med en gang. Alt på siden kan fylles ut senere.
 
@@ -36,11 +52,11 @@ Prosjektet kan brukes med en gang. Alt på siden kan fylles ut senere.
   - «Fortsett uten kobling» lukker uten å knytte noe.
   - Når spillet er koblet, kan du bruke «Bytt oppføring» eller «Fjern kobling». Lokale endringer beholdes.
 - **Utvidelser:** «Ny utvidelse» legger til en og tar den med i prosjektet. Kryss av for hvilke som skal være med. Du kan gi en utvidelse nytt navn, eller «Slett» den. Slettede utvidelser hentes tilbake med «gjenopprett …» under listen.
-- **«Til miniatyrene»** går videre. **«Slett prosjekt»** skjuler prosjektet fra listen. Du henter det tilbake fra «Vis slettede prosjekter».
+- **«Til spillet»** går tilbake til spillsiden. **«Slett prosjekt»** skjuler prosjektet fra listen. Du henter det tilbake fra «Vis slettede prosjekter».
 
-### Miniatyrene
+### Miniatyrene som liste
 
-Siden viser ett kort per miniatyr i prosjektet.
+Siden viser ett kort per miniatyr i prosjektet. Her står også filtrene, kartleggingen med AI og gjennomgangen av bildeforslag.
 
 - Øverst står brikkene for alle figurene, med forklaring (se «Brikkene» under).
 - Hvert kort har bilde, navn, «Enkeltfigur» eller «Malegruppe · N figurer», og «Grunnspill» eller navnet på utvidelsen. Under står brikkene og hvor figuren er: «Ikke startet», «Maleklar», «Under maling» eller «Ferdig».
@@ -57,7 +73,7 @@ Siden viser ett kort per miniatyr i prosjektet.
 
 ### Brikkene: hvor figurene står
 
-Hver figur er en brikke, på forsiden, i miniatyrlisten, på kortene og i Painting Mode. En malegruppe med tre figurer har tre brikker. Brikken viser hvor figuren står:
+Hver figur er en brikke, på forsiden, på spillsiden, i miniatyrlisten, på kortene og i Painting Mode. En malegruppe med tre figurer har tre brikker. Brikken viser hvor figuren står:
 
 - **Tom:** ikke startet
 - **Prikk:** maleklar
@@ -68,9 +84,9 @@ Det står ingen tall eller fremdriftsstolper. Tallene leses opp for skjermlesere
 
 Knappen på kortet følger planen: «Mal» åpner Painting Mode når planen er maleklar. «Fortsett planen» åpner Maleplan-fanen når planen er under arbeid, og «Lag maleplan» når miniatyren ikke har noen plan.
 
-### Spill og illustrasjon: finn bilde og fakta med AI
+### Om spillet: finn bilde og fakta med AI
 
-«✦ Finn bilde og fakta med AI» på siden «Spill og illustrasjon» slår opp spillet på nettet. Agenten finner:
+«✦ Finn bilde og fakta med AI» på siden «Om spillet» slår opp spillet på nettet. Agenten finner:
 - det offisielle navnet og hvilken utgave det gjelder
 - utgivelsesåret og utgiveren
 - den offisielle nettsiden (utgiverens side for spillet, ikke BoardGameGeek eller en butikk)
@@ -250,7 +266,7 @@ Hva agenten kan gjøre uten å spørre deg, står i [produktspesifikasjonen](PRO
 
 **Agenten er av som standard** mens kjernen gjøres ferdig. Under «⋯ → Innstillinger» slår «Vis agenten» på agentkolonnen, alle AI-knappene og «Fordel bilder». Når den er av, er alt dette skjult, men ingenting er slettet. Valget gjelder enheten du står på.
 
-Kolonnen til høyre i hvert prosjekt (miniatyrlisten, «Fordel bilder», spillsiden) og i verkstedet. Den er den samme overalt, og har tre deler, alltid i samme rekkefølge:
+Kolonnen til høyre i hvert prosjekt (spillsiden, «Om spillet», miniatyrlisten, «Fordel bilder») og i verkstedet. Den er den samme overalt, og har tre deler, alltid i samme rekkefølge:
 
 - **Jobber nå:** kartleggingen av spillet, og bildejakter og maleplaner for miniatyrene i prosjektet. Det som hører til siden du står på, viser stegene sine. Resten står på én linje med lenke og «Stopp». En ferdig kjøring står med oppsummeringen til du trykker «Lukk».
 - **Venter på deg**, for hele prosjektet, med én handling hver:
