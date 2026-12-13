@@ -1,7 +1,7 @@
 # Bildene, agentlaget og biblioteket mens kjernen gjøres ferdig
 
 - **Dato:** 6. desember 2026
-- **Status:** gjelder
+- **Status:** gjelder, men punkt 2 er delvis erstattet av [spillsiden og figursiden](2026-12-13-spillsiden-og-figursiden.md) (13. desember 2026). Bilder-fanen blir borte. Bildene står fortsatt størst, nå øverst på figursiden
 
 ## Beslutning
 

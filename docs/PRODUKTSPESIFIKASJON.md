@@ -23,6 +23,7 @@ Alle produktvalgene i [beslutninger/](beslutninger/) står her fra 10. desember 
 | Bestemt | Ingenting i dagens grensesnitt erstattes før det er vurdert hva som er verdt å bevare (R-2) | 5. des |
 | Bestemt | Enkle prosesser som gir deg nok kontroll, uten at du må godkjenne hver minste del. Gjerne med dra og slipp. Skissene i Figma er forslag, ikke krav ([beslutningen](beslutninger/2026-11-24-enkle-prosesser-nok-kontroll.md)) | 24. nov |
 | Bestemt | Målestokken er prinsippene, denne spesifikasjonen og beslutningene. Kildedokumentene fra november er arkivert som referanse ([beslutningen](beslutninger/2026-12-09-kildedokumentene-arkiveres-og-avvik-avvikles.md)) | 9. des |
+| Bestemt | Siden skal føles som en forlengelse av brettspillet, være gøy å pusle med når du planlegger, og gi en helhetsfølelse for spillet og malingen. Bildene av spillet og figurene bærer siden: ingen rekvisitter, og ingen bildedashbord ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md)) | 13. des |
 | Forslag | Datamodellen, planversjonene, lagringen og serveren beholdes som grunnmur | – |
 
 ## Prosjektene og spillet
@@ -31,6 +32,12 @@ Alle produktvalgene i [beslutninger/](beslutninger/) står her fra 10. desember 
 |---|---|---|
 | Bestemt | Kartlegging av hele spillet: én kjøring finner kildene for spillet og hvem som er hvem. Resultatet lagres, så senere kjøringer bygger på det. Ditt ønske ([AVVIK 36](arkiv/AVVIK.md)) | 11. nov |
 | Bestemt | Bilde og fakta for spillet med AI: agenten finner, du velger hva som brukes. Ditt ønske ([AVVIK 39](arkiv/AVVIK.md)) | 11. nov |
+| Bestemt | Spillsiden har spillet øverst: boksen, tittelen og et stort bilde av spillet ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md)) | 13. des |
+| Bestemt | Kategoriene er inngangene til figurene. Er det mange kategorier, brytes de over flere rader | 13. des |
+| Bestemt | Figurene står på hyller med bilde, navn og en håndfull farger. Mange figurer gir flere hyller, ikke rulling til siden. En figur uten bilde vises som en silhuett som ber om et bilde | 13. des |
+| Bestemt | Du legger til én miniatyr fra en tom plass på hylla, eller mange på én gang som en liste med én per linje («× 6» for en gruppe). Du kan lage nye kategorier og flytte en figur til en annen | 13. des |
+| Forslag | Kategoriene er dine egne. Paintrest foreslår dem fra spillet: fraksjonene der spillet har fraksjoner, ellers typene. Utvidelsen står på figuren, men deler ikke opp siden (D15) | – |
+| Forslag | Det store bildet øverst er et bilde av alt i boksen, fra spillets nettside, BGG, Kickstarter eller Gamefound, eller ditt eget (D16) | – |
 
 ## Planleggingen
 
@@ -38,10 +45,14 @@ Alle produktvalgene i [beslutninger/](beslutninger/) står her fra 10. desember 
 |---|---|---|
 | Bestemt | Navnet er bevisst Paint + Pinterest | 5. des |
 | Bestemt | Gode bilder du kan bruke, er det viktigste. Hvor de kommer fra, er ikke det viktige | 5. des |
-| Bestemt | Bildene du har valgt, er det største på Bilder-fanen, som en tavle. Søk ligger bak en knapp | 6. des |
+| Bestemt | Bildene du har valgt, er det største for figuren. Søk ligger bak en knapp. Fra 13. des står de øverst på figursiden, ikke på en egen Bilder-fane ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md)) | 6. des |
 | Bestemt | En felles bildeinnboks der du legger inn mange bilder og fordeler dem på figurene. Bygges etter kjernen (R-7) | 6. des |
 | Bestemt | Bildeforslag brukes bilde for bilde («Fordel bilder»). Å lagre ett bilde godkjenner ikke resten av forslaget. Ditt ønske ([AVVIK 38](arkiv/AVVIK.md)) | 11. nov |
 | Bestemt | Bildejakten går i tre faser: finn figuren, malt av andre, og maleguider. Figuren huskes, og du kan merke kilder som viser den. Ditt ønske ([AVVIK 35](arkiv/AVVIK.md)) | 11. nov |
+| Bestemt | Figursiden samler bildene, malingene og planen på én side, i samme stil som spillsiden. Fanene Bilder, Maleplan og Palett blir borte ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md)) | 13. des |
+| Bestemt | På figursiden står malingene i planen som store klatter, og hver del er et kort med et bilde for delen, navnet og stegene. Velger du en del, viser det store bildet den, og bare delens malinger lyser | 13. des |
+| Bestemt | Figursiden viser det bildene har, men planen mangler («I bildene, men ikke i planen»), og det kan bli nye deler. Legges en del til i en plan som er maleklar, tas merket av, og siden sier hvorfor | 13. des |
+| Forslag | Fargene i et bilde foreslås uten AI: Paintrest leser fargene og finner nærmeste maling du har. Du velger malingene selv | – |
 | Forslag | Hvert bilde kan få en jobb i planen: illustrasjonen, referansen ved malepulten, grunnlaget for fargene eller bildet til et steg | – |
 | Forslag | Bilder kommer inn ved å lime inn, dra fra nettleseren eller laste opp. Kilden lagres i bakgrunnen | – |
 | Forslag | Å velge bort et bilde er like lett som å legge det til | – |

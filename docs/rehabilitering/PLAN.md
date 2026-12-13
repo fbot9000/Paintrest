@@ -30,7 +30,9 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  │     │
  │     └── R-7  Kjernen virker helt: plan → maleklar → malepulten på iPad   ferdig 6. des
  │            │
- │            └── R-8  Testversjon 2, med tilbakemelding       klar 10. des, venter på brukerens test
+ │            ├── R-8  Testversjon 2, med tilbakemelding       klar 10. des, venter på brukerens test
+ │            │
+ │            └── R-9  Spillsiden og figursiden i det nye utseendet   bestemt 13. des, ledig
  │
  ├── R-3  Dokumentene: ett sted for hver ting            ferdig 10. des
  ├── R-4  Arbeidsprosessen                               venter på D6
@@ -38,7 +40,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  └── R-6  Datamodellen                                   ferdig 10. des
 ```
 
-R-3, R-5 og R-6 skal være ferdige før R-8. R-7 bygger på det R-2 og R-5 har ryddet.
+R-3, R-5 og R-6 skal være ferdige før R-8. R-7 bygger på det R-2 og R-5 har ryddet. R-9 bygger på R-7 og gir spillsiden og figursiden utseendet brukeren valgte 13. desember ([beslutningen](../beslutninger/2026-12-13-spillsiden-og-figursiden.md)). Det erstatter «bevar» fra R-2 for utseendet til de to sidene, men ikke innholdet.
 
 ### R-2 Vurder grensesnittet
 
@@ -102,7 +104,7 @@ Revisjonen, del 4.5, med svarene på D4 og D13 (10. desember). Stegene pushes hv
 
 ## Avklaringer
 
-D1–D14 står i revisjonen, del 7. Status 10. desember:
+D1–D14 står i revisjonen, del 7. D15–D17 kom med det nye utseendet 13. desember. Status 13. desember:
 
 | | Spørsmål | Status |
 |---|---|---|
@@ -120,6 +122,9 @@ D1–D14 står i revisjonen, del 7. Status 10. desember:
 | D12 | Rester som er data (`app/.paintrest-data/`, `~/Skunkworks/Painterest/`) | Åpen |
 | D13 | Forsøkene i datamodellen (`PROTOTYPE`) | **Besvart 10. des:** alle blir faste ([beslutningen](../beslutninger/2026-12-10-forsoksfeltene-blir-faste.md)) |
 | D14 | Hvor verifiseringen skjer | Delvis: R-7 er prøvd på Macen med en kopi av dataene (6. des). En ekte iPad prøves i R-8 |
+| D15 | Kategoriene på spillsiden: lager du dem selv, eller foreslår Paintrest dem fra spillet (fraksjoner, helter, monstre)? | Åpen. R-9 starter med kategoriene som står i dataene |
+| D16 | Det store bildet av spillet: hvor kommer det fra, et bilde du velger blant kildene, eller et som legges inn for seg? | Åpen |
+| D17 | Skal malepulten få samme stil som spillsiden og figursiden? | Åpen |
 
 ## Fra del A av VURDERING til prinsippene
 
