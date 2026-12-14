@@ -96,7 +96,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 - **Steg**, i denne rekkefølgen. Hvert steg pushes for seg:
   1. Spillsiden: spillet øverst, kategoriene som innganger, figurene på hyller med bilde, navn og farger, og den valgte figuren stort. Legg til én eller mange, lag en kategori og flytt en figur. **Ferdig 13. desember.** Prøvd i nettleseren med eksempeldataene, i full bredde og på iPad-bredde
   2. Figursiden: bildene, malingene i planen som klatter, og delene som kort med bilde og steg. Fanene i verkstedet blir borte, uten at noe du kan gjøre i dag, forsvinner. **Ferdig 13. desember.** Prøvd i nettleseren med eksempeldataene, i full bredde og på iPad-bredde
-  3. Fargene fra bildene uten AI: forslag til palett, og «I bildene, men ikke i planen»
+  3. Fargene fra bildene uten AI: forslag til palett, og «I bildene, men ikke i planen». **Ferdig 14. desember.** Prøvd i nettleseren med eksempeldataene, og fargelesingen er prøvd på fem bilder av Avalon
   4. Hele flyten prøvd på Macen med en kopi av dine data, fra spillsiden til malepulten
 - **Ferdig når:** spillsiden og figursiden ser ut og virker som skissene med dine egne data, ingen data går tapt, BRUKERVEILEDNING, STATUS og ARKITEKTUR er oppdatert, og det er prøvd på Macen.
 

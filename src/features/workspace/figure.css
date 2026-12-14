@@ -66,6 +66,19 @@
 .fp-pal li { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; line-height: 1.25; transition: opacity .15s; }
 .fp-pal li.dim { opacity: .25; }
 .fp-blob { width: 56px; height: 56px; border-radius: 50%; background: #dcd9d2; box-shadow: inset 0 -6px 0 rgb(0 0 0 / .18), 0 8px 18px rgb(0 0 0 / .12); }
+.fp-note { margin: 0; padding: 12px 14px; border-radius: 12px; background: #fff; font-size: 14px; line-height: 1.45; box-shadow: inset 0 0 0 1.5px var(--fp-ink); }
+/* R-9 step 3: the colours in the pictures that the plan does not have. */
+.fp-seen { padding: 14px 16px; border-radius: 14px; background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px #dedbd4; }
+.fp-seen-title { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+.fp-seen-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.fp-seen-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border: 0; border-radius: 999px; background: #fff; color: var(--fp-ink); font: inherit; font-size: 14px; cursor: pointer; box-shadow: inset 0 0 0 1.5px #c6c3bb; }
+.fp-seen-chip:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--fp-ink); }
+.fp-seen-chip:disabled { opacity: .5; cursor: progress; }
+.fp-seen-dots { display: inline-flex; }
+.fp-seen-dots span { width: 22px; height: 22px; border-radius: 50%; background: #dcd9d2; box-shadow: 0 0 0 2px #fff; }
+.fp-seen-dots span + span { margin-left: -7px; }
+.fp-seen-add { color: #555962; }
+.fp-seen-none { margin: 0; }
 
 /* Below: the plan, the palette and more pictures */
 .fp-main { padding: 20px 40px 48px; display: grid; gap: 40px; }

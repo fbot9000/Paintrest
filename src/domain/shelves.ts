@@ -8,6 +8,15 @@ import type { Station } from './views';
 
 /** The paints a figure is painted with: the current plan's paints in plan order, then its own palette. */
 export function figurePaints(t: Tables, s: MiniatureSubject): PaintProduct[] {
+  const out = planPaints(t, s);
+  subjectPalette(t, s).filter((p) => !p.project_wide).forEach((p) => {
+    if (!p.product.deleted_at && !out.some((x) => x.id === p.product.id)) out.push(p.product);
+  });
+  return out;
+}
+
+/** The paints in the current plan, in plan order: steps, then mixes. Empty without a plan. */
+export function planPaints(t: Tables, s: MiniatureSubject): PaintProduct[] {
   const out: PaintProduct[] = [];
   const add = (p: PaintProduct | undefined) => { if (p && !p.deleted_at && !out.some((x) => x.id === p.id)) out.push(p); };
   const plan = currentPlanVersion(t, s.id);
@@ -24,7 +33,6 @@ export function figurePaints(t: Tables, s: MiniatureSubject): PaintProduct[] {
       }
     }
   }
-  subjectPalette(t, s).filter((p) => !p.project_wide).forEach((p) => add(p.product));
   return out;
 }
 

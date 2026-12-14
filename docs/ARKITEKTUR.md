@@ -59,6 +59,7 @@ src/domain/types.ts        tabellene (snake_case, samme navn som i skjemaet) og 
 src/domain/commands.ts     brukerens kommandoer: grensesnittet skjermene skriver gjennom
 src/domain/views.ts        lesefunksjoner for prosjektene, miniatyrene og planene
 src/domain/shelves.ts      spillsiden (R-9): kategoriene, hyllene, malingene til hver figur og lista med mange miniatyrer
+src/domain/colours.ts      fargene i bildene uten AI (R-9): fargeforskjell (CIEDE2000), hovedfargene i et bilde, den nærmeste malingen og en ny del i planen
 src/domain/library.ts      lesefunksjoner for biblioteket
 src/domain/paints.ts       malingssamlingen: å kjenne igjen en maling (findProduct), listene og hvor en maling brukes
 src/domain/paint-import.ts importen av malinger: utkastet, svarene fra AI og importen uten AI

@@ -29,3 +29,12 @@ R-9 steg 2, figursiden:
 - Malingene ved figuren er malingene i planen, i den rekkefølgen planen bruker dem, og så resten av paletten.
 - I gjennomgangen av bildene står bildene øverst på figursiden.
 - «+ Bilde» legger bildet til figuren uten å bytte forsidebildet, med mindre figuren ikke har et. Lim inn virker hvor som helst på siden, utenom i tekstfelt.
+
+R-9 steg 3, fargene fra bildene:
+
+- Appen leser høyst åtte bilder per figur, skalert ned til 64 punkter. Bakgrunnen er fargen som dekker minst en firedel av kanten. Farger som dekker under 4 % av figuren, tas ikke med. Resultatet lagres ikke.
+- En farge regnes som dekket når en maling i planen ligger nær den (fargeforskjell CIEDE2000 under 12). Uten plan sammenlignes det med paletten.
+- Den foreslåtte malingen er den nærmeste du har, ut fra fargeprøven. Har ingen av malingene dine en fargeprøve, foreslås den nærmeste av alle, merket «(har du ikke)». Knappen viser både fargen i bildet og malingen, så du ser hvor nær de er.
+- «+ del» kaller delen opp etter malingen og gir den ett steg uten tekst. Du gir den et bedre navn i planen.
+- Uten plan legger knappen malingen i paletten («+ palett») i stedet for å lage en plan.
+- Var planen maleklar, blir den nye versjonen under arbeid, og figursiden viser setningen fra skissen om hvorfor.

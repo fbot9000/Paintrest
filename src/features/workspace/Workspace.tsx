@@ -28,6 +28,7 @@ import { useApp } from '../../app/context';
 import { PaletteTab } from './PaletteTab';
 import { PlanTab } from './PlanTab';
 import { closeMenu } from './PlanDoc';
+import { SeenColours } from './SeenColours';
 import './plan.css';
 import './workspace.css';
 import './figure.css';
@@ -91,10 +92,12 @@ function WorkspacePage() {
   const [chosenRefs, setChosenRefs] = useState<Set<Id> | null>(null);
   const [viewing, setViewing] = useState<Id | null>(null);
   const [part, setPart] = useState<ChosenPart | null>(null);
+  // Why maleklar went off, after «+ del» on a plan that was maleklar.
+  const [readyNote, setReadyNote] = useState<string | null>(null);
   const [zoom, setZoom] = useState(false);
   const [browseUrl, setBrowseUrl] = useState<string | null>(null);
 
-  useEffect(() => { setChosenRefs(null); setViewing(null); setBrowseUrl(null); setPart(null); }, [subjectId]);
+  useEffect(() => { setChosenRefs(null); setViewing(null); setBrowseUrl(null); setPart(null); setReadyNote(null); }, [subjectId]);
   // The old tab addresses (…/bilder, …/maleplan, …/palett) lead to their part of the page.
   useEffect(() => {
     if (!tab || reviewing) { window.scrollTo(0, 0); return; }
@@ -261,13 +264,14 @@ function WorkspacePage() {
                 <div className="fp-actions">
                   <button type="button" className="fp-switch" role="switch" aria-checked={ready} disabled={!s.current_plan_version_id}
                     title={s.current_plan_version_id ? 'Du er trygg på at du kan følge planen uten nye vurderinger. Det kreves ikke at alt er fylt ut.' : 'Lag en maleplan først'}
-                    onClick={() => run((c) => c.setPlanReady(s.id, !ready))}>
+                    onClick={() => { setReadyNote(null); void run((c) => c.setPlanReady(s.id, !ready)); }}>
                     <span className="fp-switch-track" aria-hidden><span className="fp-switch-knob" /></span>Maleklar
                   </button>
                   {s.current_plan_version_id
                     ? <button type="button" className="fp-btn" onClick={() => navigate(`/male/${s.id}`)}>Til malepulten</button>
                     : <button type="button" className="fp-btn" onClick={() => document.getElementById('planen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Lag maleplan</button>}
                 </div>
+                {readyNote && <p className="fp-note" role="status">{readyNote}</p>}
                 {data.paints.length > 0 ? (
                   <div>
                     <p className="eyebrow fp-pal-label">{part ? `Malingene i ${part.name}` : s.current_plan_version_id ? 'Malingene i planen' : 'Paletten'}</p>
@@ -280,6 +284,7 @@ function WorkspacePage() {
                     </ul>
                   </div>
                 ) : <p className="muted">Ingen malinger ennå. Lag en maleplan under, så står malingene her.</p>}
+                <SeenColours subject={s} fileIds={data.refs.flatMap((r) => (r.file_id ? [r.file_id] : []))} onNote={setReadyNote} />
               </div>
             </section>
           </div>

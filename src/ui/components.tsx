@@ -108,6 +108,13 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 
 /** Loads a stored file as an object URL. Shows `fallback` when there is no file. */
 /** The address of a stored file, for a background picture. Null until it is ready. */
+/** The function that turns a stored file into a URL, for code that needs several (the colours in the pictures). */
+export function useGetFileUrl(): (file_id: Id) => Promise<string | null> {
+  const getFileUrl = useContext(FileUrlCtx);
+  if (!getFileUrl) throw new Error('FileUrlProvider mangler');
+  return getFileUrl;
+}
+
 export function useFileUrl(fileId: Id | null | undefined): string | null {
   const getFileUrl = useContext(FileUrlCtx);
   if (!getFileUrl) throw new Error('FileUrlProvider mangler');

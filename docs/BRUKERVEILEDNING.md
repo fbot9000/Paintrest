@@ -120,6 +120,10 @@ Trykk «Åpne figuren» eller på bildet på spillsiden, eller på bildet eller 
   - **«Maleklar»** er en bryter. Den er av når miniatyren ikke har noen plan (se «Maleklar» under).
   - **«Til malepulten»** åpner Painting Mode. Uten plan står det «Lag maleplan», som går ned til planen.
   - **Malingene i planen** står som store klatter, i den rekkefølgen planen bruker dem. Uten plan står malingene i paletten.
+  - **«I bildene, men ikke i planen»** viser fargene i bildene av figuren som ingen av malingene i planen ligger nær. Appen leser fargene selv, uten AI: den ser bort fra bakgrunnen, finner de vanligste fargene og den nærmeste malingen du har, ut fra fargeprøven. Hver farge står som en knapp med fargen i bildet, malingen ved siden av og navnet på malingen. Har ingen av malingene dine en fargeprøve, foreslås den nærmeste av alle, merket «(har du ikke)».
+    - **«+ del»** legger til en ny del i planen, oppkalt etter malingen, med ett steg som bruker den. Det blir en ny versjon av planen. Gi delen et bedre navn og fyll ut steget med «Rediger planen».
+    - **Uten plan** heter boksen «Fargene i bildene», og **«+ palett»** legger malingen i paletten.
+    - Dekker planen alle fargene, står det «Planen har malinger til fargene i bildene».
 - **Planen** står under, med en del per kort. Kortet har bildet til delen (bildet fra det første steget som har et), navnet og stegene. Hvert steg viser malingene som klatter, hva hver maling brukes til, og teksten. En maling du ikke har, er markert. Trykk på en del, så viser det store bildet delens bilde, og bare malingene i delen lyser. Trykk igjen for å vise hele figuren.
 - **Paletten** og **«Finn flere bilder»** står nederst på siden.
 - De gamle adressene til fanene (…/bilder, …/maleplan og …/palett) går til sin del av siden.
@@ -166,6 +170,7 @@ En plan er *maleklar* når du er trygg på at du kan følge den uten nye vurderi
 
 - En plan du lagrer, ligger **under arbeid** til du sier at den er maleklar. På figursiden står bryteren «Maleklar» ved figuren, og «Under arbeid» eller «Maleklar» ved versjonsnummeret i planen.
 - **Bryteren «Maleklar»** gjør den gjeldende planen maleklar, eller setter den tilbake til under arbeid.
+- Legger du til en del med «+ del» i en plan som er maleklar, blir den nye versjonen under arbeid, og figursiden sier hvorfor. Slå bryteren på igjen når du har sett over planen.
 - Når du redigerer planen, velger du mellom «Lagre under arbeid» og «Lagre som maleklar».
 - Et forslag fra agenten tar du i bruk med «Ta i bruk». Da ligger planen under arbeid til du merker den maleklar.
 - Du kan male etter en plan som er under arbeid. Painting Mode sier da at valgene ikke er tatt ennå, med en lenke til planen.
