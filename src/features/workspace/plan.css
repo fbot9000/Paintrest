@@ -13,7 +13,6 @@
 .plan-start { display: grid; gap: 12px; justify-items: start; padding: 16px; border: 1px dashed var(--line); border-radius: var(--r-md); background: var(--paper); }
 .plan-live { background: var(--pine); color: var(--on-dark); border-radius: var(--r-md); padding: 4px; }
 
-.plan-editor { display: grid; gap: 16px; max-height: 62vh; overflow: auto; padding-right: 6px; }
 .plan-summary { display: grid; gap: 6px; }
 .plan-summary textarea, .plan-step textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper); resize: vertical; }
 .plan-palette ul, .plan-missing ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 6px; }

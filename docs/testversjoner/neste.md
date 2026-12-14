@@ -47,3 +47,4 @@ R-9 steg 4, prøven med dine data:
 Opprydding etter R-9:
 
 - Reglene i `workspace.css` for det gamle verkstedet (toppen, bildekolonnen, agentkolonnen, Pinterest-tavla og visningen av planen) er slettet, fordi ingen kode brukte dem etter steg 2. Reglene for bildesøket, paletten, kildene, merkene på bildene og gjennomgangen står igjen. Figursiden ble sammenlignet før og etter, med og uten plan, i redigering og på iPad-bredde, uten forskjell.
+- Regelen for `.plan-editor` i `plan.css` er også slettet. Ingen del av appen har brukt den klassen.
