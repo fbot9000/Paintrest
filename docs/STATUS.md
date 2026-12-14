@@ -2,7 +2,7 @@
 
 Hva som er bygget, hva som er sjekket, og kjente risikoer. Dette er det eneste stedet for status. Hva som skal gjøres, står i [OPPGAVER.md](OPPGAVER.md).
 
-**Sist oppdatert:** 13. desember 2026, etter R-9 steg 3 (fargene fra bildene uten AI). [Testversjon 2](testversjoner/2-2026-12-10.md) er klar.
+**Sist oppdatert:** 14. desember 2026, etter R-9 (spillsiden og figursiden i det nye utseendet, prøvd med en kopi av dine data). [Testversjon 2](testversjoner/2-2026-12-10.md) er klar.
 
 **Rehabiliteringen pågår** fra 5. desember 2026. Ingenting nytt bygges til den er ferdig. Se [rehabilitering/PLAN.md](rehabilitering/PLAN.md).
 

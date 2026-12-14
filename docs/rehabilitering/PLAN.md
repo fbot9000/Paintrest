@@ -32,7 +32,7 @@ R-1  Prinsippene og planen i repoet                      ferdig 5. des
  │            │
  │            ├── R-8  Testversjon 2, med tilbakemelding       klar 10. des, venter på brukerens test
  │            │
- │            └── R-9  Spillsiden og figursiden i det nye utseendet   bestemt 13. des, ledig
+ │            └── R-9  Spillsiden og figursiden i det nye utseendet   ferdig 14. des
  │
  ├── R-3  Dokumentene: ett sted for hver ting            ferdig 10. des
  ├── R-4  Arbeidsprosessen                               venter på D6

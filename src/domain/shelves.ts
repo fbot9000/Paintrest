@@ -15,10 +15,13 @@ export function figurePaints(t: Tables, s: MiniatureSubject): PaintProduct[] {
   return out;
 }
 
-/** The paints in the current plan, in plan order: steps, then mixes. Empty without a plan. */
+/**
+ * The paints in the current plan, in plan order: steps, then mixes. Empty without a plan.
+ * A hidden paint the plan still uses is included, so the summary says what the plan says.
+ */
 export function planPaints(t: Tables, s: MiniatureSubject): PaintProduct[] {
   const out: PaintProduct[] = [];
-  const add = (p: PaintProduct | undefined) => { if (p && !p.deleted_at && !out.some((x) => x.id === p.id)) out.push(p); };
+  const add = (p: PaintProduct | undefined) => { if (p && !out.some((x) => x.id === p.id)) out.push(p); };
   const plan = currentPlanVersion(t, s.id);
   if (plan) {
     const elements = Object.values(t.plan_element).filter((e) => e.plan_version_id === plan.id).sort((a, b) => a.position - b.position);

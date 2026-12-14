@@ -38,3 +38,8 @@ R-9 steg 3, fargene fra bildene:
 - «+ del» kaller delen opp etter malingen og gir den ett steg uten tekst. Du gir den et bedre navn i planen.
 - Uten plan legger knappen malingen i paletten («+ palett») i stedet for å lage en plan.
 - Var planen maleklar, blir den nye versjonen under arbeid, og figursiden viser setningen fra skissen om hvorfor.
+
+R-9 steg 4, prøven med dine data:
+
+- Spillsiden åpner på den første kategorien som har bilder, og på den første figuren der som har et bilde. Før åpnet den på den første kategorien i alfabetet, som i Avalon er «Bosetninger» uten bilder.
+- Malingene i en plan står med på figursiden og spillsiden også når du har skjult dem i samlingen. Druid Champions bruker eksempelmalingene Chaos Black og Wraithbone, som ble skjult 11. november.

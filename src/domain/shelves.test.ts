@@ -47,6 +47,16 @@ describe('spillsiden: kategoriene og hyllene (R-9)', () => {
     expect(figurePaints(t, ancient)).toEqual([]);
   });
 
+  it('en skjult maling som planen fortsatt bruker, står med blant fargene', async () => {
+    const { store, cmd } = await sample();
+    const merlin = Object.values(store.getTables().miniature_subject).find((s) => s.name === 'Merlin')!;
+    const black = figurePaints(store.getTables(), merlin)[0]!;
+    await cmd.deleteProduct(black.id);
+    const t = store.getTables();
+    expect(t.paint_product[black.id]!.deleted_at).not.toBeNull();
+    expect(figurePaints(t, t.miniature_subject[merlin.id]!)[0]!.id).toBe(black.id);
+  });
+
   it('kategorien viser høyst seks farger', async () => {
     const { store, project_id } = await sample();
     const druids = gameShelves(store.getTables(), project_id)[0]!;

@@ -89,7 +89,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
 
 ### R-9 Spillsiden og figursiden i det nye utseendet
 
-- **Status:** pågår (økta «Nytt grensesnitt for Paintrest», 13. des)
+- **Status:** ferdig (14. desember 2026, 39b8462, 8715956, 797eb0f og prøven på Macen)
 - **Avhenger av:** R-7. D15 avgjør hvordan kategoriene foreslås, men steg 1 kan starte med kategoriene som står i dataene
 - **Berører:** `src/features/projects/`, `src/features/game/`, `src/features/miniatures/`, `src/features/workspace/`, `src/features/images/`, `src/ui/`, ruten for prosjektet og figuren i `src/app/App.tsx`
 - **I dag:** spillsiden, miniatyrgalleriet og verkstedet (fanene Bilder, Maleplan og Palett) er ryddige, men ser ut som skjemaer og kort. Brukeren godkjente et nytt utseende 13. desember ([beslutningen](beslutninger/2026-12-13-spillsiden-og-figursiden.md), skissene 4b og 4c i lerretet som beslutningen lenker til).
@@ -97,7 +97,7 @@ Målet er et like helhetlig, oversiktlig og håndterbart prosjekt som The Educat
   1. Spillsiden: spillet øverst, kategoriene som innganger, figurene på hyller med bilde, navn og farger, og den valgte figuren stort. Legg til én eller mange, lag en kategori og flytt en figur. **Ferdig 13. desember.** Prøvd i nettleseren med eksempeldataene, i full bredde og på iPad-bredde
   2. Figursiden: bildene, malingene i planen som klatter, og delene som kort med bilde og steg. Fanene i verkstedet blir borte, uten at noe du kan gjøre i dag, forsvinner. **Ferdig 13. desember.** Prøvd i nettleseren med eksempeldataene, i full bredde og på iPad-bredde
   3. Fargene fra bildene uten AI: forslag til palett, og «I bildene, men ikke i planen». **Ferdig 14. desember.** Prøvd i nettleseren med eksempeldataene, og fargelesingen er prøvd på fem bilder av Avalon
-  4. Hele flyten prøvd på Macen med en kopi av dine data, fra spillsiden til malepulten
+  4. Hele flyten prøvd på Macen med en kopi av dine data, fra spillsiden til malepulten. **Ferdig 14. desember.** Prøvd på Avalon med åtte kategorier og 40 miniatyrer: spillsiden, figursiden, en del, «+ del» på en maleklar plan, malepulten og tilbake, i full bredde og på iPad-bredde. To feil ble rettet: spillsiden åpnet på en kategori uten bilder, og malingene øverst på figursiden manglet skjulte malinger som planen fortsatt bruker. Dataene dine ble ikke endret; prøven gikk på en kopi
 - **Ferdig når:** spillsiden og figursiden ser ut og virker som skissene med dine egne data, ingen data går tapt, BRUKERVEILEDNING, STATUS og ARKITEKTUR er oppdatert, og det er prøvd på Macen.
 
 ## Venter på brukeren

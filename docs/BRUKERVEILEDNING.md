@@ -26,6 +26,7 @@ Siden er en forlengelse av brettspillet: spillet øverst, kategoriene som inngan
 - **Øverst** står boksen, navnet, utgiveren, hvor mange miniatyrer og kategorier spillet har, og brikkene for alle figurene. Bakgrunnen er bildet av spillet, uskarpt. Har spillet ikke noe bilde, trykker du på «+ Bilde av spillet».
 - **Kategoriene** er knapper med et bilde, navnet, antallet og fargene i kategorien. Bildet er det første figurbildet i kategorien. Fargene er de første malingene i figurenes planer, høyst seks. Kategoriene står i alfabetisk rekkefølge. Figurer uten kategori står sist, under «Uten kategori».
 - **«+ Ny kategori»:** skriv navnet og trykk «Lag». Hylla er tom, og skjemaet for å legge inn mange står åpent. Kategorien lagres når den første figuren er lagt på hylla. Navnet kan ikke være det samme som en kategori som finnes.
+- **Når du åpner spillet,** er den første kategorien med bilder valgt, og den første figuren i den som har et bilde.
 - **Den valgte figuren** står stort: bildet, navnet, «Enkeltfigur» eller «Gruppe · N figurer», hvor figuren står, brikkene og malingene i planen som store klatter. Uten plan står malingene i paletten. Uten noen av delene står det «Ingen farger ennå».
   - **Kategori:** velg en annen i lista for å flytte figuren. Siden følger figuren dit.
   - **Uten bilde** står en silhuett med «Hvordan skal … se ut?». Trykk for å velge et bilde, eller slipp et bilde der. «Bytt bilde» bytter et bilde som finnes.
@@ -119,7 +120,7 @@ Trykk «Åpne figuren» eller på bildet på spillsiden, eller på bildet eller 
 - **Figuren** står til høyre: kategorien og utvidelsen, navnet, «Enkeltfigur» eller «Gruppe · N figurer», brikkene og hvor mange som er malt.
   - **«Maleklar»** er en bryter. Den er av når miniatyren ikke har noen plan (se «Maleklar» under).
   - **«Til malepulten»** åpner Painting Mode. Uten plan står det «Lag maleplan», som går ned til planen.
-  - **Malingene i planen** står som store klatter, i den rekkefølgen planen bruker dem. Uten plan står malingene i paletten.
+  - **Malingene i planen** står som store klatter, i den rekkefølgen planen bruker dem. En maling du har skjult i samlingen, står også med når planen bruker den. Uten plan står malingene i paletten.
   - **«I bildene, men ikke i planen»** viser fargene i bildene av figuren som ingen av malingene i planen ligger nær. Appen leser fargene selv, uten AI: den ser bort fra bakgrunnen, finner de vanligste fargene og den nærmeste malingen du har, ut fra fargeprøven. Hver farge står som en knapp med fargen i bildet, malingen ved siden av og navnet på malingen. Har ingen av malingene dine en fargeprøve, foreslås den nærmeste av alle, merket «(har du ikke)».
     - **«+ del»** legger til en ny del i planen, oppkalt etter malingen, med ett steg som bruker den. Det blir en ny versjon av planen. Gi delen et bedre navn og fyll ut steget med «Rediger planen».
     - **Uten plan** heter boksen «Fargene i bildene», og **«+ palett»** legger malingen i paletten.

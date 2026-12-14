@@ -47,8 +47,9 @@ export function ShelfPage() {
   const figParam = params.get('figur');
   const catParam = params.get('kategori');
   const figShelf = figParam ? shelves.find((s) => s.figures.some((f) => f.subject.id === figParam)) : undefined;
-  const shelf = shelves.find((s) => keyOf(s.label) === catParam) ?? figShelf ?? shelves[0]!;
-  const selected = shelf.figures.find((f) => f.subject.id === figParam) ?? shelf.figures[0] ?? null;
+  // With nothing chosen, open on the first category and figure that have a picture: a better first look.
+  const shelf = shelves.find((s) => keyOf(s.label) === catParam) ?? figShelf ?? shelves.find((s) => s.file_id) ?? shelves[0]!;
+  const selected = shelf.figures.find((f) => f.subject.id === figParam) ?? shelf.figures.find((f) => f.file_id) ?? shelf.figures[0] ?? null;
   const adding = addState === 'closed' ? null : addState ?? (shelf.figures.length ? null : 'many');
 
   const pick = (label: string | null, figure?: string | null) => {
