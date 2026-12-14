@@ -43,3 +43,7 @@ R-9 steg 4, prøven med dine data:
 
 - Spillsiden åpner på den første kategorien som har bilder, og på den første figuren der som har et bilde. Før åpnet den på den første kategorien i alfabetet, som i Avalon er «Bosetninger» uten bilder.
 - Malingene i en plan står med på figursiden og spillsiden også når du har skjult dem i samlingen. Druid Champions bruker eksempelmalingene Chaos Black og Wraithbone, som ble skjult 11. november.
+
+Opprydding etter R-9:
+
+- Reglene i `workspace.css` for det gamle verkstedet (toppen, bildekolonnen, agentkolonnen, Pinterest-tavla og visningen av planen) er slettet, fordi ingen kode brukte dem etter steg 2. Reglene for bildesøket, paletten, kildene, merkene på bildene og gjennomgangen står igjen. Figursiden ble sammenlignet før og etter, med og uten plan, i redigering og på iPad-bredde, uten forskjell.

@@ -1,45 +1,9 @@
-/* Figure page pieces that outlived the old three-column workshop: plan, palette, sources and walkthrough. Layout is in figure.css. */
-.ws { flex: 1; display: flex; flex-direction: column; min-height: 0; height: calc(100vh - 60px); }
-.ws > .error-note { margin: 8px 20px 0; }
-
-.ws-head {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px 20px;
-  padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--line);
-}
-.ws-back { color: var(--fore); font-weight: 500; text-decoration: none; white-space: nowrap; }
-.ws-back:hover { text-decoration: underline; }
-.ws-title { display: grid; gap: 2px; min-width: 0; }
-.ws-title h1 { font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ws-title .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ws-tabs { display: flex; gap: 4px; background: var(--panel); padding: 4px; border-radius: var(--r-md); }
-.ws-tabs a { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: var(--r-sm); text-decoration: none; font-weight: 500; }
-.ws-tabs a.active { background: var(--pine); color: var(--on-dark); }
+/* Figure page pieces from the old three-column workshop that are still in use: the picture search, palette, sources, picture markers and walkthrough. Layout is in figure.css. */
 .ws-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 2px var(--pine); animation: agent-pulse 1.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ws-dot { animation: none; } }
-.ws-head-actions { display: flex; gap: 6px; align-items: center; }
-.ws-head-actions .btn-ghost { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 
-.ws-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr) 340px; }
-.ws-refs, .ws-main { min-height: 0; overflow-y: auto; }
-
-.ws-refs { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.ws-ref-main { position: relative; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; background: #dcdad0; cursor: zoom-in; aspect-ratio: 4 / 5; flex: none; }
-.ws-ref-img, .ws-ref-main .img-fallback { width: 100%; height: 100%; object-fit: contain; }
 .ws-badge { position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 4px; background: var(--pine); color: var(--on-dark); font-size: 11px; font-weight: 600; }
-.ws-badge.small { left: 4px; top: 4px; font-size: 9px; padding: 2px 5px; }
-.ws-ref-meta { display: grid; gap: 2px; }
-.ws-ref-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
-.ws-ref-actions a { color: var(--fore); }
-.ws-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.ws-thumb { display: grid; gap: 2px; }
-.ws-thumb button { position: relative; padding: 0; border: 2px solid transparent; border-radius: var(--r-sm); overflow: hidden; background: #dcdad0; cursor: pointer; aspect-ratio: 1; }
-.ws-thumb.on button { border-color: var(--pine); }
-.ws-thumb-img, .ws-thumb .img-fallback { width: 100%; height: 100%; object-fit: cover; }
-.ws-inplan { display: flex; align-items: center; gap: 4px; font-size: 11px; cursor: pointer; color: var(--muted); }
-.ws-inplan input { width: 14px; height: 14px; accent-color: var(--pine); }
-.ws-refs-empty { margin: auto 0; text-align: center; display: grid; gap: 6px; padding: 24px 8px; }
 
-.ws-main { padding: 20px 24px 0; display: flex; flex-direction: column; gap: 16px; }
 .ws-toolbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .ws-toolbar > div:first-child { display: grid; gap: 4px; max-width: 70ch; }
 .ws-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -74,10 +38,7 @@
 .wsi-card.saved .wsi-pic { opacity: .55; cursor: default; }
 .wsi-check { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--pine); color: var(--on-dark); display: grid; place-items: center; }
 .wsi-meta { display: grid; gap: 4px; padding: 0 4px 4px; }
-.wsi-badges { display: flex; gap: 4px; flex-wrap: wrap; }
 .wsi-reason { border-left: 3px solid var(--soft-dark); padding-left: 8px; }
-.wsi-orig summary { cursor: pointer; color: var(--fore); }
-.wsi-orig p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 4px; }
 .wsi-meta a { overflow-wrap: anywhere; }
 .wsi-cover { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; cursor: pointer; min-height: 30px; }
 .wsi-cover input { width: 18px; height: 18px; accent-color: var(--pine); }
@@ -85,16 +46,8 @@
 .wsi-page summary { cursor: pointer; margin-bottom: 8px; }
 .wsi-page summary a { color: var(--fore); }
 
-/* Maleplan (current plan, read only) */
+/* The plan, picture and palette blocks on the figure page */
 .wsp, .wsi, .wspal { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
-.wsp .plan-editor { max-height: none; overflow: visible; }
-.wsp-summary { font-size: 16px; line-height: 1.5; max-width: 75ch; }
-.wsp-el { border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; background: var(--card); display: grid; gap: 8px; }
-.wsp-el.operation { background: #f3f5ef; }
-.wsp-el h4 { font-family: var(--font-serif); font-weight: 400; font-size: 19px; display: flex; gap: 10px; align-items: baseline; margin: 0; }
-.wsp-el ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
-.wsp-mats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
-.wsp-mats li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 /* Palett */
 .wspal-group { display: grid; gap: 8px; }
@@ -107,21 +60,7 @@
 .wspal-add select, .wspal-add input { min-height: var(--tap); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); padding: 0 10px; }
 .wspal-add select { min-width: 220px; }
 
-/* iPad landscape and smaller: references + work; agent and sources as a drawer. */
-@media (max-width: 1280px) {
-  .ws-body { grid-template-columns: 260px minmax(0, 1fr); }
-  .ws-head { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .ws-tabs { grid-column: 1 / -1; justify-self: start; order: 3; }
-}
-@media (max-width: 820px) {
-  .ws { height: auto; }
-  .ws-body { grid-template-columns: 1fr; }
-  .ws-refs { border-right: 0; border-bottom: 1px solid var(--line); }
-  .ws-ref-main { aspect-ratio: 16 / 10; }
-  .ws-thumbs { grid-template-columns: repeat(5, 1fr); }
-  .ws-main { padding: 16px; }
-  .ws-savebar { margin-inline: -16px; }
-}
+@media (max-width: 820px) { .ws-savebar { margin-inline: -16px; } }
 
 /* Bildejakt i tre faser: figuren, grupper, maleguider og videoer */
 .wsi-phase { font-weight: 600; color: var(--pine); margin-top: 4px; }
@@ -164,25 +103,9 @@
 .wsi-video-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 700px) { .wsi-id { grid-template-columns: 1fr; } }
 
-/* Sammenleggbar bildekolonne og kompakte kilder */
-.ws-refs { position: relative; }
-.ws-refs-toggle { position: absolute; right: 6px; top: 6px; z-index: 2; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 15px; line-height: 1; color: var(--muted); }
-.ws-refs-toggle:hover { color: var(--ink); border-color: var(--pine); }
-.ws-body.refs-collapsed { grid-template-columns: 64px minmax(0, 1fr) 340px; }
-.ws-body.refs-collapsed .ws-refs { padding: 40px 8px 12px; }
-.ws-refs-mini { display: grid; gap: 6px; }
-.ws-refs-mini button { padding: 0; border: 0; border-radius: var(--r-sm); overflow: hidden; aspect-ratio: 1; cursor: zoom-in; background: var(--card); }
-.ws-src-hint { color: var(--soft-dark); }
-@media (max-width: 1180px) { .ws-body.refs-collapsed { grid-template-columns: 64px minmax(0, 1fr); } }
-@media (max-width: 860px) { .ws-body.refs-collapsed { grid-template-columns: 1fr; } }
-
-/* Mindre småtekst i verkstedet */
-.ws-count { font-family: var(--font-sans); font-size: 18px; color: var(--muted); font-weight: 400; }
-.ws-ref-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.ws-ref-meta > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
-.ws-thumb { position: relative; }
+/* Markers on the figure page's thumbnails */
 .ws-star { position: absolute; left: 4px; top: 2px; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .6); font-size: 14px; }
-.ws-inplan { position: absolute; right: 4px; bottom: 4px; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: rgb(0 0 0 / .35); color: transparent; font-size: 12px; font-weight: 700; cursor: pointer; display: grid; place-items: center; }
+.ws-inplan { align-items: center; gap: 4px; position: absolute; right: 4px; bottom: 4px; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: rgb(0 0 0 / .35); color: transparent; font-size: 12px; font-weight: 700; cursor: pointer; display: grid; place-items: center; }
 .ws-inplan.on { background: var(--pine); color: var(--on-dark); }
 .ws-sources li > button { gap: 0; }
 
@@ -192,12 +115,6 @@
 .wsi-video-title { font-weight: 600; font-size: 14px; color: inherit; text-decoration: none; }
 .wsi-video-title:hover { text-decoration: underline; }
 .wsi-video-actions { justify-content: space-between; }
-.ws-thumb button.ws-inplan { position: absolute; right: 4px; bottom: 4px; width: 22px; height: 22px; aspect-ratio: auto; border: 2px solid #fff; border-radius: 50%; }
-.ws-thumb button.ws-inplan.on { background: var(--pine); }
-
-/* Ingen bilder ennå: ingen tom kolonne */
-.ws-body.no-refs { grid-template-columns: minmax(0, 1fr) 340px; }
-@media (max-width: 1180px) { .ws-body.no-refs { grid-template-columns: minmax(0, 1fr); } }
 
 .wsi-paste { min-height: var(--tap); width: min(320px, 100%); padding: 0 12px; border: 1px dashed var(--line); border-radius: var(--r-sm); background: var(--card); font: inherit; font-size: 14px; }
 .wsi-paste:focus { border-style: solid; border-color: var(--pine); outline: none; }
@@ -214,33 +131,3 @@
 .ws-review-actions .btn { min-height: 38px; }
 @media (max-width: 820px) { .ws-review { padding: 8px 16px; } }
 
-
-/* Agentkolonnen i verkstedet (O-17): den samme som i prosjektet, åpen eller lukket til en smal stripe. */
-.ws-body > .agent { position: static; height: auto; min-height: 0; }
-.ws-body > .agent-rail { position: static; height: auto; }
-.ws-body.agent-closed { grid-template-columns: 300px minmax(0, 1fr) 48px; }
-.ws-body.agent-closed.refs-collapsed { grid-template-columns: 64px minmax(0, 1fr) 48px; }
-.ws-body.no-refs.agent-closed { grid-template-columns: minmax(0, 1fr) 48px; }
-.ws-body.no-agent { grid-template-columns: 300px minmax(0, 1fr); }
-.ws-body.no-agent.refs-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
-.ws-body.no-agent.no-refs { grid-template-columns: minmax(0, 1fr); }
-.ws-body.drop-over .ws-main { outline: 3px solid var(--moss); outline-offset: -3px; }
-.ws > .drop-note { margin: 8px 24px 0; }
-@media (max-width: 1180px) {
-  .ws-body, .ws-body.agent-closed { grid-template-columns: 260px minmax(0, 1fr); }
-  .ws-body.refs-collapsed, .ws-body.agent-closed.refs-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
-  .ws-body.no-refs, .ws-body.no-refs.agent-closed { grid-template-columns: minmax(0, 1fr); }
-  .ws-body > .agent { position: fixed; }
-  .ws-body > .agent-rail { position: fixed; }
-}
-@media (max-width: 820px) {
-  .ws-body, .ws-body.agent-closed, .ws-body.refs-collapsed, .ws-body.agent-closed.refs-collapsed { grid-template-columns: 1fr; }
-}
-
-/* Bilder-fanen (R-7): the pictures you chose are the board, large, like Pinterest. Adding more comes below. */
-.ws-board { columns: 3 220px; column-gap: 14px; padding: 20px 24px 4px; }
-.ws-board-item { break-inside: avoid; margin: 0 0 14px; display: grid; gap: 4px; }
-.ws-board-pic { position: relative; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; background: #dcdad0; cursor: zoom-in; display: block; width: 100%; }
-.ws-board-img, .ws-board-pic .img-fallback { width: 100%; height: auto; display: block; }
-.ws-board-item figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
-.ws-board-item figcaption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
